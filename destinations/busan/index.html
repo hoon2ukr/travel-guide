@@ -2,6 +2,47 @@
 <html lang="ko" data-t-en="Busan Travel Guide · World Travel Guide 2026" data-t-zh="釜山旅行指南 · 2026世界旅行指南">
 <head>
 <meta charset="utf-8">
+<!-- GA4 start -->
+<script>
+(function(){
+var ID='G-XEFJF42R8K',w=window,d=document,h=location.hostname;
+w.dataLayer=w.dataLayer||[];
+w.gtag=function(){w.dataLayer.push(arguments)};
+var local=location.protocol==='file:'||!h||h==='localhost'||h==='127.0.0.1'||h==='::1'||h==='[::1]'||/\.local$/.test(h)||/^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(h);
+w.__GA_LOCAL=local;
+if(local){w['ga-disable-'+ID]=true}
+else{var s=d.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;d.head.appendChild(s)}
+var L='ko',M={en:'en','en-us':'en','en-gb':'en',zh:'zh','zh-cn':'zh','zh-hans':'zh',cn:'zh',ko:'ko','ko-kr':'ko',kr:'ko'};
+try{var q=new URLSearchParams(location.search).get('lang');q=q&&q.toLowerCase();
+if(q&&M.hasOwnProperty(q))L=M[q];else{var sv=localStorage.getItem('trip-lang-2026');if(sv==='en'||sv==='zh')L=sv}}catch(e){}
+w.gtag('js',new Date());
+w.gtag('config',ID,{send_page_view:true,site_language:L,allow_google_signals:false,allow_ad_personalization_signals:false});
+w.gaTrack=function(n,p){try{p=p||{};if(!p.site_language)p.site_language=L;w.gtag('event',n,p)}catch(e){}};
+function cls(u){var x;try{x=new URL(u,location.href)}catch(e){return null}
+if(!/^https?:$/.test(x.protocol)||x.hostname===location.hostname)return null;
+var H=x.hostname.replace(/^www\./,''),P=x.pathname,t='other';
+if(/(^|\.)booking\.com$/.test(H))t='booking';
+else if((/(^|\.)google\.[a-z.]+$/.test(H)&&/^\/maps/.test(P))||H==='maps.app.goo.gl')t='google_maps';
+else if(H==='honestreviewnote.blogspot.com')t='review_blog';
+else if(/(^|\.)blog\.naver\.com$/.test(H))t='naver_blog';
+else if(/(^|\.)youtube\.com$/.test(H)||H==='youtu.be')t='youtube';
+else if(/(^|\.)gumroad\.com$/.test(H)||H==='gum.co')t='gumroad';
+return{t:t,x:x}}
+function onc(e){
+if(e.type==='auxclick'&&e.button!==1)return;
+var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;
+var r=cls(a.href);if(!r)return;
+var p={link_type:a.getAttribute('data-ga')||r.t,link_domain:r.x.hostname,link_url:a.href.slice(0,100),sponsored:/sponsored/.test(a.rel||'')?'yes':'no',transport_type:'beacon'};
+var cid=d.body&&d.body.getAttribute('data-c');
+if(!cid){var m=location.pathname.match(/\/destinations\/([a-z0-9]+)\//);if(m)cid=m[1]}
+if(cid)p.destination_id=cid;
+w.gaTrack('outbound_click',p)}
+d.addEventListener('click',onc,true);d.addEventListener('auxclick',onc,true);
+d.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('.lang button[data-l]'):null;
+if(b)w.gaTrack('switch_language',{language:b.getAttribute('data-l'),site_language:b.getAttribute('data-l')})},true);
+})();
+</script>
+<!-- GA4 end -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>부산 여행 백서 · 세계 여행 백서 2026</title>
 <meta name="description" content="부산(한국) 여행 정보: 바다와 야경, 국밥, KTX로 2시간 17분 인천·쿠알라룸푸르 출발 비행, 입국·비자, 통화, 가기 좋은 때, 2인 4박 예산까지 한눈에." data-en="Busan (South Korea) travel guide: The sea, night views, gukbap, 2 h 17 min by KTX. Flights from Incheon and Kuala Lumpur, entry and visa, currency, best season and a 4-night budget for two." data-zh="釜山（韩国）旅行指南：大海、夜景、汤饭，乘KTX 2小时17分钟。仁川与吉隆坡出发的航班、入境与签证、货币、最佳季节及两人4晚预算。">
