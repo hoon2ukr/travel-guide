@@ -1046,17 +1046,23 @@ function legalHref(slug){return slug+'/'+(LANG==='ko'?'':'?lang='+LANG)}
 function legalNav(cls){
   return '<nav class="'+cls+'" data-notr="1" aria-label="'+L3('사이트 정보','Site information','网站信息')+'">'+LEGAL.map(function(x){return '<a href="'+legalHref(x[0])+'">'+L3(x[1],x[2],x[3])+'</a>'}).join('')+'</nav>';
 }
-/* 홈 맨 아래 Travel Resources(Gumroad 준비 중 상품). 공개 URL이 없으면 버튼 없이 Coming Soon */
+/* 홈 맨 아래 Travel Resources(Gumroad 자체 상품). 공개 URL이 없는 상품만 버튼 없이 Coming Soon */
 function resourcesSection(){
   try{
     if(!(AFF&&AFF.products))return '';
     var lg=LANG;
-    var cards=AFF.products().map(function(p){
+    var list=AFF.products();
+    var anySoon=list.some(function(p){return p.state!=='available'});
+    var cards=list.map(function(p){
       var soon=p.state!=='available';
-      return '<article class="rcard"><span class="rbadge'+(soon?' soon':'')+'">'+(soon?'Coming Soon':L3('판매 중','Available','销售中'))+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(AFF.t(p.desc,lg))+'</p><p class="rprice">'+L3('예정가','Planned price','预定价格')+': <b>'+esc(p.priceLabel)+'</b></p>'+
-       (soon?'<span class="rbtn off" aria-disabled="true">Coming Soon</span>':'<a class="rbtn" href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">'+L3('Gumroad에서 보기','View on Gumroad','在Gumroad查看')+'</a>')+'</article>';
+      return '<article class="rcard"><span class="rbadge'+(soon?' soon':'')+'">'+(soon?'Coming Soon':L3('판매 중','Available','销售中'))+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(AFF.t(p.desc,lg))+'</p><p class="rprice">'+(soon?L3('예정가','Planned price','预定价格'):L3('가격','Price','价格'))+': <b>'+esc(p.priceLabel)+'</b></p>'+
+       (soon?'<span class="rbtn off" aria-disabled="true">Coming Soon</span>':'<a class="rbtn" href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">'+L3('Gumroad에서 구매하기','Buy on Gumroad','在Gumroad购买')+'</a>')+'</article>';
     }).join('');
-    return '<section class="resources" id="resources" data-notr="1"><h2>'+L3('여행 자료 (준비 중)','Travel Resources (in preparation)','旅行资料（准备中）')+'</h2><p class="lead">'+L3('Gumroad에서 판매를 준비 중인 디지털 자료입니다. 공개되기 전에는 구매 버튼 없이 Coming Soon으로만 표시합니다. 제휴 상품이 아닌 운영자 본인의 상품입니다.','Digital resources being prepared for sale on Gumroad. Until they are published they show only as Coming Soon, with no buy button. They are the operator\'s own products, not affiliate products.','正在准备在Gumroad销售的数字资料。发布之前仅显示为Coming Soon，不提供购买按钮。这些是运营者自有商品，不是联盟商品。')+'</p><div class="rgrid">'+cards+'</div><p class="note"><a href="travel-resources/'+(LANG==='ko'?'':'?lang='+LANG)+'">'+L3('자세히 보기','See details','查看详情')+'</a></p></section>';
+    var head=anySoon?L3('여행 자료 (일부 준비 중)','Travel Resources','旅行资料'):L3('여행 자료','Travel Resources','旅行资料');
+    var lead=anySoon?
+      L3('지금 구매할 수 있는 Gumroad 디지털 자료입니다. 준비 중인 상품은 공개 전까지 Coming Soon으로만 표시합니다. 제휴 상품이 아닌 운영자 본인의 상품입니다.','Digital guides on Gumroad. Products still in preparation show only as Coming Soon until they are published. They are the operator\'s own products, not affiliate products.','可在Gumroad购买的数字资料。准备中的商品在发布前仅显示为Coming Soon。这些是运营者自有商品，不是联盟商品。')
+      :L3('여행과 업무에 바로 쓰는 Gumroad 디지털 자료입니다. 아래 버튼으로 바로 구매할 수 있으며, 제휴 상품이 아닌 운영자 본인의 상품입니다.','Digital guides for travel and work, available now on Gumroad. Buy them with the buttons below — they are the operator\'s own products, not affiliate products.','可直接用于旅行与工作的Gumroad数字资料。可在下方按钮直接购买，这些是运营者自有商品，不是联盟商品。');
+    return '<section class="resources" id="resources" data-notr="1"><h2>'+head+'</h2><p class="lead">'+lead+'</p><div class="rgrid">'+cards+'</div><p class="note"><a href="travel-resources/'+(LANG==='ko'?'':'?lang='+LANG)+'">'+L3('자세히 보기','See details','查看详情')+'</a></p></section>';
   }catch(e){return ''}
 }
 /* ---------- GA4 이벤트: <head> 스니펫이 만든 window.gtag/gaTrack 사용. 로컬 미리보기에서는 전송되지 않는다 ---------- */
