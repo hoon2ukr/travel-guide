@@ -2,6 +2,47 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<!-- GA4 start -->
+<script>
+(function(){
+var ID='G-XEFJF42R8K',w=window,d=document,h=location.hostname;
+w.dataLayer=w.dataLayer||[];
+w.gtag=function(){w.dataLayer.push(arguments)};
+var local=location.protocol==='file:'||!h||h==='localhost'||h==='127.0.0.1'||h==='::1'||h==='[::1]'||/\.local$/.test(h)||/^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(h);
+w.__GA_LOCAL=local;
+if(local){w['ga-disable-'+ID]=true}
+else{var s=d.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;d.head.appendChild(s)}
+var L='ko',M={en:'en','en-us':'en','en-gb':'en',zh:'zh','zh-cn':'zh','zh-hans':'zh',cn:'zh',ko:'ko','ko-kr':'ko',kr:'ko'};
+try{var q=new URLSearchParams(location.search).get('lang');q=q&&q.toLowerCase();
+if(q&&M.hasOwnProperty(q))L=M[q];else{var sv=localStorage.getItem('trip-lang-2026');if(sv==='en'||sv==='zh')L=sv}}catch(e){}
+w.gtag('js',new Date());
+w.gtag('config',ID,{send_page_view:false,site_language:L,allow_google_signals:false,allow_ad_personalization_signals:false});
+w.gaTrack=function(n,p){try{p=p||{};if(!p.site_language)p.site_language=L;w.gtag('event',n,p)}catch(e){}};
+function cls(u){var x;try{x=new URL(u,location.href)}catch(e){return null}
+if(!/^https?:$/.test(x.protocol)||x.hostname===location.hostname)return null;
+var H=x.hostname.replace(/^www\./,''),P=x.pathname,t='other';
+if(/(^|\.)booking\.com$/.test(H))t='booking';
+else if((/(^|\.)google\.[a-z.]+$/.test(H)&&/^\/maps/.test(P))||H==='maps.app.goo.gl')t='google_maps';
+else if(H==='honestreviewnote.blogspot.com')t='review_blog';
+else if(/(^|\.)blog\.naver\.com$/.test(H))t='naver_blog';
+else if(/(^|\.)youtube\.com$/.test(H)||H==='youtu.be')t='youtube';
+else if(/(^|\.)gumroad\.com$/.test(H)||H==='gum.co')t='gumroad';
+return{t:t,x:x}}
+function onc(e){
+if(e.type==='auxclick'&&e.button!==1)return;
+var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;
+var r=cls(a.href);if(!r)return;
+var p={link_type:a.getAttribute('data-ga')||r.t,link_domain:r.x.hostname,link_url:a.href.slice(0,100),sponsored:/sponsored/.test(a.rel||'')?'yes':'no',transport_type:'beacon'};
+var cid=d.body&&d.body.getAttribute('data-c');
+if(!cid){var m=location.pathname.match(/\/destinations\/([a-z0-9]+)\//);if(m)cid=m[1]}
+if(cid)p.destination_id=cid;
+w.gaTrack('outbound_click',p)}
+d.addEventListener('click',onc,true);d.addEventListener('auxclick',onc,true);
+d.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('.lang button[data-l]'):null;
+if(b)w.gaTrack('switch_language',{language:b.getAttribute('data-l'),site_language:b.getAttribute('data-l')})},true);
+})();
+</script>
+<!-- GA4 end -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>세계 여행 백서 2026 · 한국 출발 89곳 여행지 비교·비자·비용</title>
 <meta name="description" content="한국 출발 여행자를 위한 2026 세계 여행 백서. 지구본에서 나라를 눌러 고르고, 89곳·42개국의 직항·비행시간, 비자, 숙소, 비용, 안전, 월별 날씨를 인천·쿠알라룸푸르 출발 기준으로 비교하고 챕터별로 읽어 보세요.">
@@ -1018,6 +1059,21 @@ function resourcesSection(){
     return '<section class="resources" id="resources" data-notr="1"><h2>'+L3('여행 자료 (준비 중)','Travel Resources (in preparation)','旅行资料（准备中）')+'</h2><p class="lead">'+L3('Gumroad에서 판매를 준비 중인 디지털 자료입니다. 공개되기 전에는 구매 버튼 없이 Coming Soon으로만 표시합니다. 제휴 상품이 아닌 운영자 본인의 상품입니다.','Digital resources being prepared for sale on Gumroad. Until they are published they show only as Coming Soon, with no buy button. They are the operator\'s own products, not affiliate products.','正在准备在Gumroad销售的数字资料。发布之前仅显示为Coming Soon，不提供购买按钮。这些是运营者自有商品，不是联盟商品。')+'</p><div class="rgrid">'+cards+'</div><p class="note"><a href="travel-resources/'+(LANG==='ko'?'':'?lang='+LANG)+'">'+L3('자세히 보기','See details','查看详情')+'</a></p></section>';
   }catch(e){return ''}
 }
+/* ---------- GA4 이벤트: <head> 스니펫이 만든 window.gtag/gaTrack 사용. 로컬 미리보기에서는 전송되지 않는다 ---------- */
+function gaEv(n,p){try{if(window.gaTrack){p=p||{};p.site_language=LANG;window.gaTrack(n,p)}}catch(e){}}
+function gaPageView(id){
+  try{
+    if(!window.gtag)return;
+    var base=(SITE&&SITE.base)||'';
+    var u=new URL(base||location.href);
+    var root=/^https?:/.test(location.protocol)?location.origin+u.pathname:base;
+    var path=id==='home'?'':'destinations/'+id+'/';
+    var q=LANG==='ko'?'':'?lang='+LANG;
+    window.gtag('event','page_view',{page_location:root+path+q,page_path:u.pathname+path+q,page_title:document.title,site_language:LANG,departure:ORIGIN,destination_id:id,page_kind:'spa'});
+    var cv=id==='home'?null:cvById(id);
+    if(cv)gaEv('select_destination',{destination_id:id,destination_name:cv.en||cv.ko,country:cv.country,region:cv.region,departure:ORIGIN});
+  }catch(e){}
+}
 function rich(s){return esc(T(s)).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[([^\]\n]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')}
 function gm(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)}
 function $(s,r){return (r||document).querySelector(s)}
@@ -1150,7 +1206,7 @@ function applyLang(root){
 /* 언어 전환 */
 function setLang(l){
   if(l===LANG||(l!=='ko'&&l!=='en'&&l!=='zh'))return;
-  LANG=l;try{localStorage.setItem('trip-lang-2026',l)}catch(e){}
+  var _pl=LANG;LANG=l;gaEv('switch_language',{language:l,from_language:_pl,destination_id:CUR||'home'});try{localStorage.setItem('trip-lang-2026',l)}catch(e){}
   try{var _u=new URL(location.href);if(l==='ko')_u.searchParams.delete('lang');else _u.searchParams.set('lang',l);history.replaceState(history.state,'',_u.pathname+_u.search+_u.hash)}catch(e){}
   var y=window.scrollY;
   function redraw(){go(CUR,true,true);window.scrollTo(0,y);try{document.dispatchEvent(new Event('triplang'))}catch(e){}}
@@ -1189,7 +1245,7 @@ function originSeg(cls){
    ['ICN','KUL'].map(function(k){var o=ORIGINS[k];return '<button type="button" data-origin="'+k+'" aria-pressed="'+(ORIGIN===k)+'"><span class="l">'+T(o.ko)+'</span><span class="s">'+o.code+'</span></button>'}).join('')+'</div>';
 }
 function setOrigin(o){
-  if(o===ORIGIN)return;ORIGIN=o;
+  if(o===ORIGIN)return;var _po=ORIGIN;ORIGIN=o;gaEv('switch_origin',{origin:o,from_origin:_po,destination_id:CUR||'home'});
   try{localStorage.setItem('trip-origin-2026',o)}catch(e){}
   $$('[data-origin]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-origin')===o?'true':'false')});
   if(CUR==='home')applyOriginHome();
@@ -1870,9 +1926,9 @@ function fillHotels(c){
       if(q&&(h.n+' '+(p?p.ko:'')).toLowerCase().indexOf(q)<0)return;
       n++;
       var links='<a href="'+gm(h.gq||h.n)+'" target="_blank" rel="noopener noreferrer">Google 지도</a>';
-      if(!bad){var bl=affLink('booking',bookUrl(h,v));links+='<a href="'+esc(bl.href)+'" target="_blank" rel="'+bl.rel+'">Booking.com</a>'}
-      if(h.off&&!bad&&safeUrl(h.off.replace('{ci}',v.ci).replace('{co}',v.co)))links+='<a href="'+esc(h.off.replace('{ci}',v.ci).replace('{co}',v.co))+'" target="_blank" rel="noopener noreferrer">공식 예약</a>';
-      if(safeUrl(h.rev))links+='<a href="'+esc(h.rev)+'" target="_blank" rel="noopener noreferrer">후기·정보</a>';
+      if(!bad){var bl=affLink('booking',bookUrl(h,v));links+='<a href="'+esc(bl.href)+'" data-ga="booking" target="_blank" rel="'+bl.rel+'">Booking.com</a>'}
+      if(h.off&&!bad&&safeUrl(h.off.replace('{ci}',v.ci).replace('{co}',v.co)))links+='<a href="'+esc(h.off.replace('{ci}',v.ci).replace('{co}',v.co))+'" data-ga="hotel_official" target="_blank" rel="noopener noreferrer">공식 예약</a>';
+      if(safeUrl(h.rev))links+='<a href="'+esc(h.rev)+'" data-ga="hotel_review" target="_blank" rel="noopener noreferrer">후기·정보</a>';
       var tr=document.createElement('tr');
       tr.innerHTML='<th>'+esc(h.n)+'<small>'+esc(T[h.t]||'')+'</small></th><td>'+esc(p?p.ko:'')+'<small>'+esc(p&&p.min?p.min:'')+'</small></td><td>'+rich(h.grade)+'</td><td>'+rich(h.feat)+'</td><td>'+confTag(h.conf)+'</td><td><div class="lnk">'+links+'</div></td>';
       applyLang(tr);tb.appendChild(tr);
@@ -2164,6 +2220,7 @@ function go(id,noPush,keep){
   applyLang(document.body);
   if(!noPush){try{history.pushState(null,'',urlFor(id))}catch(e){location.hash=id}}
   syncMeta(id);
+  if(!keep)gaPageView(id);
   var ss=document.getElementById('seo-static');if(ss&&ss.parentNode)ss.parentNode.removeChild(ss);
   if(!keep)window.scrollTo(0,0);
 }
