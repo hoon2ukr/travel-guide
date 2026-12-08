@@ -1,18 +1,4 @@
 User-agent: *
 Allow: /
 
-# 검색 로봇과 AI 크롤러를 허용한다.
-User-agent: GPTBot
-Allow: /
-User-agent: ClaudeBot
-Allow: /
-User-agent: Claude-Web
-Allow: /
-User-agent: PerplexityBot
-Allow: /
-User-agent: Google-Extended
-Allow: /
-User-agent: CCBot
-Allow: /
-
 Sitemap: https://hoon2ukr.github.io/travel-guide/sitemap.xml
