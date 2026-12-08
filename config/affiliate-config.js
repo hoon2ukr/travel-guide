@@ -84,7 +84,7 @@
       {
         id: 'maldives-couple-2027',
         title: 'Maldives Couple Travel Guide 2027',
-        price: 9.9, priceLabel: '$9.90', url: 'https://hooniverse67.gumroad.com/l/maldives-couple-guide',
+        price: 4.9, priceLabel: '$4.90', url: 'https://hooniverse67.gumroad.com/l/maldives-couple-guide',
         desc: {
           ko: '커플 여행자를 위한 몰디브 여행 가이드 2027년판입니다.',
           en: 'A Maldives travel guide for couples, 2027 edition.',
@@ -94,7 +94,7 @@
       {
         id: 'ai-prompts-50',
         title: '50 Copy-Paste AI Prompts',
-        price: 9, priceLabel: '$9', url: 'https://hooniverse67.gumroad.com/l/ai-prompts-50',
+        price: 3.9, priceLabel: '$3.90', url: 'https://hooniverse67.gumroad.com/l/ai-prompts-50',
         desc: {
           ko: '복사해서 바로 붙여 쓰는 AI 프롬프트 50개 모음입니다.',
           en: 'A set of 50 AI prompts you can copy and paste as they are.',
@@ -104,7 +104,7 @@
       {
         id: 'korea-survival-2026',
         title: '2026 Korea Travel Survival Kit',
-        price: 4.9, priceLabel: '$4.90', url: 'https://hooniverse67.gumroad.com/l/korea-travel-survival-kit',
+        price: 2.9, priceLabel: '$2.90', url: 'https://hooniverse67.gumroad.com/l/korea-travel-survival-kit',
         desc: {
           ko: '2026년 한국 여행을 위한 생존 키트입니다.',
           en: 'A 2026 survival kit for travel in Korea.',
