@@ -1,0 +1,129 @@
+# 세계 여행 백서 2026 (World Travel Guide 2026)
+
+> A travel guide to 89 destinations in 42 countries for travelers departing Korea. Flights, visas, stays, costs, safety and December weather, viewable from Incheon or Kuala Lumpur.
+
+한국 출발 여행자를 위한 2026 세계 여행 백서. 지구본에서 나라를 눌러 고르고, 89곳·42개국의 직항·비행시간, 비자, 숙소, 비용, 안전, 월별 날씨를 인천·쿠알라룸푸르 출발 기준으로 비교하고 챕터별로 읽어 보세요.
+
+## 사이트 안내
+
+- 언어: 한국어(원문), English, 简体中文 (화면 오른쪽 위 버튼으로 전환)
+- 출발지: 인천(ICN) 기준, 쿠알라룸푸르(KUL) 출발로 전환 가능
+- 기준일: 2026-12-08. 가격·운항·입국 규정은 변동되므로 예약 전 재확인이 필요하다.
+- 직접 확인하지 못한 값은 "일반 상식", "자료 없음"으로 표시했다. 외교부 여행경보 단계는 챕터에서 직접 확인하지 못한 곳이 대부분이다.
+- 문의: hoon2u@naver.com
+- Honest Review Note: https://honestreviewnote.blogspot.com
+- Naver Blog: https://m.blog.naver.com/huginara
+- YouTube: https://youtube.com/@sehoon4u
+
+## 동북아 (Northeast Asia)
+
+- [타이베이 · 대만](https://hoon2ukr.github.io/travel-guide/#taipei): 3시간 거리 도시 휴가. 야시장, 온천, 지우펀 당일치기
+- [홋카이도·삿포로 · 일본](https://hoon2ukr.github.io/travel-guide/#hokkaido): 눈 덮인 삿포로, 노보리베츠 온천, 니세코 스키까지 직항 한 번에
+- [장가계 · 중국](https://hoon2ukr.github.io/travel-guide/#zhangjiajie): 인천 직항 3시간 반, 아바타 산과 유리다리
+- [몽골 · 몽골](https://hoon2ukr.github.io/travel-guide/#mongolia): 울란바토르·테를지에서 고비 사막, 홉스골까지 지프 투어
+- [도쿄 · 일본](https://hoon2ukr.github.io/travel-guide/#tokyo): 일루미네이션과 오마카세, 하코네 온천까지 2시간대 직항으로
+- [오사카·교토 · 일본](https://hoon2ukr.github.io/travel-guide/#osaka): 도톤보리 먹거리, 교토 사찰과 가이세키, 나라·고베 당일까지 직항 2시간 거리
+- [후쿠오카·유후인 · 일본](https://hoon2ukr.github.io/travel-guide/#fukuoka): 직항 1시간 반, 하카타 먹거리에 유후인 온천 료칸 1박
+- [오키나와 · 일본](https://hoon2ukr.github.io/travel-guide/#okinawa): 직항 2시간 반, 겨울에도 따뜻한 리조트·고래·복원된 슈리성
+- [홍콩·마카오 · 홍콩](https://hoon2ukr.github.io/travel-guide/#hongkong): 4시간 직항, 야경·딤섬·마카오 당일 연계
+- [제주 · 한국](https://hoon2ukr.github.io/travel-guide/#jeju): 렌터카로 도는 겨울 바다, 한라산 눈꽃, 온수풀 호캉스
+- [서울 · 한국](https://hoon2ukr.github.io/travel-guide/#seoul): 궁궐과 한강, 12월은 빛 축제와 제야의 종
+- [부산 · 한국](https://hoon2ukr.github.io/travel-guide/#busan): 바다와 야경, 국밥, KTX로 2시간 17분
+- [강릉 · 한국](https://hoon2ukr.github.io/travel-guide/#gangneung): 안목 커피거리, 경포 호수, 정동진 일출까지 KTX로 닿는 동해
+- [상하이 · 중국](https://hoon2ukr.github.io/travel-guide/#shanghai): 인천·김포 직항 2시간, 야경·미식·수향 근교
+- [베이징 · 중국](https://hoon2ukr.github.io/travel-guide/#beijing): 인천 직항 2시간, 궁궐·장성·후퉁 골목
+- [하얼빈 · 중국](https://hoon2ukr.github.io/travel-guide/#harbin): 영하 20도 빙설 축제, 직항 약 2시간
+- [청두 · 중국](https://hoon2ukr.github.io/travel-guide/#chengdu): 판다 기지와 쓰촨 요리, 직항 3시간 반대
+- [가오슝·타이난 · 대만](https://hoon2ukr.github.io/travel-guide/#kaohsiung): 보얼 예술특구 노을과 타이난 골목 먹거리
+
+## 동남아 (Southeast Asia)
+
+- [발리 · 인도네시아](https://hoon2ukr.github.io/travel-guide/#bali): 우붓의 논, 울루와뚜의 절벽, 짱구의 서핑. 한 섬에 세 가지 휴가
+- [코모도 · 인도네시아](https://hoon2ukr.github.io/travel-guide/#komodo): 드래곤·파다르 일출·핑크비치를 배로 도는 섬 휴가
+- [자카르타 · 인도네시아](https://hoon2ukr.github.io/travel-guide/#jakarta): 모나스·코타투아와 쇼핑몰 카페, 7시간 직항
+- [호치민·다낭·푸꾸옥 · 베트남](https://hoon2ukr.github.io/travel-guide/#vietnam): 호치민의 도시, 다낭·호이안의 해변과 골목, 푸꾸옥의 리조트
+- [끄라비·푸켓 · 태국](https://hoon2ukr.github.io/travel-guide/#thailand): 푸켓의 번화가, 끄라비의 석회암 절벽, 섬 투어의 안다만해
+- [보홀 · 필리핀](https://hoon2ukr.github.io/travel-guide/#bohol): 직항 5시간, 알로나 호핑과 초콜릿힐
+- [싱가포르 · 싱가포르](https://hoon2ukr.github.io/travel-guide/#singapore): 6시간 반 직항, 안전하고 깔끔한 도시국가
+- [코타키나발루 · 말레이시아](https://hoon2ukr.github.io/travel-guide/#kotakinabalu): 탄중아루 선셋, 5개 섬 호핑, 키나발루산까지 하나로
+- [셈포르나 · 말레이시아](https://hoon2ukr.github.io/travel-guide/#semporna): 시파단·마부 다이빙과 스노클링, 안전 확인 먼저
+- [페낭 · 말레이시아](https://hoon2ukr.github.io/travel-guide/#penang): 조지타운 스트리트 아트·길거리 음식, 바투 페링기 해변
+- [랑카위 · 말레이시아](https://hoon2ukr.github.io/travel-guide/#langkawi): 면세 섬, 스카이캡·맹그로브·섬 호핑을 한 번에
+- [르당 섬 · 말레이시아](https://hoon2ukr.github.io/travel-guide/#redang): 트렝가누 해양공원의 산호·거북이·블랙팁 상어, 3~10월 한정
+- [카메론 하이랜드 · 말레이시아](https://hoon2ukr.github.io/travel-guide/#cameron): BOH 차밭, 딸기농장, 모스 포레스트가 있는 서늘한 고원
+- [말라카·이포 · 말레이시아](https://hoon2ukr.github.io/travel-guide/#malacca): KL 경유 2시간 반, 페라나칸 말라카와 올드타운·동굴 사원 이포
+- [조호바루 · 말레이시아](https://hoon2ukr.github.io/travel-guide/#johor): 싱가포르 옆 저렴한 물가, 레고랜드와 올드타운
+- [나트랑 · 베트남](https://hoon2ukr.github.io/travel-guide/#nhatrang): 깜란 풀빌라·머드 온천·4섬 호핑, 부부 가성비 휴양
+- [방콕 · 태국](https://hoon2ukr.github.io/travel-guide/#bangkok): 5시간대 직항, 루프탑·마사지·길거리 미식 도시
+- [쿠알라룸푸르 · 말레이시아](https://hoon2ukr.github.io/travel-guide/#kl): 트윈타워 야경·먹자골목·근교 사원, 직항 6시간 반
+- [하노이·하롱베이 · 베트남](https://hoon2ukr.github.io/travel-guide/#hanoi): 올드쿼터 분짜·에그커피, 하롱베이 크루즈, 닌빈 짱안
+- [사파 · 베트남](https://hoon2ukr.github.io/travel-guide/#sapa): 계단식 논·판시판 케이블카·소수민족 마을 트레킹
+- [달랏 · 베트남](https://hoon2ukr.github.io/travel-guide/#dalat): 해발 약 1,500m 고원, 쑤언흐엉 호수·커피·폭포 액티비티
+- [치앙마이 · 태국](https://hoon2ukr.github.io/travel-guide/#chiangmai): 올드시티 사원·님만해민 카페·도이수텝, 건기 성수기
+- [코사무이 · 태국](https://hoon2ukr.github.io/travel-guide/#kohsamui): 방콕 환승으로 닿는 섬 휴양, 12월은 비 끝물
+- [파타야 · 태국](https://hoon2ukr.github.io/travel-guide/#pattaya): 방콕 공항에서 2시간, 12월 건기 해변 도시
+- [세부·오슬롭 · 필리핀](https://hoon2ukr.github.io/travel-guide/#cebu): 직항 4시간대, 막탄 리조트와 고래상어
+- [보라카이 · 필리핀](https://hoon2ukr.github.io/travel-guide/#boracay): 화이트 비치와 선셋, 12월 건기 성수기
+- [시엠립(앙코르와트) · 캄보디아](https://hoon2ukr.github.io/travel-guide/#siemreap): 앙코르 유적 3일, 12월은 건기 성수기
+- [방비엥·루앙프라방 · 라오스](https://hoon2ukr.github.io/travel-guide/#vangvieng): 고속철로 잇는 방비엥 풍경과 루앙프라방, 12월 건기
+- [롬복·길리 · 인도네시아](https://hoon2ukr.github.io/travel-guide/#lombok): 차 없는 길리 섬과 한적한 남부 해변을 잇는 휴양
+- [마나도·부나켄 · 인도네시아](https://hoon2ukr.github.io/travel-guide/#manado): 인천 직항으로 가는 부나켄 해양공원과 북술라웨시
+
+## 남아시아 (South Asia)
+
+- [몰디브 · 몰디브](https://hoon2ukr.github.io/travel-guide/#maldives): 섬 하나가 숙소 하나. 로컬 섬과 리조트 사이에서 고르는 휴양
+- [스리랑카 · 스리랑카](https://hoon2ukr.github.io/travel-guide/#srilanka): 사원, 차 농장, 기차 여행, 남부 해변. 기사와 도는 한 바퀴
+- [타지마할·갠지스강 · 인도](https://hoon2ukr.github.io/travel-guide/#india): 타지마할과 갠지스강, 델리에서 시작하는 북인도 3도시
+- [포카라·카트만두 · 네팔](https://hoon2ukr.github.io/travel-guide/#kathmandu): 카트만두 직항 후 국내선 25분, 12월은 맑고 선선한 건기
+
+## 중앙아시아 (Central Asia)
+
+- [사마르칸트·타슈켄트 · 우즈베키스탄](https://hoon2ukr.github.io/travel-guide/#samarkand): 레기스탄과 구르 에미르, 고속철로 잇는 타슈켄트·부하라
+- [알마티 · 카자흐스탄](https://hoon2ukr.github.io/travel-guide/#almaty): 인천 직항 약 7시간, 12월은 침불락 스키 시즌
+
+## 오세아니아 (Oceania)
+
+- [퍼스 · 호주](https://hoon2ukr.github.io/travel-guide/#perth): 인도양 석양과 로트네스트 쿼카의 서호주
+- [멜버른 · 호주](https://hoon2ukr.github.io/travel-guide/#melbourne): 카페 골목과 12사도, 펭귄 퍼레이드의 빅토리아주
+- [시드니 · 호주](https://hoon2ukr.github.io/travel-guide/#sydney): 하버 브리지·본다이·블루마운틴, 한여름 12월
+- [골드코스트·브리즈번 · 호주](https://hoon2ukr.github.io/travel-guide/#goldcoast): 해변·테마파크·코알라, 브리즈번 도시 산책
+- [퀸스타운·오클랜드 · 뉴질랜드](https://hoon2ukr.github.io/travel-guide/#queenstown): 와카티푸 호수·밀포드 사운드, 12월은 긴 낮의 여름 성수기
+
+## 유럽 (Europe)
+
+- [밀라노 · 이탈리아](https://hoon2ukr.github.io/travel-guide/#milan): 두오모와 최후의 만찬, 12월은 크리스마스 마켓
+- [로마 · 이탈리아](https://hoon2ukr.github.io/travel-guide/#rome): 콜로세움과 바티칸, 12월은 트리와 야경의 로마
+- [바르셀로나 · 스페인](https://hoon2ukr.github.io/travel-guide/#barcelona): 가우디와 타파스, 12월에도 맑은 지중해 도시
+- [융푸라우 · 스위스](https://hoon2ukr.github.io/travel-guide/#jungfrau): 눈 덮인 알프스와 톱 오브 유럽, 겨울 산악 열차 여행
+- [런던 · 영국](https://hoon2ukr.github.io/travel-guide/#london): 무료 박물관·웨스트엔드·크리스마스 조명의 도시
+- [파리 · 프랑스](https://hoon2ukr.github.io/travel-guide/#paris): 직항 14시간, 12월은 마켓과 조명의 겨울 도시
+- [프라하 · 체코](https://hoon2ukr.github.io/travel-guide/#prague): 구시가와 카를교, 12월은 크리스마스 마켓
+- [부다페스트 · 헝가리](https://hoon2ukr.github.io/travel-guide/#budapest): 다뉴브 야경과 온천, 12월은 크리스마스 마켓
+- [마드리드·톨레도 · 스페인](https://hoon2ukr.github.io/travel-guide/#madrid): 미술관과 광장, 기차로 닿는 중세 도시 톨레도
+- [리스본·포르투 · 포르투갈](https://hoon2ukr.github.io/travel-guide/#lisbon): 언덕과 트램, 타일 골목의 리스본에 포르투를 더하다
+- [피렌체 · 이탈리아](https://hoon2ukr.github.io/travel-guide/#florence): 두오모와 우피치, 12월은 조명과 한산함
+- [베네치아 · 이탈리아](https://hoon2ukr.github.io/travel-guide/#venice): 산마르코와 곤돌라, 12월은 안개와 아쿠아 알타
+- [아테네·산토리니 · 그리스](https://hoon2ukr.github.io/travel-guide/#athens): 12월 아테네는 한산한 유적과 조명, 산토리니는 겨울잠
+- [암스테르담 · 네덜란드](https://hoon2ukr.github.io/travel-guide/#amsterdam): 직항 14시간, 운하에 불 켜지는 12월 도시
+- [뮌헨·노이슈반슈타인 · 독일](https://hoon2ukr.github.io/travel-guide/#munich): 직항 13시간, 마켓과 성의 12월 바이에른
+
+## 북미·태평양 (North America & Pacific)
+
+- [하와이 · 미국](https://hoon2ukr.github.io/travel-guide/#hawaii): 직항 8시간 반, 와이키키와 노스쇼어의 겨울 바다
+- [뉴욕 · 미국](https://hoon2ukr.github.io/travel-guide/#newyork): 직항 14시간, 12월은 트리와 브로드웨이의 도시
+- [라스베이거스·그랜드캐니언 · 미국](https://hoon2ukr.github.io/travel-guide/#lasvegas): 스트립 쇼와 그랜드캐니언 사우스림, 12월은 서늘한 사막
+- [로스앤젤레스 · 미국](https://hoon2ukr.github.io/travel-guide/#la): 직항 11시간, 산타모니카 해변부터 할리우드·디즈니랜드까지
+- [샌프란시스코 · 미국](https://hoon2ukr.github.io/travel-guide/#sf): 직항 약 11시간, 금문교·케이블카·나파 밸리 근교
+- [괌 · 괌·사이판(미국령)](https://hoon2ukr.github.io/travel-guide/#guam): 직항 4시간 반, 투몬 해변과 쇼핑을 한 번에
+- [사이판 · 괌·사이판(미국령)](https://hoon2ukr.github.io/travel-guide/#saipan): 직항 4시간 반, 마나가하 섬과 그로토 다이빙
+- [밴쿠버·밴프 · 캐나다](https://hoon2ukr.github.io/travel-guide/#vancouver): 직항 10시간, 비 오는 항구도시와 눈 덮인 로키
+- [칸쿤 · 멕시코](https://hoon2ukr.github.io/travel-guide/#cancun): 직항 없는 먼 길, 대신 12월 건기의 에메랄드빛 바다
+
+## 중동·아프리카 (Middle East & Africa)
+
+- [이스탄불 · 터키](https://hoon2ukr.github.io/travel-guide/#istanbul): 하기아 소피아와 바자르, 보스포루스 페리까지 도보와 트램으로 도는 도시
+- [두바이 · 아랍에미리트](https://hoon2ukr.github.io/travel-guide/#dubai): 초고층·사막·쇼핑, 12월이 제철인 도시
+- [카이로 · 이집트](https://hoon2ukr.github.io/travel-guide/#cairo): 기자 피라미드, 그랜드 이집트 박물관, 칸 엘 칼릴리까지 한 도시에
+- [카파도키아·안탈리아 · 터키](https://hoon2ukr.github.io/travel-guide/#cappadocia): 눈 덮인 기암과 동굴 호텔의 카파도키아, 비 오는 지중해 안탈리아
+- [마라케시 · 모로코](https://hoon2ukr.github.io/travel-guide/#marrakech): 제마 엘프나 광장, 리아드 숙소, 사하라 2박 투어까지 한 번에
+- [페트라·와디럼 · 요르단](https://hoon2ukr.github.io/travel-guide/#petra): 페트라, 와디럼 사막 캠프, 사해, 암만을 4~5일에 엮는 일정
