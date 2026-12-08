@@ -984,6 +984,26 @@ input[type=checkbox]{width:16px;height:16px}
 .rprice{color:var(--muted)}
 .rbtn{display:inline-block;padding:8px 16px;border-radius:8px;background:var(--ac);color:var(--on-ac,#fff);font-weight:700;text-decoration:none;font-size:14px}
 .rbtn.off{background:transparent;border:1px dashed var(--muted);color:var(--muted);cursor:not-allowed}
+/* ===== 여권 이름 커스텀 (2026-12-09) ===== */
+.passport{display:flex;flex-wrap:wrap;align-items:center;gap:9px 16px;margin:0 0 18px}
+.passport .issuer{margin:0}
+.issuer .pn{display:inline-flex;align-items:center;gap:5px;margin-left:6px;padding:0 1px 2px;border:0;border-bottom:1.5px dotted color-mix(in srgb,var(--stampink) 45%,transparent);background:none;cursor:text;font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:.02em;color:var(--ink-warm);line-height:1.2;border-radius:0}
+.issuer .pn:hover,.issuer .pn:focus-visible{border-bottom-color:var(--stampink);background:color-mix(in srgb,var(--stampink) 7%,transparent)}
+.issuer .pn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.issuer .pni{width:11px;height:11px;opacity:.4;flex:none;transition:opacity .15s}
+.issuer .pn:hover .pni,.issuer .pn:focus-visible .pni{opacity:.85}
+.issuer .pn-in{font-family:var(--display);font-weight:700;font-size:20px;color:var(--ink-warm);background:var(--panel);border:1.5px solid var(--stampink);border-radius:5px;padding:0 6px;max-width:12em;line-height:1.35;letter-spacing:.02em;margin-left:4px}
+.issuer .pn-in:focus{outline:2px solid var(--brand);outline-offset:1px}
+.ppshare{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:1.5px solid color-mix(in srgb,var(--stampink) 38%,var(--line));border-radius:999px;background:color-mix(in srgb,var(--panel) 72%,transparent);color:var(--stampink);font:700 11.5px/1.2 var(--mono);letter-spacing:.05em;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.ppshare svg{width:13px;height:13px;flex:none}
+.ppshare:hover,.ppshare:focus-visible{background:var(--panel);border-color:var(--stampink)}
+.ppshare:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.ppshare.done{background:#0F3B44;border-color:#0F3B44;color:#fff}
+.hero h1{overflow-wrap:anywhere}
+.hero h1.pp-long{font-size:clamp(30px,5.2vw,56px)}
+@media (prefers-color-scheme:dark){.issuer .pn{color:#FFC7B8}.ppshare{color:#FFC7B8}.ppshare.done{background:#FF8D76;border-color:#FF8D76;color:#2A0F08}}
+@media (max-width:959px){.passport{order:2;margin:-6px 0 0;animation:rise .6s .07s both cubic-bezier(.2,.7,.2,1)}}
+@media (max-width:640px){.issuer .pn,.issuer .pn-in{font-size:17px}.ppshare{font-size:11px;padding:5px 10px}.hero h1.pp-long{font-size:clamp(27px,8.6vw,40px)}}
 </style>
 </head>
 <body data-c="home">
@@ -1497,11 +1517,132 @@ function heatSectionHTML(){
    '<div class="hlegend"><span><i class="a"></i>'+FITT(2)+'</span><span><i class="b"></i>'+FITT(1)+'</span><span><i class="c"></i>'+FITT(0)+'</span></div></section>';
   return h;
 }
+/* ===== 여권 이름 커스텀: 발급인·소지인 (2026-12-09) ===== */
+var PP_KEY='trip-passport-2026';
+var PP={from:'',to:''};
+var PP_DEF={ko:{from:'세훈',to:'영숙'},en:{from:'SEHOON',to:'YOUNGSOOK'},zh:{from:'世勋',to:'英淑'}};
+var PP_TITLE_DEF={ko:'영숙',en:'Youngsook',zh:'英淑'};
+function ppLang(){return PP_DEF[LANG]?LANG:'ko'}
+function ppClean(s){return String(s==null?'':s).replace(/[&<>"']/g,'').replace(/\s+/g,' ').trim().slice(0,20)}
+function ppSave(){try{localStorage.setItem(PP_KEY,JSON.stringify({from:PP.from,to:PP.to}))}catch(e){}}
+function ppLoad(){
+  var f='',t='';
+  try{var u=new URLSearchParams(location.search);f=ppClean(u.get('from'));t=ppClean(u.get('to'))}catch(e){}
+  if(f||t){PP.from=f;PP.to=t;ppSave();return}
+  try{var s=JSON.parse(localStorage.getItem(PP_KEY)||'{}');PP.from=ppClean(s.from);PP.to=ppClean(s.to)}catch(e){PP.from='';PP.to=''}
+}
+function ppName(k){return PP[k]||PP_DEF[ppLang()][k]}
+function ppTitleName(){return PP.to||PP_TITLE_DEF[ppLang()]}
+/* 한국어 호격 조사: 받침이 있으면 아, 없으면 야. 한글이 아니면 붙이지 않는다 */
+function ppJosa(n){
+  var s=String(n||''),c=s.charCodeAt(s.length-1);
+  if(!(c>=0xAC00&&c<=0xD7A3))return '';
+  return ((c-0xAC00)%28)?'아':'야';
+}
+function ppTitleHTML(){
+  var n=esc(ppTitleName());
+  if(LANG==='en')return 'Where Next,<br>'+n+'?';
+  if(LANG==='zh')return n+'，<br>下一站去哪？';
+  return n+ppJosa(ppTitleName())+',<br>어디갈까?';
+}
+function ppBadgeHTML(k){
+  var lab=k==='from'?L3('발급인','ISSUED BY','发行'):L3('소지인','HOLDER','持有人');
+  var al=L3((k==='from'?'발급인':'소지인')+' 이름 바꾸기','Change '+(k==='from'?'issuer':'holder')+' name','修改'+(k==='from'?'发行人':'持有人')+'姓名');
+  return '<span>'+lab+' <button type="button" class="pn" data-pp-edit="'+k+'" aria-label="'+esc(al)+'" title="'+esc(al)+'">'+esc(ppName(k))+
+    '<svg class="pni" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 19.5h3.6L18.4 9.2a2 2 0 0 0-2.8-2.8L5.3 16.7l-.8 2.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button></span>';
+}
+function ppDedication(){
+  var f=ppName('from'),t=ppName('to');
+  if(LANG==='en')return 'A travel guide from '+f+' to '+t;
+  if(LANG==='zh')return f+'送给'+t+'的旅行指南';
+  return f+' 님이 '+t+' 님에게 보내는 여행 백서';
+}
+function ppShareIcon(){
+  return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1L10.8 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14 11a5 5 0 0 0-7.1 0l-2 2a5 5 0 0 0 7.1 7.1L13.2 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+}
+function ppShareLabel(){return ppShareIcon()+L3('내 여권 링크 복사','Copy my passport link','复制我的护照链接')}
+function ppShareBtnHTML(){return '<button type="button" class="ppshare" data-pp-share>'+ppShareLabel()+'</button>'}
+function ppIssuerHTML(){
+  return '<div class="passport" data-notr="1"><p class="issuer" id="heroIssuer" aria-label="'+esc(ppDedication())+'">'+ppBadgeHTML('from')+ppBadgeHTML('to')+'</p>'+ppShareBtnHTML()+'</div>';
+}
+function ppRender(){
+  var h=document.querySelector('#view .hero h1');
+  if(h){h.classList.toggle('pp-long',ppTitleName().length>8);h.innerHTML=ppTitleHTML()}
+  var p=document.getElementById('heroIssuer');
+  if(p){p.innerHTML=ppBadgeHTML('from')+ppBadgeHTML('to');p.setAttribute('aria-label',ppDedication())}
+}
+function ppSyncURL(){
+  try{
+    var u=new URL(location.href);
+    if(PP.to)u.searchParams.set('to',PP.to);else u.searchParams.delete('to');
+    if(PP.from)u.searchParams.set('from',PP.from);else u.searchParams.delete('from');
+    history.replaceState(history.state,'',u.pathname+u.search+u.hash);
+  }catch(e){}
+}
+function ppEdit(k){
+  var btn=document.querySelector('.issuer .pn[data-pp-edit="'+k+'"]');
+  if(!btn)return;
+  var cur=ppName(k),inp=document.createElement('input');
+  inp.type='text';inp.className='pn-in';inp.value=cur;inp.maxLength=20;
+  inp.setAttribute('aria-label',btn.getAttribute('aria-label'));
+  inp.setAttribute('autocomplete','off');inp.setAttribute('spellcheck','false');
+  inp.style.width=Math.max(4,Math.min(12,cur.length+2))+'ch';
+  btn.parentNode.replaceChild(inp,btn);
+  inp.focus();try{inp.select()}catch(e){}
+  var fin=false;
+  function close(save){
+    if(fin)return;fin=true;
+    if(save){
+      var v=ppClean(inp.value),defs=[PP_DEF[ppLang()][k],PP_TITLE_DEF[ppLang()],PP_DEF.ko[k],PP_TITLE_DEF.ko];
+      var nv=(v===''||defs.indexOf(v)>=0)?'':v;
+      if(nv!==PP[k]){PP[k]=nv;ppSave();ppSyncURL();gaEv('customize_passport',{field:k,custom:PP[k]?'yes':'no'})}
+    }
+    ppRender();
+  }
+  inp.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){e.preventDefault();close(true)}
+    else if(e.key==='Escape'){e.preventDefault();close(false)}
+  });
+  inp.addEventListener('blur',function(){close(true)});
+}
+function ppShareURL(){
+  var q=[];
+  if(LANG!=='ko')q.push('lang='+encodeURIComponent(LANG));
+  if(PP.to)q.push('to='+encodeURIComponent(PP.to));
+  if(PP.from)q.push('from='+encodeURIComponent(PP.from));
+  return location.origin+location.pathname+(q.length?'?'+q.join('&'):'');
+}
+function ppShare(){
+  var url=ppShareURL(),b=document.querySelector('[data-pp-share]');
+  function ok(){
+    gaEv('customize_passport',{action:'share_link',holder_custom:PP.to?'yes':'no',issuer_custom:PP.from?'yes':'no'});
+    if(!b)return;
+    b.classList.add('done');b.textContent=L3('복사했어요','Link copied','链接已复制');
+    setTimeout(function(){if(!b)return;b.classList.remove('done');b.innerHTML=ppShareLabel()},2400);
+  }
+  function fb(){
+    try{
+      var t=document.createElement('textarea');t.value=url;t.setAttribute('readonly','');
+      t.style.position='fixed';t.style.left='-9999px';document.body.appendChild(t);t.select();
+      var r=document.execCommand('copy');document.body.removeChild(t);
+      if(r)ok();else window.prompt(L3('아래 링크를 복사해 주세요','Copy this link','请复制此链接'),url);
+    }catch(e){window.prompt(L3('아래 링크를 복사해 주세요','Copy this link','请复制此链接'),url)}
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(ok,fb);else fb();
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('[data-pp-edit]');
+  if(b){e.preventDefault();e.stopPropagation();ppEdit(b.getAttribute('data-pp-edit'));return}
+  var s=e.target.closest&&e.target.closest('[data-pp-share]');
+  if(s){e.preventDefault();e.stopPropagation();ppShare()}
+},true);
+ppLoad();
+
 function renderHome(){
   var cg=countryGroups(),dn=dirCount();
   var h='<svg class="inkdefs" aria-hidden="true" focusable="false"><filter id="inkrough-s" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale=".8"/></filter><filter id="inkrough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter></svg><section class="hero"><div class="hero-l">'+
-   '<h1>영숙아,<br>어디갈까?</h1>'+
-   '<p class="issuer" aria-label="'+L3('세훈이 영숙에게 보내는 여행 백서','A travel guide from Sehoon to Youngsook','世勋送给英淑的旅行指南')+'"><span>'+L3('발급인','ISSUED BY','发行')+' <b>'+L3('세훈','SEHOON','世勋')+'</b></span><span>'+L3('소지인','HOLDER','持有人')+' <b>'+L3('영숙','YOUNGSOOK','英淑')+'</b></span></p>'+
+   '<h1 data-notr="1">'+ppTitleHTML()+'</h1>'+
+   ppIssuerHTML()+
    '<div class="originrow"><span class="ol">출발지</span>'+originSeg('big')+'</div>'+
    '<p class="hsub" id="hsub">'+esc(hsubText())+'</p>'+
    '<div class="herosearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="hsearch" type="search" placeholder="도시, 나라, 직항, 휴양 …" aria-label="여행지 검색" autocomplete="off"><ul class="sres" id="hres" role="listbox" hidden></ul></div>'+
