@@ -1,0 +1,35 @@
+{
+ "_note": "몰디브·스리랑카는 기존 데이터에 외교부 경보 문장이 없어, 2026-12-10 0404 헤더(전 지역 여행유의)를 입국 항목에 추가. 항목 추가이므로 append 형식.",
+ "edits": [
+  {
+   "id": "maldives",
+   "path": [
+    "entry",
+    "items"
+   ],
+   "append": true,
+   "old": null,
+   "new": "외교부 여행경보: 외교부 해외안전여행(0404) 몰디브 페이지는 전 지역을 여행유의(1단계)로 표시한다(2026-12-10 외교부 0404 직접 확인). 출발 전 https://www.0404.go.kr/ntnSafetyInfo/309/detail 에서 다시 확인한다."
+  },
+  {
+   "id": "srilanka",
+   "path": [
+    "entry",
+    "items"
+   ],
+   "append": true,
+   "old": null,
+   "new": "외교부 여행경보: 외교부 해외안전여행(0404) 스리랑카 페이지는 전 지역을 여행유의(1단계)로 표시한다(2026-12-10 외교부 0404 직접 확인). 출발 전 https://www.0404.go.kr/ntnSafetyInfo/124/detail 에서 다시 확인한다."
+  }
+ ],
+ "tr": {
+  "외교부 여행경보: 외교부 해외안전여행(0404) 몰디브 페이지는 전 지역을 여행유의(1단계)로 표시한다(2026-12-10 외교부 0404 직접 확인). 출발 전 https://www.0404.go.kr/ntnSafetyInfo/309/detail 에서 다시 확인한다.": {
+   "en": "Korean MOFA travel alert: the ministry's overseas safety site (0404) shows all of Maldives at level 1 (Travel Caution) (checked directly on 2026-12-10). Check again before departure at https://www.0404.go.kr/ntnSafetyInfo/309/detail.",
+   "zh": "韩国外交部旅行警示：外交部海外安全旅行网站（0404）将马尔代夫全境列为1级（旅行留意）（2026-12-10直接核对）。出发前请在 https://www.0404.go.kr/ntnSafetyInfo/309/detail 再次确认。"
+  },
+  "외교부 여행경보: 외교부 해외안전여행(0404) 스리랑카 페이지는 전 지역을 여행유의(1단계)로 표시한다(2026-12-10 외교부 0404 직접 확인). 출발 전 https://www.0404.go.kr/ntnSafetyInfo/124/detail 에서 다시 확인한다.": {
+   "en": "Korean MOFA travel alert: the ministry's overseas safety site (0404) shows all of Sri Lanka at level 1 (Travel Caution) (checked directly on 2026-12-10). Check again before departure at https://www.0404.go.kr/ntnSafetyInfo/124/detail.",
+   "zh": "韩国外交部旅行警示：外交部海外安全旅行网站（0404）将斯里兰卡全境列为1级（旅行留意）（2026-12-10直接核对）。出发前请在 https://www.0404.go.kr/ntnSafetyInfo/124/detail 再次确认。"
+  }
+ }
+}
