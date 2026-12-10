@@ -1,0 +1,909 @@
+{
+ "_note": "1그룹(대만 가오슝·일본 5곳·중국 5곳·몽골·홍콩·사마르칸트·알마티). 2026-12-10 외교부 0404 국가별 페이지 헤더(mofa_0404_alerts_2026-12-10.json의 head)로 확인한 사실만 반영. 타이베이는 시범에서 처리해 제외.",
+ "_evidence": {
+  "대만 372": "경보 문구 없음(발령 단계 없음)",
+  "일본 183": "출국권고: 후쿠시마 원전 반경 30km 이내 및 일본 정부 지정 피난지시구역",
+  "중국 189": "여행유의: 특별여행주의보 지정 지역을 제외한 지역 / 특별여행주의보: 티베트 및 신장위구르자치구",
+  "몽골 68": "여행유의: 전 지역",
+  "홍콩 377": "여행유의: 전 지역",
+  "우즈베키스탄 168": "경보 문구 없음(발령 단계 없음)",
+  "카자흐스탄 201": "경보 문구 없음(발령 단계 없음)"
+ },
+ "edits": [
+  {
+   "id": "hokkaido",
+   "path": [
+    "key",
+    4,
+    "b"
+   ],
+   "old": "면세 방식이 11월 1일부터 바뀌었다, 일본 여행경보는 없다",
+   "new": "면세 방식이 11월 1일부터 바뀌었다, 일본 0404 출국권고는 후쿠시마 원전 인근 지정 지역"
+  },
+  {
+   "id": "hokkaido",
+   "path": [
+    "key",
+    4,
+    "t"
+   ],
+   "old": "일본 면세는 2026-11-01 구매분부터 매장 즉시 면세가 아니라 출국할 때 공항에서 환급받는 방식이다(1일 1매장 세전 ¥5,000 이상, 구매 후 90일 이내 반출). 외교부는 2024-07-01 일본 여행경보를 해제했고 후쿠시마 원전 30km 이내 등만 3단계라서 홋카이도는 경보 대상이 아니다(뉴스 인용, 0404.go.kr 직접 확인 못함).",
+   "new": "일본 면세는 2026-11-01 구매분부터 매장 즉시 면세가 아니라 출국할 때 공항에서 환급받는 방식이다(1일 1매장 세전 ¥5,000 이상, 구매 후 90일 이내 반출). 외교부 해외안전여행(0404) 일본 페이지는 후쿠시마 원전 반경 30km 이내 및 일본 정부 지정 피난지시구역을 출국권고(3단계)로 표시한다(2026-12-10 외교부 0404 직접 확인). 2024-07-01 여행유의 해제는 뉴스 인용 이력이다."
+  },
+  {
+   "id": "hokkaido",
+   "path": [
+    "entry",
+    "items",
+    6
+   ],
+   "old": "외교부 여행경보: 일본은 2024-07-01 1단계(여행유의)가 해제됐고 후쿠시마 원전 반경 30km 이내와 피난지시구역만 3단계라는 뉴스 인용이 있다. 홋카이도는 해당 없음. 외교부 해외안전여행 0404.go.kr 일본 페이지는 직접 열람하지 못했으니 출발 전 확인한다.",
+   "new": "외교부 여행경보: 외교부 해외안전여행(0404) 일본 페이지는 후쿠시마 원전 반경 30km 이내 및 일본 정부 지정 피난지시구역을 출국권고(3단계)로 표시한다(2026-12-10 외교부 0404 직접 확인). 2024-07-01 여행유의 해제는 뉴스 인용 이력이다. 출발 전 0404.go.kr 일본 페이지에서 다시 확인한다."
+  },
+  {
+   "id": "hokkaido",
+   "path": [
+    "tips",
+    1,
+    "items",
+    0
+   ],
+   "old": "외교부 일본 여행경보: 2024-07-01 해제, 후쿠시마 원전 30km 이내 등 일부만 3단계(뉴스 인용). 홋카이도는 대상이 아니다. 0404.go.kr 일본 페이지는 직접 확인 못함.",
+   "new": "외교부 일본 여행경보: 0404 일본 페이지는 후쿠시마 원전 반경 30km 이내 및 일본 정부 지정 피난지시구역을 출국권고(3단계)로 표시(2026-12-10 외교부 0404 직접 확인). 2024-07-01 여행유의 해제는 뉴스 이력."
+  },
+  {
+   "id": "hokkaido",
+   "path": [
+    "limits",
+    0
+   ],
+   "old": "WebFetch가 막혀 공식 사이트(JR 홋카이도, 외교부 0404.go.kr, VJW, 스키장, 삿포로시, 외무성)를 직접 열람하지 못했다. 위 값은 검색 결과 요약과 2차 자료이며 conf는 src 이하다. 외교부 일본 여행경보 현재 단계는 2024-07 해제 보도에 근거하고 최신 상태는 직접 확인해야 한다.",
+   "new": "WebFetch가 막혀 공식 사이트(JR 홋카이도, VJW, 스키장, 삿포로시, 외무성)를 직접 열람하지 못했다. 위 값은 검색 결과 요약과 2차 자료이며 conf는 src 이하다. 외교부 0404 일본 페이지는 2026-12-10에 직접 열어 확인했다. 출발 전 다시 확인한다."
+  },
+  {
+   "id": "tokyo",
+   "path": [
+    "key",
+    4,
+    "b"
+   ],
+   "old": "면세 방식이 11월 1일부터 바뀌었고 일본 여행경보는 없다",
+   "new": "면세 방식이 11월 1일부터 바뀌었고 일본 0404 출국권고는 후쿠시마 원전 인근 지정 지역"
+  },
+  {
+   "id": "tokyo",
+   "path": [
+    "key",
+    4,
+    "t"
+   ],
+   "old": "면세는 2026-11-01 구매분부터 출국 공항에서 환급받는 방식이다(1일 1매장 세전 ¥5,000 이상, 구매 후 90일 이내 반출). 외교부는 2024-07-01 일본 여행경보를 해제했고 후쿠시마 원전 30km 이내 등 일부만 3단계다(홋카이도 챕터 인용, 0404.go.kr 직접 확인 못함). 지진·쓰나미 대비는 따로 챙긴다.",
+   "new": "면세는 2026-11-01 구매분부터 출국 공항에서 환급받는 방식이다(1일 1매장 세전 ¥5,000 이상, 구매 후 90일 이내 반출). 외교부 해외안전여행(0404) 일본 페이지는 후쿠시마 원전 반경 30km 이내 및 일본 정부 지정 피난지시구역을 출국권고(3단계)로 표시한다(2026-12-10 외교부 0404 직접 확인). 2024-07-01 여행유의 해제는 홋카이도 챕터에서 인용한 뉴스 이력이다. 지진·쓰나미 대비는 따로 챙긴다."
+  },
+  {
+   "id": "tokyo",
+   "path": [
+    "entry",
+    "items",
+    4
+   ],
+   "old": "외교부 여행경보: 일본은 2024-07-01 해제됐고 후쿠시마 원전 30km 이내 등 일부만 3단계라는 뉴스 인용이 있다(홋카이도 챕터). 현재 단계는 출발 전 0404.go.kr 일본 페이지에서 확인한다.",
+   "new": "외교부 여행경보: 외교부 해외안전여행(0404) 일본 페이지는 후쿠시마 원전 반경 30km 이내 및 일본 정부 지정 피난지시구역을 출국권고(3단계)로 표시한다(2026-12-10 외교부 0404 직접 확인). 2024-07-01 여행유의 해제는 뉴스 인용 이력이다(홋카이도 챕터). 출발 전 0404.go.kr 일본 페이지에서 다시 확인한다."
+  },
+  {
+   "id": "tokyo",
+   "path": [
+    "tips",
+    1,
+    "items",
+    0
+   ],
+   "old": "외교부 일본 여행경보는 2024-07 해제 뉴스가 있고 현재 단계는 확인 못함. 출발 전 0404.go.kr을 본다.",
+   "new": "외교부 일본 여행경보: 0404 일본 페이지는 후쿠시마 원전 반경 30km 이내 및 일본 정부 지정 피난지시구역을 출국권고(3단계)로 표시(2026-12-10 외교부 0404 직접 확인). 출발 전 0404.go.kr에서 다시 확인한다."
+  },
+  {
+   "id": "tokyo",
+   "path": [
+    "sources",
+    27
+   ],
+   "old": [
+    "외교부 해외안전여행 일본 안전정보(홋카이도 챕터 인용, 직접 열람 못함)",
+    "https://0404.go.kr/ntnSafetyInfo/183/detail"
+   ],
+   "new": [
+    "일본 여행경보 (외교부 해외안전여행)",
+    "https://www.0404.go.kr/ntnSafetyInfo/183/detail"
+   ]
+  },
+  {
+   "id": "tokyo",
+   "path": [
+    "limits",
+    0
+   ],
+   "old": "WebFetch로 공식 사이트(JR 동일본, 도쿄메트로, 오다큐, 지브리 미술관, 디즈니, 외교부 0404.go.kr)를 직접 열람하지 못했다. 위 값은 검색 결과 요약이며 서브웨이 티켓 요금은 도쿄메트로 공식 페이지를 인용한 검색 요약이다. 외교부 일본 경보 현재 단계는 확인 못함, 출발 전 0404.go.kr 확인.",
+   "new": "WebFetch로 공식 사이트(JR 동일본, 도쿄메트로, 오다큐, 지브리 미술관, 디즈니)를 직접 열람하지 못했다. 위 값은 검색 결과 요약이며 서브웨이 티켓 요금은 도쿄메트로 공식 페이지를 인용한 검색 요약이다. 외교부 0404 일본 페이지는 2026-12-10에 직접 열어 확인했다. 출발 전 0404.go.kr에서 다시 확인한다."
+  },
+  {
+   "id": "osaka",
+   "path": [
+    "entry",
+    "items",
+    4
+   ],
+   "old": "외교부 여행경보: 일본은 2024-07-01 여행유의 단계가 해제됐고 후쿠시마 원전 30km 이내 등만 3단계라는 뉴스 인용이 있다. 오사카·교토는 해당 없음. 0404.go.kr 일본 페이지는 직접 확인 못함, 출발 전 확인한다.",
+   "new": "외교부 여행경보: 외교부 해외안전여행(0404) 일본 페이지는 후쿠시마 원전 반경 30km 이내 및 일본 정부 지정 피난지시구역을 출국권고(3단계)로 표시한다(2026-12-10 외교부 0404 직접 확인). 2024-07-01 여행유의 해제는 뉴스 인용 이력이다. 출발 전 0404.go.kr 일본 페이지에서 다시 확인한다."
+  },
+  {
+   "id": "osaka",
+   "path": [
+    "tips",
+    2,
+    "items",
+    0
+   ],
+   "old": "외교부 일본 여행경보: 2024-07-01 해제, 후쿠시마 원전 30km 이내 등 일부만 3단계(뉴스 인용). 오사카·교토는 대상이 아니다. 0404.go.kr 일본 페이지는 직접 확인 못함.",
+   "new": "외교부 일본 여행경보: 0404 일본 페이지는 후쿠시마 원전 반경 30km 이내 및 일본 정부 지정 피난지시구역을 출국권고(3단계)로 표시(2026-12-10 외교부 0404 직접 확인). 2024-07-01 여행유의 해제는 뉴스 이력."
+  },
+  {
+   "id": "osaka",
+   "path": [
+    "limits",
+    0
+   ],
+   "old": "WebFetch 없이 검색 결과 요약만 썼다. 공식 사이트(난카이, JR 서일본, 주유패스, USJ, 사찰, 외교부 0404.go.kr, VJW)를 직접 열람하지 못했고 conf는 src 이하다. 외교부 일본 경보 현재 단계는 2024-07 해제 보도에 근거한다.",
+   "new": "WebFetch 없이 검색 결과 요약만 썼다. 공식 사이트(난카이, JR 서일본, 주유패스, USJ, 사찰, VJW)를 직접 열람하지 못했고 conf는 src 이하다. 외교부 0404 일본 페이지는 2026-12-10에 직접 열어 확인했다."
+  },
+  {
+   "id": "fukuoka",
+   "path": [
+    "key",
+    4,
+    "t"
+   ],
+   "old": "객실 노천탕이 있는 방은 12월 주말에 먼저 빠지니 2~3개월 전에 예약한다. 하카타·텐진 야타이는 1시간 안에 먹고 일어나는 게 매너이고 현금이 편하다. 외교부 일본 경보는 2024-07 해제 보도가 근거이며 현재 단계는 0404.go.kr에서 출발 전 확인한다.",
+   "new": "객실 노천탕이 있는 방은 12월 주말에 먼저 빠지니 2~3개월 전에 예약한다. 하카타·텐진 야타이는 1시간 안에 먹고 일어나는 게 매너이고 현금이 편하다. 외교부 해외안전여행(0404) 일본 페이지는 후쿠시마 원전 반경 30km 이내 및 일본 정부 지정 피난지시구역을 출국권고(3단계)로 표시한다(2026-12-10 외교부 0404 직접 확인). 출발 전 0404.go.kr에서 다시 확인한다."
+  },
+  {
+   "id": "fukuoka",
+   "path": [
+    "entry",
+    "items",
+    5
+   ],
+   "old": "외교부 여행경보: 일본은 2024-07-01 1단계(여행유의)가 해제됐고 후쿠시마 원전 30km 이내 등 일부만 3단계라는 뉴스 인용이 있다. 후쿠오카·유후인·벳푸는 대상이 아니다. 외교부 0404.go.kr 일본 페이지는 직접 열람하지 못했으니 출발 전 확인한다.",
+   "new": "외교부 여행경보: 외교부 해외안전여행(0404) 일본 페이지는 후쿠시마 원전 반경 30km 이내 및 일본 정부 지정 피난지시구역을 출국권고(3단계)로 표시한다(2026-12-10 외교부 0404 직접 확인). 2024-07-01 여행유의 해제는 뉴스 인용 이력이다. 출발 전 0404.go.kr 일본 페이지에서 다시 확인한다."
+  },
+  {
+   "id": "fukuoka",
+   "path": [
+    "tips",
+    2,
+    "items",
+    0
+   ],
+   "old": "외교부 일본 경보: 2024-07-01 해제 보도가 근거. 현재 단계는 확인 못함, 출발 전 0404.go.kr 확인",
+   "new": "외교부 일본 경보: 0404 일본 페이지는 후쿠시마 원전 반경 30km 이내 및 일본 정부 지정 피난지시구역을 출국권고(3단계)로 표시(2026-12-10 외교부 0404 직접 확인). 출발 전 0404.go.kr에서 다시 확인한다."
+  },
+  {
+   "id": "fukuoka",
+   "path": [
+    "sources",
+    30
+   ],
+   "old": [
+    "외교부 해외안전여행 일본 안전정보(열람 못함)",
+    "https://0404.go.kr/ntnSafetyInfo/183/detail"
+   ],
+   "new": [
+    "일본 여행경보 (외교부 해외안전여행)",
+    "https://www.0404.go.kr/ntnSafetyInfo/183/detail"
+   ]
+  },
+  {
+   "id": "fukuoka",
+   "path": [
+    "limits",
+    0
+   ],
+   "old": "공식 사이트(JR큐슈, 산큐패스, 니시테쓰, 외교부 0404.go.kr, 다자이후 텐만구, 후쿠오카 타워, 벳푸 지옥 각 시설)를 직접 열람하지 못했다. 가격·시간은 검색 결과 요약과 2차 자료이며 conf는 src 이하다.",
+   "new": "공식 사이트(JR큐슈, 산큐패스, 니시테쓰, 다자이후 텐만구, 후쿠오카 타워, 벳푸 지옥 각 시설)를 직접 열람하지 못했다. 외교부 0404 일본 페이지는 2026-12-10에 직접 열어 확인했다. 가격·시간은 검색 결과 요약과 2차 자료이며 conf는 src 이하다."
+  },
+  {
+   "id": "okinawa",
+   "path": [
+    "key",
+    5,
+    "t"
+   ],
+   "old": "외교부 일본 경보는 직접 확인 못함(출발 전 0404.go.kr). 면세는 2026-11-01 구매분부터 출국 공항에서 환급받는 방식으로 바뀌었다. 오키나와는 미군 기지가 많아 가데나·후텐마 인근은 항공기 소음이 있고, 미군 관련 사건·사고 뉴스는 방문 전 확인한다.",
+   "new": "외교부 해외안전여행(0404) 일본 페이지는 후쿠시마 원전 반경 30km 이내 및 일본 정부 지정 피난지시구역을 출국권고(3단계)로 표시한다(2026-12-10 외교부 0404 직접 확인). 면세는 2026-11-01 구매분부터 출국 공항에서 환급받는 방식으로 바뀌었다. 오키나와는 미군 기지가 많아 가데나·후텐마 인근은 항공기 소음이 있고, 미군 관련 사건·사고 뉴스는 방문 전 확인한다."
+  },
+  {
+   "id": "okinawa",
+   "path": [
+    "entry",
+    "items",
+    4
+   ],
+   "old": "외교부 여행경보: 현재 단계 확인 못함, 출발 전 0404.go.kr 확인. 검색 결과에 2020-03 일본 전 지역 2단계 공지가 보였으나 코로나 시기 조치로 현재 유효한지 확인하지 못했다.",
+   "new": "외교부 여행경보: 외교부 해외안전여행(0404) 일본 페이지는 후쿠시마 원전 반경 30km 이내 및 일본 정부 지정 피난지시구역을 출국권고(3단계)로 표시한다(2026-12-10 외교부 0404 직접 확인). 검색 결과에 보였던 2020-03 일본 전 지역 2단계 공지는 코로나 시기 이력이며 2026-12-10 페이지 헤더에는 표시되지 않는다. 출발 전 0404.go.kr 일본 페이지에서 다시 확인한다."
+  },
+  {
+   "id": "okinawa",
+   "path": [
+    "tips",
+    2,
+    "items",
+    0
+   ],
+   "old": "외교부 일본 경보 현재 단계 확인 못함, 출발 전 0404.go.kr 확인.",
+   "new": "외교부 일본 경보: 0404 일본 페이지는 후쿠시마 원전 반경 30km 이내 및 일본 정부 지정 피난지시구역을 출국권고(3단계)로 표시(2026-12-10 외교부 0404 직접 확인). 출발 전 0404.go.kr에서 다시 확인한다."
+  },
+  {
+   "id": "okinawa",
+   "path": [
+    "limits",
+    0
+   ],
+   "old": "WebFetch 없이 검색 결과 요약만 썼고, 공식 사이트(해양박공원·슈리성·유이레일·외교부 0404.go.kr·항공사)는 직접 열람하지 못했다. 위 값은 2차 자료이며 conf는 src 이하다. 외교부 일본 경보 현재 단계는 확인하지 못했다.",
+   "new": "WebFetch 없이 검색 결과 요약만 썼고, 공식 사이트(해양박공원·슈리성·유이레일·항공사)는 직접 열람하지 못했다. 위 값은 2차 자료이며 conf는 src 이하다. 외교부 0404 일본 페이지는 2026-12-10에 직접 열어 확인했다."
+  },
+  {
+   "id": "zhangjiajie",
+   "path": [
+    "entry",
+    "items",
+    5
+   ],
+   "old": "안전: 중국 여행경보는 특별여행주의보 지역(티베트·신장) 외 1단계 여행유의로 확인(0404.go.kr 요약). 장가계 별도 경보는 확인되지 않았다. 반간첩법은 외국인에게도 적용되니 군사·정부 시설과 지도·측량 촬영을 피한다.",
+   "new": "안전: 외교부 해외안전여행(0404) 중국 페이지는 특별여행주의보 지정 지역(티베트 및 신장위구르자치구)을 제외한 지역을 여행유의(1단계)로 표시한다(2026-12-10 외교부 0404 직접 확인). 장가계 별도 경보는 확인되지 않았다. 반간첩법은 외국인에게도 적용되니 군사·정부 시설과 지도·측량 촬영을 피한다."
+  },
+  {
+   "id": "zhangjiajie",
+   "path": [
+    "tips",
+    1,
+    "items",
+    0
+   ],
+   "old": "외교부 여행경보: 중국은 티베트·신장을 제외한 지역이 1단계 여행유의로 확인된다(0404.go.kr 요약, 장가계 별도 경보는 못 봄). 출발 전 0404.go.kr에서 현재 단계를 직접 확인한다.",
+   "new": "외교부 여행경보: 중국은 티베트·신장위구르자치구가 특별여행주의보 지역이고 그 외 지역은 여행유의(1단계)다(2026-12-10 외교부 0404 직접 확인). 장가계 별도 경보는 못 봤다. 출발 전 0404.go.kr에서 다시 확인한다."
+  },
+  {
+   "id": "zhangjiajie",
+   "path": [
+    "sources",
+    10
+   ],
+   "old": [
+    "외교부 해외안전여행",
+    "https://0404.go.kr/"
+   ],
+   "new": [
+    "중국 여행경보 (외교부 해외안전여행)",
+    "https://www.0404.go.kr/ntnSafetyInfo/189/detail"
+   ]
+  },
+  {
+   "id": "zhangjiajie",
+   "path": [
+    "limits",
+    0
+   ],
+   "old": "검색 약 13회로 직항·무비자·입장권·날씨·결제·경보·호텔·음식을 확인했고 나머지는 일반 상식이다. 공식 사이트(중국 NIA, 항공사, 0404.go.kr, 무릉원 공식 예약)는 직접 열람하지 못했고 검색 요약이다.",
+   "new": "검색 약 13회로 직항·무비자·입장권·날씨·결제·경보·호텔·음식을 확인했고 나머지는 일반 상식이다. 공식 사이트(중국 NIA, 항공사, 무릉원 공식 예약)는 직접 열람하지 못했고 검색 요약이다. 외교부 0404 중국 페이지는 2026-12-10에 직접 열어 확인했다."
+  },
+  {
+   "id": "shanghai",
+   "path": [
+    "cover",
+    "adv",
+    "t"
+   ],
+   "old": "여행유의 1단계 보도, 출발 전 확인",
+   "new": "여행유의 1단계(2026-12-10 외교부 0404 확인)"
+  },
+  {
+   "id": "shanghai",
+   "path": [
+    "entry",
+    "items",
+    5
+   ],
+   "old": "안전: 중국 여행경보 단계는 이번에 0404.go.kr에서 직접 못 봤다. 다른 챕터 조사 때 티베트·신장을 제외한 지역이 1단계 여행유의로 확인됐다. 출발 전 0404.go.kr에서 현재 단계를 직접 확인한다.",
+   "new": "안전: 외교부 해외안전여행(0404) 중국 페이지는 특별여행주의보 지정 지역(티베트 및 신장위구르자치구)을 제외한 지역을 여행유의(1단계)로 표시한다(2026-12-10 외교부 0404 직접 확인). 출발 전 0404.go.kr에서 다시 확인한다."
+  },
+  {
+   "id": "shanghai",
+   "path": [
+    "tips",
+    1,
+    "items",
+    0
+   ],
+   "old": "외교부 여행경보는 이번에 직접 못 봤고, 다른 챕터 조사 때 1단계 여행유의로 확인됐다. 출발 전 0404.go.kr에서 현재 단계를 확인한다.",
+   "new": "외교부 여행경보: 중국은 티베트·신장위구르자치구가 특별여행주의보 지역이고 그 외 지역은 여행유의(1단계)다(2026-12-10 외교부 0404 직접 확인). 출발 전 0404.go.kr에서 다시 확인한다."
+  },
+  {
+   "id": "shanghai",
+   "path": [
+    "sources",
+    22
+   ],
+   "old": [
+    "외교부 해외안전여행",
+    "https://0404.go.kr/"
+   ],
+   "new": [
+    "중국 여행경보 (외교부 해외안전여행)",
+    "https://www.0404.go.kr/ntnSafetyInfo/189/detail"
+   ]
+  },
+  {
+   "id": "shanghai",
+   "path": [
+    "limits",
+    0
+   ],
+   "old": "검색 약 7회(두 id 분량 균등 배분, 이후 검색 한도 소진)로 무비자·입국신고·직항·날씨·환율·호텔·맛집·전망대 요금만 확인했고 나머지는 일반 상식이다. 공식 사이트(NIA, 항공사, 0404.go.kr, 예원 공식)는 직접 열람하지 못했다.",
+   "new": "검색 약 7회(두 id 분량 균등 배분, 이후 검색 한도 소진)로 무비자·입국신고·직항·날씨·환율·호텔·맛집·전망대 요금만 확인했고 나머지는 일반 상식이다. 공식 사이트(NIA, 항공사, 예원 공식)는 직접 열람하지 못했다. 외교부 0404 중국 페이지는 2026-12-10에 직접 열어 확인했다."
+  },
+  {
+   "id": "shanghai",
+   "path": [
+    "limits",
+    2
+   ],
+   "old": "외교부 중국 여행경보 단계는 이번에 직접 보지 못했다. 입장료·수향 이동시간·교통 요금은 확인하지 못했다.",
+   "new": "외교부 중국 여행경보는 2026-12-10에 0404 페이지에서 직접 확인했다(특별여행주의보 지역 제외 여행유의 1단계). 입장료·수향 이동시간·교통 요금은 확인하지 못했다."
+  },
+  {
+   "id": "beijing",
+   "path": [
+    "cover",
+    "adv",
+    "t"
+   ],
+   "old": "여행유의 1단계 보도, 출발 전 확인",
+   "new": "여행유의 1단계(2026-12-10 외교부 0404 확인)"
+  },
+  {
+   "id": "beijing",
+   "path": [
+    "entry",
+    "items",
+    4
+   ],
+   "old": "안전: 중국 여행경보 단계는 이번에 0404.go.kr에서 직접 못 봤다. 다른 챕터 조사 때 티베트·신장을 제외한 지역이 1단계 여행유의로 확인됐다. 출발 전 0404.go.kr에서 현재 단계를 직접 확인한다.",
+   "new": "안전: 외교부 해외안전여행(0404) 중국 페이지는 특별여행주의보 지정 지역(티베트 및 신장위구르자치구)을 제외한 지역을 여행유의(1단계)로 표시한다(2026-12-10 외교부 0404 직접 확인). 출발 전 0404.go.kr에서 다시 확인한다."
+  },
+  {
+   "id": "beijing",
+   "path": [
+    "tips",
+    1,
+    "items",
+    0
+   ],
+   "old": "외교부 여행경보는 이번에 직접 못 봤고, 다른 챕터 조사 때 1단계 여행유의로 확인됐다. 출발 전 0404.go.kr에서 현재 단계를 확인한다.",
+   "new": "외교부 여행경보: 중국은 티베트·신장위구르자치구가 특별여행주의보 지역이고 그 외 지역은 여행유의(1단계)다(2026-12-10 외교부 0404 직접 확인). 출발 전 0404.go.kr에서 다시 확인한다."
+  },
+  {
+   "id": "beijing",
+   "path": [
+    "sources",
+    19
+   ],
+   "old": [
+    "외교부 해외안전여행",
+    "https://0404.go.kr/"
+   ],
+   "new": [
+    "중국 여행경보 (외교부 해외안전여행)",
+    "https://www.0404.go.kr/ntnSafetyInfo/189/detail"
+   ]
+  },
+  {
+   "id": "beijing",
+   "path": [
+    "limits",
+    0
+   ],
+   "old": "검색 약 7회(상하이와 균등 배분, 이후 검색 한도 소진)로 무비자·입국신고·직항·12월 날씨·예약 명소·환율만 확인했고 나머지는 일반 상식이다. 공식 사이트(NIA, 항공사, 고궁박물원, 0404.go.kr)는 직접 열람하지 못했다.",
+   "new": "검색 약 7회(상하이와 균등 배분, 이후 검색 한도 소진)로 무비자·입국신고·직항·12월 날씨·예약 명소·환율만 확인했고 나머지는 일반 상식이다. 공식 사이트(NIA, 항공사, 고궁박물원)는 직접 열람하지 못했다. 외교부 0404 중국 페이지는 2026-12-10에 직접 열어 확인했다."
+  },
+  {
+   "id": "beijing",
+   "path": [
+    "limits",
+    2
+   ],
+   "old": "외교부 중국 여행경보 단계는 이번에 직접 보지 못했다. 자금성 40위안은 개인 후기, 팔달령 35위안은 비수기 요금 여부가 불확실하다.",
+   "new": "외교부 중국 여행경보는 2026-12-10에 0404 페이지에서 직접 확인했다(특별여행주의보 지역 제외 여행유의 1단계). 자금성 40위안은 개인 후기, 팔달령 35위안은 비수기 요금 여부가 불확실하다."
+  },
+  {
+   "id": "harbin",
+   "path": [
+    "cover",
+    "adv",
+    "t"
+   ],
+   "old": "1단계 여행유의(2차 확인), 재확인",
+   "new": "여행유의 1단계(2026-12-10 외교부 0404 확인)"
+  },
+  {
+   "id": "harbin",
+   "path": [
+    "entry",
+    "items",
+    4
+   ],
+   "old": "안전: 외교부 중국 경보는 본토(티베트·신장 제외) 여행유의 1단계라는 2차 자료(2026-09-23 기사)를 봤다. 0404.go.kr에서 현재 단계는 직접 확인하지 못했으니 출발 전 확인한다. 반간첩법으로 군사·정부 시설 촬영은 피한다.",
+   "new": "안전: 외교부 해외안전여행(0404) 중국 페이지는 특별여행주의보 지정 지역(티베트 및 신장위구르자치구)을 제외한 지역을 여행유의(1단계)로 표시한다(2026-12-10 외교부 0404 직접 확인). 반간첩법으로 군사·정부 시설 촬영은 피한다."
+  },
+  {
+   "id": "harbin",
+   "path": [
+    "tips",
+    1,
+    "items",
+    0
+   ],
+   "old": "외교부 중국 경보는 본토(티베트·신장 제외) 1단계 여행유의라는 2차 자료(2026-09-23)를 봤다. 직접 단계 확인은 못했으니 출발 전 0404.go.kr 확인.",
+   "new": "외교부 여행경보: 중국은 티베트·신장위구르자치구가 특별여행주의보 지역이고 그 외 지역은 여행유의(1단계)다(2026-12-10 외교부 0404 직접 확인). 출발 전 0404.go.kr에서 다시 확인한다."
+  },
+  {
+   "id": "harbin",
+   "path": [
+    "sources",
+    20
+   ],
+   "old": [
+    "외교부 해외안전여행",
+    "https://0404.go.kr/"
+   ],
+   "new": [
+    "중국 여행경보 (외교부 해외안전여행)",
+    "https://www.0404.go.kr/ntnSafetyInfo/189/detail"
+   ]
+  },
+  {
+   "id": "harbin",
+   "path": [
+    "limits",
+    0
+   ],
+   "old": "검색 약 10회로 직항·빙설대세계 일정·무비자·날씨·호텔·음식을 확인했고 나머지는 일반 상식이다. 공식 사이트(항공사, 중국 NIA, 0404.go.kr, 빙설대세계 공식 계정)는 직접 열람하지 못한 검색 요약이다.",
+   "new": "검색 약 10회로 직항·빙설대세계 일정·무비자·날씨·호텔·음식을 확인했고 나머지는 일반 상식이다. 공식 사이트(항공사, 중국 NIA, 빙설대세계 공식 계정)는 직접 열람하지 못한 검색 요약이다. 외교부 0404 중국 페이지는 2026-12-10에 직접 열어 확인했다."
+  },
+  {
+   "id": "harbin",
+   "path": [
+    "limits",
+    1
+   ],
+   "old": "2026-27 빙설대세계 개장일·요금은 발표 전이라 2025-26 값을 썼다. 외교부 중국 경보는 0404.go.kr에서 직접 못 보고 2차 자료(2026-09-23)로 1단계 여행유의라고만 적었다.",
+   "new": "2026-27 빙설대세계 개장일·요금은 발표 전이라 2025-26 값을 썼다. 외교부 중국 경보는 2026-12-10에 0404 페이지에서 직접 확인했다(특별여행주의보 지역 제외 여행유의 1단계)."
+  },
+  {
+   "id": "chengdu",
+   "path": [
+    "cover",
+    "adv",
+    "t"
+   ],
+   "old": "1단계 여행유의(2차 확인), 재확인",
+   "new": "여행유의 1단계(2026-12-10 외교부 0404 확인)"
+  },
+  {
+   "id": "chengdu",
+   "path": [
+    "entry",
+    "items",
+    4
+   ],
+   "old": "안전: 외교부 중국 경보는 본토(티베트·신장 제외) 여행유의 1단계라는 2차 자료(2026-09-23 기사)를 봤다. 0404.go.kr에서 현재 단계는 직접 확인하지 못했으니 출발 전 확인한다. 반간첩법으로 군사·정부 시설 촬영은 피한다.",
+   "new": "안전: 외교부 해외안전여행(0404) 중국 페이지는 특별여행주의보 지정 지역(티베트 및 신장위구르자치구)을 제외한 지역을 여행유의(1단계)로 표시한다(2026-12-10 외교부 0404 직접 확인). 반간첩법으로 군사·정부 시설 촬영은 피한다."
+  },
+  {
+   "id": "chengdu",
+   "path": [
+    "tips",
+    1,
+    "items",
+    0
+   ],
+   "old": "외교부 중국 경보는 본토(티베트·신장 제외) 1단계 여행유의라는 2차 자료(2026-09-23)를 봤다. 직접 단계 확인은 못했으니 출발 전 0404.go.kr 확인.",
+   "new": "외교부 여행경보: 중국은 티베트·신장위구르자치구가 특별여행주의보 지역이고 그 외 지역은 여행유의(1단계)다(2026-12-10 외교부 0404 직접 확인). 출발 전 0404.go.kr에서 다시 확인한다."
+  },
+  {
+   "id": "chengdu",
+   "path": [
+    "sources",
+    18
+   ],
+   "old": [
+    "외교부 해외안전여행",
+    "https://0404.go.kr/"
+   ],
+   "new": [
+    "중국 여행경보 (외교부 해외안전여행)",
+    "https://www.0404.go.kr/ntnSafetyInfo/189/detail"
+   ]
+  },
+  {
+   "id": "chengdu",
+   "path": [
+    "limits",
+    2
+   ],
+   "old": "외교부 중국 경보는 0404.go.kr에서 직접 못 보고 2차 자료(2026-09-23)로 1단계 여행유의라고만 적었다. 위안 환율은 1위안 약 190원 가정이다.",
+   "new": "외교부 중국 경보는 2026-12-10에 0404 페이지에서 직접 확인했다(특별여행주의보 지역 제외 여행유의 1단계). 위안 환율은 1위안 약 190원 가정이다."
+  },
+  {
+   "id": "mongolia",
+   "path": [
+    "key",
+    4,
+    "t"
+   ],
+   "old": "외교부는 2024년 7월 몽골을 2단계에서 1단계로 낮췄다는 2026-07 기사가 있고 이후 변경은 검색에서 못 봤다. 0404.go.kr 몽골 페이지는 열람하지 못해 출발 전 직접 확인한다. 2026-10-08 울란바토르 외곽에서 불곰이 사람을 공격해 1명이 숨졌다는 대만 외교부 영사국 경보가 있고 몽골 정부는 숲·산악 진입을 자제하라고 권고했다.",
+   "new": "외교부 해외안전여행(0404) 몽골 페이지는 전 지역을 여행유의(1단계)로 표시한다(2026-12-10 외교부 0404 직접 확인). 2024년 7월 2단계에서 1단계로 낮췄다는 2026-07 기사는 이력으로 남긴다. 2026-10-08 울란바토르 외곽에서 불곰이 사람을 공격해 1명이 숨졌다는 대만 외교부 영사국 경보가 있고 몽골 정부는 숲·산악 진입을 자제하라고 권고했다."
+  },
+  {
+   "id": "mongolia",
+   "path": [
+    "tips",
+    1,
+    "items",
+    0
+   ],
+   "old": "외교부 여행경보: 2024년 7월 2단계에서 1단계(여행유의)로 조정(2026-07 기사). 이후 변경은 확인하지 못함. 현재 단계 확인 못함, 출발 전 0404.go.kr 확인.",
+   "new": "외교부 여행경보: 몽골은 전 지역 여행유의(1단계)(2026-12-10 외교부 0404 직접 확인). 2024년 7월 2단계에서 1단계로 조정됐다는 2026-07 기사가 있다. 출발 전 0404.go.kr에서 다시 확인한다."
+  },
+  {
+   "id": "mongolia",
+   "path": [
+    "limits",
+    0
+   ],
+   "old": "공식 사이트(몽골 이민국, 외교부 0404.go.kr, 항공사, 호텔)는 직접 열람하지 못했다. 모든 값은 검색 결과 요약과 2차 자료이며 conf는 src·gen 이하다. 무사증은 주몽골 대사관 공지 요약만 확인했고 2027년 이후는 미확인이다.",
+   "new": "공식 사이트(몽골 이민국, 항공사, 호텔)는 직접 열람하지 못했다. 외교부 0404 몽골 페이지는 2026-12-10에 직접 열어 확인했다. 그 외 모든 값은 검색 결과 요약과 2차 자료이며 conf는 src·gen 이하다. 무사증은 주몽골 대사관 공지 요약만 확인했고 2027년 이후는 미확인이다."
+  },
+  {
+   "id": "hongkong",
+   "path": [
+    "key",
+    3,
+    "t"
+   ],
+   "old": "무비자 90일에 입국카드도 없다. 한국 외교부 경보는 2020-01-17에 1단계(여행유의)로 낮춘 기록까지만 확인했고 지금 단계는 못 봤다. 미국 국무부는 2026-09-04에 2단계로 재공지했다. 국가보안법 때문에 집회 참여·정치적 발언·SNS 게시는 피한다.",
+   "new": "무비자 90일에 입국카드도 없다. 외교부 해외안전여행(0404) 홍콩 페이지는 전 지역을 여행유의(1단계)로 표시한다(2026-12-10 외교부 0404 직접 확인). 2020-01-17에 1단계로 낮춘 기록은 이력이다. 미국 국무부는 2026-09-04에 2단계로 재공지했다. 국가보안법 때문에 집회 참여·정치적 발언·SNS 게시는 피한다."
+  },
+  {
+   "id": "hongkong",
+   "path": [
+    "tips",
+    2,
+    "items",
+    0
+   ],
+   "old": "한국 외교부 홍콩 경보: 2020-01-17에 2단계에서 1단계(여행유의)로 낮춘 기록까지 확인했고 이후 변경은 못 찾음. 현재 단계 확인 못함, 출발 전 0404.go.kr 확인.",
+   "new": "한국 외교부 홍콩 경보: 0404 홍콩 페이지는 전 지역 여행유의(1단계)로 표시(2026-12-10 외교부 0404 직접 확인). 2020-01-17에 2단계에서 1단계로 낮춘 이력이 있다. 출발 전 0404.go.kr에서 다시 확인한다."
+  },
+  {
+   "id": "hongkong",
+   "path": [
+    "limits",
+    0
+   ],
+   "old": "직접 열어 본 공식 페이지는 없다. 이민국·관광청·외교부·MTR·TurboJET는 검색 결과 요약과 2차 자료로 대체했고, 무비자 90일·여권 유효기간·e-Channel 대상 여부는 출발 전 immd.gov.hk에서 다시 확인한다.",
+   "new": "외교부 0404 홍콩 페이지는 2026-12-10에 직접 열어 확인했다. 이민국·관광청·MTR·TurboJET는 직접 열지 못하고 검색 결과 요약과 2차 자료로 대체했고, 무비자 90일·여권 유효기간·e-Channel 대상 여부는 출발 전 immd.gov.hk에서 다시 확인한다."
+  },
+  {
+   "id": "hongkong",
+   "path": [
+    "limits",
+    1
+   ],
+   "old": "한국 외교부 홍콩 현재 경보 단계는 확인하지 못했다(2020-01-17 1단계 하향 기록까지만 확인). 2026-12-31 카운트다운, 12월 옹핑 케이블카 휴장일, 피크 타워 보수 여부도 확인하지 못했다.",
+   "new": "한국 외교부 홍콩 경보는 2026-12-10에 0404 페이지에서 직접 확인했다(전 지역 여행유의 1단계). 2026-12-31 카운트다운, 12월 옹핑 케이블카 휴장일, 피크 타워 보수 여부도 확인하지 못했다."
+  },
+  {
+   "id": "samarkand",
+   "path": [
+    "cover",
+    "adv",
+    "t"
+   ],
+   "old": "현재 단계 확인 못함, 출발 전 확인",
+   "new": "0404 표시 단계 없음(2026-12-10 확인)"
+  },
+  {
+   "id": "samarkand",
+   "path": [
+    "tips",
+    1,
+    "items",
+    0
+   ],
+   "old": "외교부 해외안전여행(0404.go.kr) 우즈베키스탄 여행경보는 현재 단계를 직접 확인하지 못했다. 한 여행 가이드(2026-05)는 전역 1단계(여행유의), 아프간 접경 일부 예외로 적었으나 원문은 확인 못함. 출발 전 0404.go.kr 확인.",
+   "new": "외교부 해외안전여행(0404) 우즈베키스탄 페이지에 표시된 여행경보 단계가 없다(2026-12-10 외교부 0404 직접 확인). 한 여행 가이드(2026-05)는 전역 1단계(여행유의)로 적었으나 이번 헤더와 맞지 않아 쓰지 않는다. 단계 표시가 없다는 것이 안전하다는 뜻은 아니므로 출발 전 0404.go.kr 안전공지를 확인한다."
+  },
+  {
+   "id": "samarkand",
+   "path": [
+    "limits",
+    0
+   ],
+   "old": "검색은 직항·무비자·열차 요금·12월 날씨·입장료·환율·호텔 시세·식당 위주로 했다. 외교부 경보 현재 단계, 한국인 전자입국신고, 인천-사마르칸트 직항은 확인하지 못했다.",
+   "new": "검색은 직항·무비자·열차 요금·12월 날씨·입장료·환율·호텔 시세·식당 위주로 했다. 외교부 0404 우즈베키스탄 페이지는 2026-12-10에 직접 열어 확인했다(표시된 여행경보 단계 없음). 한국인 전자입국신고, 인천-사마르칸트 직항은 확인하지 못했다."
+  },
+  {
+   "id": "almaty",
+   "path": [
+    "cover",
+    "adv",
+    "t"
+   ],
+   "old": "현재 단계 확인 못함, 0404 확인",
+   "new": "0404 표시 단계 없음(2026-12-10 확인)"
+  },
+  {
+   "id": "almaty",
+   "path": [
+    "entry",
+    "items",
+    4
+   ],
+   "old": "외교부 여행경보: 0404.go.kr 현재 단계는 직접 확인하지 못했다. 2차 자료(esimfly.net, 2026-10-01 확인했다고 적음)에는 발령된 경보가 없다고 되어 있다. 출발 전 0404.go.kr로 다시 본다.",
+   "new": "외교부 여행경보: 외교부 해외안전여행(0404) 카자흐스탄 페이지에 표시된 여행경보 단계가 없다(2026-12-10 외교부 0404 직접 확인). 2차 자료(esimfly.net, 2026-10-01 확인했다고 적음)도 발령된 경보가 없다고 적었다. 단계 표시가 없다는 것이 안전하다는 뜻은 아니므로 출발 전 0404.go.kr 안전공지를 확인한다."
+  },
+  {
+   "id": "almaty",
+   "path": [
+    "tips",
+    1,
+    "items",
+    0
+   ],
+   "old": "외교부 경보는 직접 확인하지 못했다. 2차 자료는 경보 없음이라 하나 출발 전 0404.go.kr로 확인한다.",
+   "new": "외교부 경보: 0404 카자흐스탄 페이지에 표시된 여행경보 단계가 없다(2026-12-10 외교부 0404 직접 확인). 단계 표시가 없다는 것이 안전하다는 뜻은 아니므로 출발 전 0404.go.kr 안전공지를 확인한다."
+  },
+  {
+   "id": "almaty",
+   "path": [
+    "limits",
+    0
+   ],
+   "old": "외교부 0404.go.kr은 직접 열람하지 못했다. 경보 없음이라는 내용은 2차 자료(esimfly.net) 인용이다. 출발 전 확인 필요.",
+   "new": "외교부 0404 카자흐스탄 페이지는 2026-12-10에 직접 열어 확인했다(표시된 여행경보 단계 없음). 2차 자료(esimfly.net)도 경보 없음으로 적었다. 출발 전 0404.go.kr 안전공지를 다시 확인한다."
+  },
+  {
+   "id": "kaohsiung",
+   "path": [
+    "cover",
+    "adv",
+    "t"
+   ],
+   "old": "현재 단계 확인 못함, 출발 전 확인",
+   "new": "0404 표시 단계 없음(2026-12-10 확인)"
+  },
+  {
+   "id": "kaohsiung",
+   "path": [
+    "tips",
+    1,
+    "items",
+    0
+   ],
+   "old": "외교부 대만 경보 단계는 이번에 확인하지 못했다. 출발 전 0404.go.kr에서 확인한다.",
+   "new": "외교부 해외안전여행(0404) 대만 페이지에 표시된 여행경보 단계가 없다(2026-12-10 외교부 0404 직접 확인). 단계 표시가 없다는 것이 안전하다는 뜻은 아니므로 출발 전 0404.go.kr 안전공지를 확인한다."
+  },
+  {
+   "id": "kaohsiung",
+   "path": [
+    "limits",
+    4
+   ],
+   "old": "외교부 대만 경보 단계는 확인하지 못했다(출발 전 0404.go.kr). 환율은 타이베이 챕터에서 인용한 1 TWD 약 40.8원이다.",
+   "new": "외교부 0404 대만 페이지는 2026-12-10에 직접 열어 확인했다(표시된 여행경보 단계 없음). 환율은 타이베이 챕터에서 인용한 1 TWD 약 40.8원이다."
+  }
+ ],
+ "tr": {
+  "면세 방식이 11월 1일부터 바뀌었다, 일본 0404 출국권고는 후쿠시마 원전 인근 지정 지역": {
+   "en": "Tax-free rules changed on November 1; on Japan, the 0404 Departure Recommended areas are those near the Fukushima nuclear plant",
+   "zh": "免税方式自11月1日起改变，日本0404的出国劝告地区为福岛核电站附近指定地区"
+  },
+  "일본 면세는 2026-11-01 구매분부터 매장 즉시 면세가 아니라 출국할 때 공항에서 환급받는 방식이다(1일 1매장 세전 ¥5,000 이상, 구매 후 90일 이내 반출). 외교부 해외안전여행(0404) 일본 페이지는 후쿠시마 원전 반경 30km 이내 및 일본 정부 지정 피난지시구역을 출국권고(3단계)로 표시한다(2026-12-10 외교부 0404 직접 확인). 2024-07-01 여행유의 해제는 뉴스 인용 이력이다.": {
+   "en": "For purchases made from 2026-11-01, Japan's tax-free system is no longer an instant exemption at the store; tax is refunded at the airport when you leave (¥5,000 or more before tax per store per day; items must be taken out of Japan within 90 days of purchase). The Korean MOFA Safe Travel (0404) page for Japan lists the area within a 30km radius of the Fukushima nuclear plant and the evacuation order zones designated by the Japanese government as Departure Recommended (level 3) (checked directly on MOFA 0404 on 2026-12-10). The 2024-07-01 lifting of Travel Caution is a historical item cited from the news.",
+   "zh": "自2026-11-01起购买的商品，日本免税不再是店内即时免税，而是在出境时于机场退税（每天每家店税前满¥5,000，购买后90天内带出境）。韩国外交部海外安全旅行（0404）日本页面将福岛核电站半径30km以内及日本政府指定的避难指示区域标为出国劝告（3级）（2026-12-10 直接核对外交部0404）。2024-07-01解除旅行留意是引自新闻的历史记录。"
+  },
+  "외교부 여행경보: 외교부 해외안전여행(0404) 일본 페이지는 후쿠시마 원전 반경 30km 이내 및 일본 정부 지정 피난지시구역을 출국권고(3단계)로 표시한다(2026-12-10 외교부 0404 직접 확인). 2024-07-01 여행유의 해제는 뉴스 인용 이력이다. 출발 전 0404.go.kr 일본 페이지에서 다시 확인한다.": {
+   "en": "Korean MOFA travel advisory: The Korean MOFA Safe Travel (0404) page for Japan lists the area within a 30km radius of the Fukushima nuclear plant and the evacuation order zones designated by the Japanese government as Departure Recommended (level 3) (checked directly on MOFA 0404 on 2026-12-10). The 2024-07-01 lifting of Travel Caution is a historical item cited from the news. Check the 0404.go.kr Japan page again before departure.",
+   "zh": "外交部旅行警报：韩国外交部海外安全旅行（0404）日本页面将福岛核电站半径30km以内及日本政府指定的避难指示区域标为出国劝告（3级）（2026-12-10 直接核对外交部0404）。2024-07-01解除旅行留意是引自新闻的历史记录。出发前请在0404.go.kr日本页面再次确认。"
+  },
+  "외교부 일본 여행경보: 0404 일본 페이지는 후쿠시마 원전 반경 30km 이내 및 일본 정부 지정 피난지시구역을 출국권고(3단계)로 표시(2026-12-10 외교부 0404 직접 확인). 2024-07-01 여행유의 해제는 뉴스 이력.": {
+   "en": "Korean MOFA travel advisory for Japan: the 0404 Japan page lists the area within a 30km radius of the Fukushima nuclear plant and the evacuation order zones designated by the Japanese government as Departure Recommended (level 3) (checked directly on MOFA 0404 on 2026-12-10). The 2024-07-01 lifting of Travel Caution is a news-based historical item.",
+   "zh": "外交部日本旅行警报：0404日本页面将福岛核电站半径30km以内及日本政府指定的避难指示区域标为出国劝告（3级）（2026-12-10 直接核对外交部0404）。2024-07-01解除旅行留意是新闻中的历史记录。"
+  },
+  "WebFetch가 막혀 공식 사이트(JR 홋카이도, VJW, 스키장, 삿포로시, 외무성)를 직접 열람하지 못했다. 위 값은 검색 결과 요약과 2차 자료이며 conf는 src 이하다. 외교부 0404 일본 페이지는 2026-12-10에 직접 열어 확인했다. 출발 전 다시 확인한다.": {
+   "en": "WebFetch was blocked, so the official sites (JR Hokkaido, VJW, ski resorts, Sapporo City, Japan's Ministry of Foreign Affairs) could not be opened directly. The values above come from search result summaries and secondary sources, and conf is at or below src. The Korean MOFA 0404 page for Japan was opened directly on 2026-12-10. Check it again before departure.",
+   "zh": "WebFetch 被拦截，未能直接查阅官方网站（JR 北海道、VJW、滑雪场、札幌市、外务省）。以上数值是搜索结果摘要和二手资料，conf 在 src 以下。韩国外交部0404日本页面已于2026-12-10直接打开核对。出发前请再次确认。"
+  },
+  "면세 방식이 11월 1일부터 바뀌었고 일본 0404 출국권고는 후쿠시마 원전 인근 지정 지역": {
+   "en": "Tax-free rules changed on November 1, and on Japan, the 0404 Departure Recommended areas are those near the Fukushima nuclear plant",
+   "zh": "免税方式自11月1日起改变，日本0404的出国劝告地区为福岛核电站附近指定地区"
+  },
+  "면세는 2026-11-01 구매분부터 출국 공항에서 환급받는 방식이다(1일 1매장 세전 ¥5,000 이상, 구매 후 90일 이내 반출). 외교부 해외안전여행(0404) 일본 페이지는 후쿠시마 원전 반경 30km 이내 및 일본 정부 지정 피난지시구역을 출국권고(3단계)로 표시한다(2026-12-10 외교부 0404 직접 확인). 2024-07-01 여행유의 해제는 홋카이도 챕터에서 인용한 뉴스 이력이다. 지진·쓰나미 대비는 따로 챙긴다.": {
+   "en": "For purchases made from 2026-11-01, tax is refunded at the departure airport (¥5,000 or more before tax per store per day; items must be taken out of Japan within 90 days of purchase). The Korean MOFA Safe Travel (0404) page for Japan lists the area within a 30km radius of the Fukushima nuclear plant and the evacuation order zones designated by the Japanese government as Departure Recommended (level 3) (checked directly on MOFA 0404 on 2026-12-10). The 2024-07-01 lifting of Travel Caution is a historical item cited from news in the Hokkaido chapter. Prepare separately for earthquakes and tsunamis.",
+   "zh": "自2026-11-01起购买的商品，改为在出境机场退税（每天每家店税前满¥5,000，购买后90天内带出境）。韩国外交部海外安全旅行（0404）日本页面将福岛核电站半径30km以内及日本政府指定的避难指示区域标为出国劝告（3级）（2026-12-10 直接核对外交部0404）。2024-07-01解除旅行留意是引自北海道章节的新闻历史记录。地震、海啸的应对另行准备。"
+  },
+  "외교부 여행경보: 외교부 해외안전여행(0404) 일본 페이지는 후쿠시마 원전 반경 30km 이내 및 일본 정부 지정 피난지시구역을 출국권고(3단계)로 표시한다(2026-12-10 외교부 0404 직접 확인). 2024-07-01 여행유의 해제는 뉴스 인용 이력이다(홋카이도 챕터). 출발 전 0404.go.kr 일본 페이지에서 다시 확인한다.": {
+   "en": "Korean MOFA travel advisory: The Korean MOFA Safe Travel (0404) page for Japan lists the area within a 30km radius of the Fukushima nuclear plant and the evacuation order zones designated by the Japanese government as Departure Recommended (level 3) (checked directly on MOFA 0404 on 2026-12-10). The 2024-07-01 lifting of Travel Caution is a historical item cited from the news (Hokkaido chapter). Check the 0404.go.kr Japan page again before departure.",
+   "zh": "外交部旅行警报：韩国外交部海外安全旅行（0404）日本页面将福岛核电站半径30km以内及日本政府指定的避难指示区域标为出国劝告（3级）（2026-12-10 直接核对外交部0404）。2024-07-01解除旅行留意是引自新闻的历史记录（北海道章节）。出发前请在0404.go.kr日本页面再次确认。"
+  },
+  "외교부 일본 여행경보: 0404 일본 페이지는 후쿠시마 원전 반경 30km 이내 및 일본 정부 지정 피난지시구역을 출국권고(3단계)로 표시(2026-12-10 외교부 0404 직접 확인). 출발 전 0404.go.kr에서 다시 확인한다.": {
+   "en": "Korean MOFA travel advisory for Japan: the 0404 Japan page lists the area within a 30km radius of the Fukushima nuclear plant and the evacuation order zones designated by the Japanese government as Departure Recommended (level 3) (checked directly on MOFA 0404 on 2026-12-10). Check 0404.go.kr again before departure.",
+   "zh": "外交部日本旅行警报：0404日本页面将福岛核电站半径30km以内及日本政府指定的避难指示区域标为出国劝告（3级）（2026-12-10 直接核对外交部0404）。出发前请在0404.go.kr再次确认。"
+  },
+  "일본 여행경보 (외교부 해외안전여행)": {
+   "en": "Japan travel advisory (Korean MOFA Safe Travel)",
+   "zh": "日本旅行警报（韩国外交部海外安全旅行）"
+  },
+  "WebFetch로 공식 사이트(JR 동일본, 도쿄메트로, 오다큐, 지브리 미술관, 디즈니)를 직접 열람하지 못했다. 위 값은 검색 결과 요약이며 서브웨이 티켓 요금은 도쿄메트로 공식 페이지를 인용한 검색 요약이다. 외교부 0404 일본 페이지는 2026-12-10에 직접 열어 확인했다. 출발 전 0404.go.kr에서 다시 확인한다.": {
+   "en": "The official sites (JR East, Tokyo Metro, Odakyu, Ghibli Museum, Disney) could not be opened directly via WebFetch. The values above come from search result summaries, and the subway ticket fares are a search summary citing the official Tokyo Metro page. The Korean MOFA 0404 page for Japan was opened directly on 2026-12-10. Check 0404.go.kr again before departure.",
+   "zh": "未能通过WebFetch直接查阅官方网站（JR东日本、东京地铁、小田急、吉卜力美术馆、迪士尼）。以上数值是搜索结果摘要，地铁票价是引自东京地铁官方页面的搜索摘要。韩国外交部0404日本页面已于2026-12-10直接打开核对。出发前请在0404.go.kr再次确认。"
+  },
+  "WebFetch 없이 검색 결과 요약만 썼다. 공식 사이트(난카이, JR 서일본, 주유패스, USJ, 사찰, VJW)를 직접 열람하지 못했고 conf는 src 이하다. 외교부 0404 일본 페이지는 2026-12-10에 직접 열어 확인했다.": {
+   "en": "Only search result summaries were used, without WebFetch. The official sites (Nankai, JR West, Osaka Amazing Pass, USJ, temples, VJW) could not be opened directly, and conf is at or below src. The Korean MOFA 0404 page for Japan was opened directly on 2026-12-10.",
+   "zh": "未使用WebFetch，只采用了搜索结果摘要。未能直接查阅官方网站（南海、JR西日本、周游卡、USJ、寺院、VJW），conf 在 src 以下。韩国外交部0404日本页面已于2026-12-10直接打开核对。"
+  },
+  "객실 노천탕이 있는 방은 12월 주말에 먼저 빠지니 2~3개월 전에 예약한다. 하카타·텐진 야타이는 1시간 안에 먹고 일어나는 게 매너이고 현금이 편하다. 외교부 해외안전여행(0404) 일본 페이지는 후쿠시마 원전 반경 30km 이내 및 일본 정부 지정 피난지시구역을 출국권고(3단계)로 표시한다(2026-12-10 외교부 0404 직접 확인). 출발 전 0404.go.kr에서 다시 확인한다.": {
+   "en": "Rooms with an in-room open-air bath go first on December weekends, so book 2–3 months ahead. At the Hakata and Tenjin yatai, the etiquette is to eat and leave within an hour, and cash is more convenient. The Korean MOFA Safe Travel (0404) page for Japan lists the area within a 30km radius of the Fukushima nuclear plant and the evacuation order zones designated by the Japanese government as Departure Recommended (level 3) (checked directly on MOFA 0404 on 2026-12-10). Check 0404.go.kr again before departure.",
+   "zh": "带客房露天浴池的房间在12月周末最先订完，请提前2~3个月预订。博多、天神的屋台礼仪是1小时内吃完离开，带现金比较方便。韩国外交部海外安全旅行（0404）日本页面将福岛核电站半径30km以内及日本政府指定的避难指示区域标为出国劝告（3级）（2026-12-10 直接核对外交部0404）。出发前请在0404.go.kr再次确认。"
+  },
+  "외교부 일본 경보: 0404 일본 페이지는 후쿠시마 원전 반경 30km 이내 및 일본 정부 지정 피난지시구역을 출국권고(3단계)로 표시(2026-12-10 외교부 0404 직접 확인). 출발 전 0404.go.kr에서 다시 확인한다.": {
+   "en": "Korean MOFA advisory for Japan: the 0404 Japan page lists the area within a 30km radius of the Fukushima nuclear plant and the evacuation order zones designated by the Japanese government as Departure Recommended (level 3) (checked directly on MOFA 0404 on 2026-12-10). Check 0404.go.kr again before departure.",
+   "zh": "外交部日本警报：0404日本页面将福岛核电站半径30km以内及日本政府指定的避难指示区域标为出国劝告（3级）（2026-12-10 直接核对外交部0404）。出发前请在0404.go.kr再次确认。"
+  },
+  "공식 사이트(JR큐슈, 산큐패스, 니시테쓰, 다자이후 텐만구, 후쿠오카 타워, 벳푸 지옥 각 시설)를 직접 열람하지 못했다. 외교부 0404 일본 페이지는 2026-12-10에 직접 열어 확인했다. 가격·시간은 검색 결과 요약과 2차 자료이며 conf는 src 이하다.": {
+   "en": "The official sites (JR Kyushu, SUNQ Pass, Nishitetsu, Dazaifu Tenmangu, Fukuoka Tower, and each Beppu hell facility) could not be opened directly. The Korean MOFA 0404 page for Japan was opened directly on 2026-12-10. Prices and hours come from search result summaries and secondary sources, and conf is at or below src.",
+   "zh": "未能直接查阅官方网站（JR九州、SUNQ Pass、西铁、太宰府天满宫、福冈塔、别府各地狱设施）。韩国外交部0404日本页面已于2026-12-10直接打开核对。价格和时间来自搜索结果摘要和二手资料，conf 在 src 以下。"
+  },
+  "외교부 해외안전여행(0404) 일본 페이지는 후쿠시마 원전 반경 30km 이내 및 일본 정부 지정 피난지시구역을 출국권고(3단계)로 표시한다(2026-12-10 외교부 0404 직접 확인). 면세는 2026-11-01 구매분부터 출국 공항에서 환급받는 방식으로 바뀌었다. 오키나와는 미군 기지가 많아 가데나·후텐마 인근은 항공기 소음이 있고, 미군 관련 사건·사고 뉴스는 방문 전 확인한다.": {
+   "en": "The Korean MOFA Safe Travel (0404) page for Japan lists the area within a 30km radius of the Fukushima nuclear plant and the evacuation order zones designated by the Japanese government as Departure Recommended (level 3) (checked directly on MOFA 0404 on 2026-12-10). For purchases from 2026-11-01, tax-free shopping changed to a refund at the departure airport. Okinawa has many US military bases, so there is aircraft noise near Kadena and Futenma, and you should check news of incidents involving US forces before visiting.",
+   "zh": "韩国外交部海外安全旅行（0404）日本页面将福岛核电站半径30km以内及日本政府指定的避难指示区域标为出国劝告（3级）（2026-12-10 直接核对外交部0404）。免税方面，自2026-11-01购买的商品起改为在出境机场办理退税。冲绳有很多美军基地，嘉手纳、普天间附近有飞机噪音，访问前请查看与美军有关的事件事故新闻。"
+  },
+  "외교부 여행경보: 외교부 해외안전여행(0404) 일본 페이지는 후쿠시마 원전 반경 30km 이내 및 일본 정부 지정 피난지시구역을 출국권고(3단계)로 표시한다(2026-12-10 외교부 0404 직접 확인). 검색 결과에 보였던 2020-03 일본 전 지역 2단계 공지는 코로나 시기 이력이며 2026-12-10 페이지 헤더에는 표시되지 않는다. 출발 전 0404.go.kr 일본 페이지에서 다시 확인한다.": {
+   "en": "Korean MOFA travel advisory: The Korean MOFA Safe Travel (0404) page for Japan lists the area within a 30km radius of the Fukushima nuclear plant and the evacuation order zones designated by the Japanese government as Departure Recommended (level 3) (checked directly on MOFA 0404 on 2026-12-10). The 2020-03 notice placing all of Japan at Level 2, which appeared in search results, is a historical item from the COVID period and is not shown in the page header on 2026-12-10. Check the 0404.go.kr Japan page again before departure.",
+   "zh": "外交部旅行警报：韩国外交部海外安全旅行（0404）日本页面将福岛核电站半径30km以内及日本政府指定的避难指示区域标为出国劝告（3级）（2026-12-10 直接核对外交部0404）。搜索结果中出现的2020-03日本全境2级公告是新冠时期的历史记录，2026-12-10的页面头部没有显示。出发前请在0404.go.kr日本页面再次确认。"
+  },
+  "WebFetch 없이 검색 결과 요약만 썼고, 공식 사이트(해양박공원·슈리성·유이레일·항공사)는 직접 열람하지 못했다. 위 값은 2차 자료이며 conf는 src 이하다. 외교부 0404 일본 페이지는 2026-12-10에 직접 열어 확인했다.": {
+   "en": "Only search result summaries were used, without WebFetch, and the official sites (Ocean Expo Park, Shuri Castle, Yui Rail, airlines) could not be opened directly. The values above are secondary sources, and conf is at or below src. The Korean MOFA 0404 page for Japan was opened directly on 2026-12-10.",
+   "zh": "未使用WebFetch，只采用了搜索结果摘要，未能直接查阅官方网站（海洋博公园、首里城、单轨电车、航空公司）。以上数值是二手资料，conf 在 src 以下。韩国外交部0404日本页面已于2026-12-10直接打开核对。"
+  },
+  "안전: 외교부 해외안전여행(0404) 중국 페이지는 특별여행주의보 지정 지역(티베트 및 신장위구르자치구)을 제외한 지역을 여행유의(1단계)로 표시한다(2026-12-10 외교부 0404 직접 확인). 장가계 별도 경보는 확인되지 않았다. 반간첩법은 외국인에게도 적용되니 군사·정부 시설과 지도·측량 촬영을 피한다.": {
+   "en": "Safety: The Korean MOFA Safe Travel (0404) page for China lists the areas other than the Special Travel Advisory areas (Tibet and the Xinjiang Uyghur Autonomous Region) as Travel Caution (level 1) (checked directly on MOFA 0404 on 2026-12-10). No separate advisory for Zhangjiajie was found. The Counter-Espionage Law also applies to foreigners, so avoid photographing military or government facilities and maps or surveying.",
+   "zh": "安全：韩国外交部海外安全旅行（0404）中国页面将特别旅行注意报指定地区（西藏及新疆维吾尔自治区）以外的地区标为旅行留意（1级）（2026-12-10 直接核对外交部0404）。未发现针对张家界的单独警报。反间谍法同样适用于外国人，请避免拍摄军事、政府设施以及地图和测绘相关内容。"
+  },
+  "외교부 여행경보: 중국은 티베트·신장위구르자치구가 특별여행주의보 지역이고 그 외 지역은 여행유의(1단계)다(2026-12-10 외교부 0404 직접 확인). 장가계 별도 경보는 못 봤다. 출발 전 0404.go.kr에서 다시 확인한다.": {
+   "en": "Korean MOFA travel advisory: in China, Tibet and the Xinjiang Uyghur Autonomous Region are Special Travel Advisory areas and all other areas are Travel Caution (level 1) (checked directly on MOFA 0404 on 2026-12-10). No separate advisory for Zhangjiajie was seen. Check 0404.go.kr again before departure.",
+   "zh": "外交部旅行警报：中国的西藏和新疆维吾尔自治区为特别旅行注意报地区，其余地区为旅行留意（1级）（2026-12-10 直接核对外交部0404）。没有看到针对张家界的单独警报。出发前请在0404.go.kr再次确认。"
+  },
+  "중국 여행경보 (외교부 해외안전여행)": {
+   "en": "China travel advisory (Korean MOFA Safe Travel)",
+   "zh": "中国旅行警报（韩国外交部海外安全旅行）"
+  },
+  "검색 약 13회로 직항·무비자·입장권·날씨·결제·경보·호텔·음식을 확인했고 나머지는 일반 상식이다. 공식 사이트(중국 NIA, 항공사, 무릉원 공식 예약)는 직접 열람하지 못했고 검색 요약이다. 외교부 0404 중국 페이지는 2026-12-10에 직접 열어 확인했다.": {
+   "en": "About 13 searches covered nonstop flights, visa-free entry, admission tickets, weather, payment, advisories, hotels and food; the rest is general knowledge. The official sites (China NIA, airlines, Wulingyuan official booking) could not be opened directly and the values are search summaries. The Korean MOFA 0404 page for China was opened directly on 2026-12-10.",
+   "zh": "约13次搜索核对了直飞、免签、门票、天气、支付、警报、酒店和饮食，其余为常识。未能直接查阅官方网站（中国NIA、航空公司、武陵源官方预订），数值为搜索摘要。韩国外交部0404中国页面已于2026-12-10直接打开核对。"
+  },
+  "여행유의 1단계(2026-12-10 외교부 0404 확인)": {
+   "en": "Travel Caution, level 1 (MOFA 0404 checked 2026-12-10)",
+   "zh": "旅行留意1级（2026-12-10核对外交部0404）"
+  },
+  "안전: 외교부 해외안전여행(0404) 중국 페이지는 특별여행주의보 지정 지역(티베트 및 신장위구르자치구)을 제외한 지역을 여행유의(1단계)로 표시한다(2026-12-10 외교부 0404 직접 확인). 출발 전 0404.go.kr에서 다시 확인한다.": {
+   "en": "Safety: The Korean MOFA Safe Travel (0404) page for China lists the areas other than the Special Travel Advisory areas (Tibet and the Xinjiang Uyghur Autonomous Region) as Travel Caution (level 1) (checked directly on MOFA 0404 on 2026-12-10). Check 0404.go.kr again before departure.",
+   "zh": "安全：韩国外交部海外安全旅行（0404）中国页面将特别旅行注意报指定地区（西藏及新疆维吾尔自治区）以外的地区标为旅行留意（1级）（2026-12-10 直接核对外交部0404）。出发前请在0404.go.kr再次确认。"
+  },
+  "외교부 여행경보: 중국은 티베트·신장위구르자치구가 특별여행주의보 지역이고 그 외 지역은 여행유의(1단계)다(2026-12-10 외교부 0404 직접 확인). 출발 전 0404.go.kr에서 다시 확인한다.": {
+   "en": "Korean MOFA travel advisory: in China, Tibet and the Xinjiang Uyghur Autonomous Region are Special Travel Advisory areas and all other areas are Travel Caution (level 1) (checked directly on MOFA 0404 on 2026-12-10). Check 0404.go.kr again before departure.",
+   "zh": "外交部旅行警报：中国的西藏和新疆维吾尔自治区为特别旅行注意报地区，其余地区为旅行留意（1级）（2026-12-10 直接核对外交部0404）。出发前请在0404.go.kr再次确认。"
+  },
+  "검색 약 7회(두 id 분량 균등 배분, 이후 검색 한도 소진)로 무비자·입국신고·직항·날씨·환율·호텔·맛집·전망대 요금만 확인했고 나머지는 일반 상식이다. 공식 사이트(NIA, 항공사, 예원 공식)는 직접 열람하지 못했다. 외교부 0404 중국 페이지는 2026-12-10에 직접 열어 확인했다.": {
+   "en": "About 7 searches (split evenly across two ids, after which the search limit ran out) covered only visa-free entry, the arrival declaration, nonstop flights, weather, exchange rates, hotels, restaurants and observation deck fares; the rest is general knowledge. The official sites (NIA, airlines, Yu Garden official) could not be opened directly. The Korean MOFA 0404 page for China was opened directly on 2026-12-10.",
+   "zh": "约7次搜索（两个id平均分配，之后搜索额度用完）只核对了免签、入境申报、直飞、天气、汇率、酒店、餐厅和观景台票价，其余为常识。未能直接查阅官方网站（NIA、航空公司、豫园官方）。韩国外交部0404中国页面已于2026-12-10直接打开核对。"
+  },
+  "외교부 중국 여행경보는 2026-12-10에 0404 페이지에서 직접 확인했다(특별여행주의보 지역 제외 여행유의 1단계). 입장료·수향 이동시간·교통 요금은 확인하지 못했다.": {
+   "en": "The Korean MOFA travel advisory for China was checked directly on the 0404 page on 2026-12-10 (Travel Caution, level 1, outside the Special Travel Advisory areas). Admission fees, water-town travel times and transport fares could not be confirmed.",
+   "zh": "韩国外交部中国旅行警报已于2026-12-10在0404页面直接核对（特别旅行注意报地区以外为旅行留意1级）。门票、水乡交通时间和交通费用未能确认。"
+  },
+  "검색 약 7회(상하이와 균등 배분, 이후 검색 한도 소진)로 무비자·입국신고·직항·12월 날씨·예약 명소·환율만 확인했고 나머지는 일반 상식이다. 공식 사이트(NIA, 항공사, 고궁박물원)는 직접 열람하지 못했다. 외교부 0404 중국 페이지는 2026-12-10에 직접 열어 확인했다.": {
+   "en": "About 7 searches (split evenly with Shanghai, after which the search limit ran out) covered only visa-free entry, the arrival declaration, nonstop flights, December weather, attractions that need booking and exchange rates; the rest is general knowledge. The official sites (NIA, airlines, Palace Museum) could not be opened directly. The Korean MOFA 0404 page for China was opened directly on 2026-12-10.",
+   "zh": "约7次搜索（与上海平均分配，之后搜索额度用完）只核对了免签、入境申报、直飞、12月天气、需预约景点和汇率，其余为常识。未能直接查阅官方网站（NIA、航空公司、故宫博物院）。韩国外交部0404中国页面已于2026-12-10直接打开核对。"
+  },
+  "외교부 중국 여행경보는 2026-12-10에 0404 페이지에서 직접 확인했다(특별여행주의보 지역 제외 여행유의 1단계). 자금성 40위안은 개인 후기, 팔달령 35위안은 비수기 요금 여부가 불확실하다.": {
+   "en": "The Korean MOFA travel advisory for China was checked directly on the 0404 page on 2026-12-10 (Travel Caution, level 1, outside the Special Travel Advisory areas). The 40 yuan Forbidden City fare comes from a personal review, and it is uncertain whether the 35 yuan Badaling fare is the off-season rate.",
+   "zh": "韩国外交部中国旅行警报已于2026-12-10在0404页面直接核对（特别旅行注意报地区以外为旅行留意1级）。故宫40元来自个人评价，八达岭35元是否为淡季票价不确定。"
+  },
+  "안전: 외교부 해외안전여행(0404) 중국 페이지는 특별여행주의보 지정 지역(티베트 및 신장위구르자치구)을 제외한 지역을 여행유의(1단계)로 표시한다(2026-12-10 외교부 0404 직접 확인). 반간첩법으로 군사·정부 시설 촬영은 피한다.": {
+   "en": "Safety: The Korean MOFA Safe Travel (0404) page for China lists the areas other than the Special Travel Advisory areas (Tibet and the Xinjiang Uyghur Autonomous Region) as Travel Caution (level 1) (checked directly on MOFA 0404 on 2026-12-10). Under the Counter-Espionage Law, avoid photographing military or government facilities.",
+   "zh": "安全：韩国外交部海外安全旅行（0404）中国页面将特别旅行注意报指定地区（西藏及新疆维吾尔自治区）以外的地区标为旅行留意（1级）（2026-12-10 直接核对外交部0404）。根据反间谍法，请避免拍摄军事、政府设施。"
+  },
+  "검색 약 10회로 직항·빙설대세계 일정·무비자·날씨·호텔·음식을 확인했고 나머지는 일반 상식이다. 공식 사이트(항공사, 중국 NIA, 빙설대세계 공식 계정)는 직접 열람하지 못한 검색 요약이다. 외교부 0404 중국 페이지는 2026-12-10에 직접 열어 확인했다.": {
+   "en": "About 10 searches covered nonstop flights, the Harbin Ice and Snow World schedule, visa-free entry, weather, hotels and food; the rest is general knowledge. The official sites (airlines, China NIA, the official Ice and Snow World account) could not be opened directly and the values are search summaries. The Korean MOFA 0404 page for China was opened directly on 2026-12-10.",
+   "zh": "约10次搜索核对了直飞、冰雪大世界日程、免签、天气、酒店和饮食，其余为常识。未能直接查阅官方网站（航空公司、中国NIA、冰雪大世界官方账号），数值为搜索摘要。韩国外交部0404中国页面已于2026-12-10直接打开核对。"
+  },
+  "2026-27 빙설대세계 개장일·요금은 발표 전이라 2025-26 값을 썼다. 외교부 중국 경보는 2026-12-10에 0404 페이지에서 직접 확인했다(특별여행주의보 지역 제외 여행유의 1단계).": {
+   "en": "The 2026-27 Ice and Snow World opening date and fares had not been announced, so the 2025-26 values were used. The Korean MOFA advisory for China was checked directly on the 0404 page on 2026-12-10 (Travel Caution, level 1, outside the Special Travel Advisory areas).",
+   "zh": "2026-27冰雪大世界的开园日和票价尚未公布，因此采用了2025-26的数值。韩国外交部中国警报已于2026-12-10在0404页面直接核对（特别旅行注意报地区以外为旅行留意1级）。"
+  },
+  "외교부 중국 경보는 2026-12-10에 0404 페이지에서 직접 확인했다(특별여행주의보 지역 제외 여행유의 1단계). 위안 환율은 1위안 약 190원 가정이다.": {
+   "en": "The Korean MOFA advisory for China was checked directly on the 0404 page on 2026-12-10 (Travel Caution, level 1, outside the Special Travel Advisory areas). The yuan exchange rate assumes about 190 won per yuan.",
+   "zh": "韩国外交部中国警报已于2026-12-10在0404页面直接核对（特别旅行注意报地区以外为旅行留意1级）。人民币汇率按1元约190韩元估算。"
+  },
+  "외교부 해외안전여행(0404) 몽골 페이지는 전 지역을 여행유의(1단계)로 표시한다(2026-12-10 외교부 0404 직접 확인). 2024년 7월 2단계에서 1단계로 낮췄다는 2026-07 기사는 이력으로 남긴다. 2026-10-08 울란바토르 외곽에서 불곰이 사람을 공격해 1명이 숨졌다는 대만 외교부 영사국 경보가 있고 몽골 정부는 숲·산악 진입을 자제하라고 권고했다.": {
+   "en": "The Korean MOFA Safe Travel (0404) page for Mongolia lists the whole country as Travel Caution (level 1) (checked directly on MOFA 0404 on 2026-12-10). A 2026-07 article says it was lowered from Level 2 to Level 1 in July 2024; that is kept as history. There is an alert from Taiwan's Bureau of Consular Affairs that on 2026-10-08 a brown bear attacked a person on the outskirts of Ulaanbaatar and one person died, and the Mongolian government advised refraining from entering forests and mountains.",
+   "zh": "韩国外交部海外安全旅行（0404）蒙古页面将全境标为旅行留意（1级）（2026-12-10 直接核对外交部0404）。2026-07的一篇报道称2024年7月已从2级下调为1级，这作为历史记录保留。台湾外交部领事事务局有一则警报称，2026-10-08乌兰巴托郊外有棕熊袭击人，造成1人死亡，蒙古政府建议不要进入森林和山区。"
+  },
+  "외교부 여행경보: 몽골은 전 지역 여행유의(1단계)(2026-12-10 외교부 0404 직접 확인). 2024년 7월 2단계에서 1단계로 조정됐다는 2026-07 기사가 있다. 출발 전 0404.go.kr에서 다시 확인한다.": {
+   "en": "Korean MOFA travel advisory: Mongolia is Travel Caution (level 1) for the whole country (checked directly on MOFA 0404 on 2026-12-10). A 2026-07 article says it was adjusted from Level 2 to Level 1 in July 2024. Check 0404.go.kr again before departure.",
+   "zh": "外交部旅行警报：蒙古全境为旅行留意（1级）（2026-12-10 直接核对外交部0404）。2026-07的一篇报道称2024年7月已从2级调整为1级。出发前请在0404.go.kr再次确认。"
+  },
+  "공식 사이트(몽골 이민국, 항공사, 호텔)는 직접 열람하지 못했다. 외교부 0404 몽골 페이지는 2026-12-10에 직접 열어 확인했다. 그 외 모든 값은 검색 결과 요약과 2차 자료이며 conf는 src·gen 이하다. 무사증은 주몽골 대사관 공지 요약만 확인했고 2027년 이후는 미확인이다.": {
+   "en": "The official sites (Mongolian Immigration Agency, airlines, hotels) could not be opened directly. The Korean MOFA 0404 page for Mongolia was opened directly on 2026-12-10. All other values come from search result summaries and secondary sources, and conf is at or below src and gen. For visa-free entry, only a summary of the notice from the Korean Embassy in Mongolia was checked, and the period from 2027 is unconfirmed.",
+   "zh": "未能直接查阅官方网站（蒙古移民局、航空公司、酒店）。韩国外交部0404蒙古页面已于2026-12-10直接打开核对。其余所有数值均来自搜索结果摘要和二手资料，conf 在 src、gen 以下。免签只核对了驻蒙古韩国大使馆公告的摘要，2027年以后未确认。"
+  },
+  "무비자 90일에 입국카드도 없다. 외교부 해외안전여행(0404) 홍콩 페이지는 전 지역을 여행유의(1단계)로 표시한다(2026-12-10 외교부 0404 직접 확인). 2020-01-17에 1단계로 낮춘 기록은 이력이다. 미국 국무부는 2026-09-04에 2단계로 재공지했다. 국가보안법 때문에 집회 참여·정치적 발언·SNS 게시는 피한다.": {
+   "en": "Visa-free for 90 days, with no arrival card either. The Korean MOFA Safe Travel (0404) page for Hong Kong lists the whole area as Travel Caution (level 1) (checked directly on MOFA 0404 on 2026-12-10). The 2020-01-17 lowering to Level 1 is a historical record. The US State Department reissued a Level 2 notice on 2026-09-04. Because of the National Security Law, avoid joining rallies, making political remarks or posting on social media.",
+   "zh": "免签90天，也不需要入境卡。韩国外交部海外安全旅行（0404）香港页面将全境标为旅行留意（1级）（2026-12-10 直接核对外交部0404）。2020-01-17下调至1级的记录属于历史记录。美国国务院于2026-09-04重新发布了2级公告。由于《国安法》，请避免参加集会、发表政治言论或发布社交媒体内容。"
+  },
+  "한국 외교부 홍콩 경보: 0404 홍콩 페이지는 전 지역 여행유의(1단계)로 표시(2026-12-10 외교부 0404 직접 확인). 2020-01-17에 2단계에서 1단계로 낮춘 이력이 있다. 출발 전 0404.go.kr에서 다시 확인한다.": {
+   "en": "Korean MOFA advisory for Hong Kong: the 0404 Hong Kong page lists the whole area as Travel Caution (level 1) (checked directly on MOFA 0404 on 2026-12-10). It was lowered from Level 2 to Level 1 on 2020-01-17. Check 0404.go.kr again before departure.",
+   "zh": "外交部香港警报：0404香港页面将全境标为旅行留意（1级）（2026-12-10 直接核对外交部0404）。2020-01-17曾从2级下调为1级。出发前请在0404.go.kr再次确认。"
+  },
+  "외교부 0404 홍콩 페이지는 2026-12-10에 직접 열어 확인했다. 이민국·관광청·MTR·TurboJET는 직접 열지 못하고 검색 결과 요약과 2차 자료로 대체했고, 무비자 90일·여권 유효기간·e-Channel 대상 여부는 출발 전 immd.gov.hk에서 다시 확인한다.": {
+   "en": "The Korean MOFA 0404 page for Hong Kong was opened directly on 2026-12-10. The Immigration Department, tourism board, MTR and TurboJET could not be opened directly and were replaced with search result summaries and secondary sources; check the 90-day visa-free stay, passport validity and e-Channel eligibility again at immd.gov.hk before departure.",
+   "zh": "韩国外交部0404香港页面已于2026-12-10直接打开核对。入境事务处、旅发局、港铁和TurboJET未能直接打开，以搜索结果摘要和二手资料代替；免签90天、护照有效期和e-Channel适用对象请在出发前于immd.gov.hk再次确认。"
+  },
+  "한국 외교부 홍콩 경보는 2026-12-10에 0404 페이지에서 직접 확인했다(전 지역 여행유의 1단계). 2026-12-31 카운트다운, 12월 옹핑 케이블카 휴장일, 피크 타워 보수 여부도 확인하지 못했다.": {
+   "en": "The Korean MOFA advisory for Hong Kong was checked directly on the 0404 page on 2026-12-10 (Travel Caution, level 1, for the whole area). The 2026-12-31 countdown, the December Ngong Ping cable car closure days and whether the Peak Tower is under renovation could not be confirmed either.",
+   "zh": "韩国外交部香港警报已于2026-12-10在0404页面直接核对（全境旅行留意1级）。2026-12-31跨年倒数、12月昂坪缆车休运日以及山顶凌霄阁是否维修也未能确认。"
+  },
+  "0404 표시 단계 없음(2026-12-10 확인)": {
+   "en": "No advisory level shown on 0404 (checked 2026-12-10)",
+   "zh": "0404未显示等级（2026-12-10核对）"
+  },
+  "외교부 해외안전여행(0404) 우즈베키스탄 페이지에 표시된 여행경보 단계가 없다(2026-12-10 외교부 0404 직접 확인). 한 여행 가이드(2026-05)는 전역 1단계(여행유의)로 적었으나 이번 헤더와 맞지 않아 쓰지 않는다. 단계 표시가 없다는 것이 안전하다는 뜻은 아니므로 출발 전 0404.go.kr 안전공지를 확인한다.": {
+   "en": "The Korean MOFA Safe Travel (0404) page for Uzbekistan shows no travel advisory level (checked directly on MOFA 0404 on 2026-12-10). One travel guide (2026-05) wrote Level 1 (Travel Caution) for the whole country, but it does not match this page header and is not used. The absence of a displayed level does not mean it is safe, so check the safety notices on 0404.go.kr before departure.",
+   "zh": "韩国外交部海外安全旅行（0404）乌兹别克斯坦页面没有显示旅行警报等级（2026-12-10 直接核对外交部0404）。一份旅行指南（2026-05）写的是全境1级（旅行留意），但与这次页面头部不符，因此不采用。未显示等级并不代表安全，出发前请在0404.go.kr查看安全公告。"
+  },
+  "검색은 직항·무비자·열차 요금·12월 날씨·입장료·환율·호텔 시세·식당 위주로 했다. 외교부 0404 우즈베키스탄 페이지는 2026-12-10에 직접 열어 확인했다(표시된 여행경보 단계 없음). 한국인 전자입국신고, 인천-사마르칸트 직항은 확인하지 못했다.": {
+   "en": "The search focused on nonstops, visa-free entry, train fares, December weather, admission fees, exchange rates, hotel rates and restaurants. The Korean MOFA 0404 page for Uzbekistan was opened directly on 2026-12-10 (no travel advisory level shown). An online arrival card for Koreans and an Incheon–Samarkand nonstop were not verified.",
+   "zh": "搜索以直飞、免签、列车票价、12月天气、门票、汇率、酒店行情、餐厅为主。韩国外交部0404乌兹别克斯坦页面已于2026-12-10直接打开核对（未显示旅行警报等级）。针对韩国人的电子入境卡、仁川-撒马尔罕直飞未能核实。"
+  },
+  "외교부 여행경보: 외교부 해외안전여행(0404) 카자흐스탄 페이지에 표시된 여행경보 단계가 없다(2026-12-10 외교부 0404 직접 확인). 2차 자료(esimfly.net, 2026-10-01 확인했다고 적음)도 발령된 경보가 없다고 적었다. 단계 표시가 없다는 것이 안전하다는 뜻은 아니므로 출발 전 0404.go.kr 안전공지를 확인한다.": {
+   "en": "Korean MOFA travel advisory: The Korean MOFA Safe Travel (0404) page for Kazakhstan shows no travel advisory level (checked directly on MOFA 0404 on 2026-12-10). A secondary source (esimfly.net, stating it was checked on 2026-10-01) also says no advisory had been issued. The absence of a displayed level does not mean it is safe, so check the safety notices on 0404.go.kr before departure.",
+   "zh": "外交部旅行警报：韩国外交部海外安全旅行（0404）哈萨克斯坦页面没有显示旅行警报等级（2026-12-10 直接核对外交部0404）。二手资料（esimfly.net，称于2026-10-01核对）也写明没有发布警报。未显示等级并不代表安全，出发前请在0404.go.kr查看安全公告。"
+  },
+  "외교부 경보: 0404 카자흐스탄 페이지에 표시된 여행경보 단계가 없다(2026-12-10 외교부 0404 직접 확인). 단계 표시가 없다는 것이 안전하다는 뜻은 아니므로 출발 전 0404.go.kr 안전공지를 확인한다.": {
+   "en": "Korean MOFA advisory: the 0404 Kazakhstan page shows no travel advisory level (checked directly on MOFA 0404 on 2026-12-10). The absence of a displayed level does not mean it is safe, so check the safety notices on 0404.go.kr before departure.",
+   "zh": "外交部警报：0404哈萨克斯坦页面没有显示旅行警报等级（2026-12-10 直接核对外交部0404）。未显示等级并不代表安全，出发前请在0404.go.kr查看安全公告。"
+  },
+  "외교부 0404 카자흐스탄 페이지는 2026-12-10에 직접 열어 확인했다(표시된 여행경보 단계 없음). 2차 자료(esimfly.net)도 경보 없음으로 적었다. 출발 전 0404.go.kr 안전공지를 다시 확인한다.": {
+   "en": "The Korean MOFA 0404 page for Kazakhstan was opened directly on 2026-12-10 (no travel advisory level shown). A secondary source (esimfly.net) also says no advisory. Check the safety notices on 0404.go.kr again before departure.",
+   "zh": "韩国外交部0404哈萨克斯坦页面已于2026-12-10直接打开核对（未显示旅行警报等级）。二手资料（esimfly.net）也写明没有警报。出发前请在0404.go.kr再次查看安全公告。"
+  },
+  "외교부 해외안전여행(0404) 대만 페이지에 표시된 여행경보 단계가 없다(2026-12-10 외교부 0404 직접 확인). 단계 표시가 없다는 것이 안전하다는 뜻은 아니므로 출발 전 0404.go.kr 안전공지를 확인한다.": {
+   "en": "The Korean MOFA Safe Travel (0404) page for Taiwan shows no travel advisory level (checked directly on MOFA 0404 on 2026-12-10). The absence of a displayed level does not mean it is safe, so check the safety notices on 0404.go.kr before departure.",
+   "zh": "韩国外交部海外安全旅行（0404）台湾页面没有显示旅行警报等级（2026-12-10 直接核对外交部0404）。未显示等级并不代表安全，出发前请在0404.go.kr查看安全公告。"
+  },
+  "외교부 0404 대만 페이지는 2026-12-10에 직접 열어 확인했다(표시된 여행경보 단계 없음). 환율은 타이베이 챕터에서 인용한 1 TWD 약 40.8원이다.": {
+   "en": "The Korean MOFA 0404 page for Taiwan was opened directly on 2026-12-10 (no travel advisory level shown). The exchange rate is about 40.8 won per 1 TWD, cited from the Taipei chapter.",
+   "zh": "韩国外交部0404台湾页面已于2026-12-10直接打开核对（未显示旅行警报等级）。汇率引自台北章节，1 TWD约合40.8韩元。"
+  }
+ }
+}
