@@ -698,6 +698,9 @@ footer{content-visibility:auto;contain-intrinsic-size:auto 120px}
 .dcard{cursor:pointer}
 .dc-a{color:inherit;text-decoration:none}
 .dc-a::after{content:"";position:absolute;inset:0;z-index:1}
+.dc-img{z-index:2}
+.dgrid>.dcard:nth-child(n+5){content-visibility:auto;contain-intrinsic-size:auto 560px}
+.p1sec{content-visibility:auto;contain-intrinsic-size:auto 640px}
 .dc-fav,.dc-loc{position:absolute;z-index:2}
 .dcard:focus-within{outline:3px solid var(--ac);outline-offset:2px}
 .dc-a:focus-visible{outline:none}
@@ -1004,6 +1007,69 @@ input[type=checkbox]{width:16px;height:16px}
 @media (prefers-color-scheme:dark){.issuer .pn{color:#FFC7B8}.ppshare{color:#FFC7B8}.ppshare.done{background:#FF8D76;border-color:#FF8D76;color:#2A0F08}}
 @media (max-width:959px){.passport{order:2;margin:-6px 0 0;animation:rise .6s .07s both cubic-bezier(.2,.7,.2,1)}.passport .issuer{order:0}}
 @media (max-width:640px){.issuer .pn,.issuer .pn-in{font-size:17px}.ppshare{font-size:11px;padding:5px 10px}.hero h1.pp-long{font-size:clamp(27px,8.6vw,40px)}}
+/* ===== Phase 1: 사진 카드 · 추천기 · 예산 · 비교 · 찜 · 제휴 슬롯 (2026-12-10) =====
+   기존 청록 여권 톤(--brand, --ink, --panel, --line, --edge)을 그대로 쓴다. 새 색은 만들지 않는다. */
+.dc-img{background:color-mix(in srgb,var(--brand) 10%,var(--panel))}
+.dc-photo{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:16/10}
+.dc-credit{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 100px);padding:2px 8px;border-radius:5px;background:rgba(16,34,43,.62);color:#fff;font-size:11px;line-height:1.5;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dc-credit:hover,.dc-credit:focus-visible{background:rgba(16,34,43,.9);text-decoration:underline}
+.dc-foot .pr small{display:block;white-space:normal;margin-top:2px;line-height:1.45}
+.mini{font:inherit;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:7px;border:1.5px solid var(--edge,var(--line));background:var(--panel);color:var(--ink);cursor:pointer}
+.mini:hover,.mini:focus-visible{border-color:var(--brand);color:var(--brand)}
+.mini[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+@media (prefers-color-scheme:dark){.mini[aria-pressed="true"]{color:#0A171D}}
+.dc-foot{flex-direction:column;align-items:stretch}
+.dc-foot .mini{align-self:flex-start;position:relative;z-index:2}
+.p1sec{padding-top:64px}
+.p1sec h2{font-family:var(--display);font-weight:900;font-size:clamp(25px,3.8vw,36px);margin:0 0 6px;line-height:1.25}
+.p1sec .sm,.p1sec small{color:var(--muted)}
+.p1sec .sm{font-size:13.5px;margin:6px 0 0}
+.p1sec .note{font-size:13px;color:var(--muted);max-width:75ch;margin-top:16px}
+.recform,.budgrid{background:var(--panel);border:1.5px solid var(--edge,var(--line));border-radius:12px;padding:18px;display:grid;gap:18px;margin:14px 0 22px}
+.recform fieldset{border:0;margin:0;padding:0;min-width:0}
+.recform legend{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:8px;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.recform .seg button,.recform .chips button{font:inherit;font-size:14px;padding:7px 14px;border:1.5px solid var(--edge,var(--line));border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer;min-height:40px}
+.recform [aria-pressed="true"]{background:#0F3B44;border-color:#0F3B44;color:#fff}
+@media (prefers-color-scheme:dark){.recform [aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#0A171D}}
+.recform .months{grid-template-columns:repeat(6,1fr)}
+@media (min-width:720px){.recform{grid-template-columns:repeat(2,1fr)}.recform .months{grid-template-columns:repeat(12,1fr)}.recform fieldset:nth-of-type(5),.recform .pbtn{grid-column:1/-1}}
+.num{display:flex;align-items:center;gap:8px}
+.num input,.sel select,.budin input{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1.5px solid var(--edge,var(--line));border-radius:8px;background:var(--bg);color:var(--ink);width:100%;max-width:240px}
+.budin .num{justify-content:space-between;gap:12px;margin-bottom:10px}
+.budin .num span{flex:1;font-size:14px}
+.sel select{max-width:100%}
+.pbtn{display:inline-block;font:inherit;font-weight:700;font-size:15px;min-height:46px;padding:0 22px;border-radius:9px;border:0;background:#0F3B44;color:#fff;cursor:pointer;text-decoration:none;line-height:46px;justify-self:start}
+.pbtn:hover,.pbtn:focus-visible{filter:brightness(1.15)}
+@media (prefers-color-scheme:dark){.pbtn{background:var(--brand);color:#0A171D}}
+.pbtn:focus-visible,.mini:focus-visible,.num input:focus-visible,.sel select:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.reclist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.recitem{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:var(--panel);border:1.5px solid var(--edge,var(--line));border-radius:10px;padding:14px 16px}
+.recitem .rank{font-family:var(--display);font-weight:900;font-size:26px;color:var(--brand);width:30px;text-align:center}
+.recitem h3{margin:0;font-family:var(--display);font-size:19px}
+.recitem h3 small{font-family:var(--sans);font-weight:400;font-size:13px}
+.recitem .why{margin:2px 0 0;font-size:14px}
+.recitem .meta{margin:4px 0 0;font-size:13.5px}
+.warnp{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:5px;background:var(--warn-soft);color:var(--warn);font-size:12.5px;font-weight:700}
+@media (max-width:640px){.recitem{grid-template-columns:auto 1fr}.recitem .mini{grid-column:2;justify-self:start}}
+@media (min-width:860px){.budgrid{grid-template-columns:1fr 1fr}}
+.budrange p{margin:0 0 4px}.budrange b,.budtot b{font-family:var(--display);font-size:22px}
+.budtot{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.budtot p{margin:0 0 4px;display:flex;justify-content:space-between;gap:12px}
+.budcta{grid-column:1/-1}
+.budcta p{margin:0 0 12px;max-width:70ch}
+.p1sec .budcta{background:var(--panel);border:1.5px solid var(--edge,var(--line));border-radius:12px;padding:16px 18px;margin-top:14px}
+.cmpx-t{width:100%;border-collapse:collapse;font-size:14px}
+.cmpx-t th,.cmpx-t td{padding:10px 12px;border:1px solid var(--line);text-align:left;vertical-align:top}
+.cmpx-t thead th{background:var(--panel);font-family:var(--display)}
+.cmpx-t tbody th{background:color-mix(in srgb,var(--brand) 6%,var(--panel));width:26%;font-weight:700;font-size:13px}
+.cmpx-t .x,.cmpchips .x,.savedlist .x{font:inherit;border:0;background:none;color:var(--muted);cursor:pointer;font-size:18px;line-height:1;padding:2px 6px;min-width:32px;min-height:32px}
+.cmpchips,.savedlist{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.cmpchips li,.savedlist li{display:inline-flex;align-items:center;gap:6px;padding:6px 6px 6px 14px;background:var(--panel);border:1.5px solid var(--edge,var(--line));border-radius:999px;font-size:14px}
+.affgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.affslot{min-height:64px;background:var(--panel);border:1.5px dashed var(--edge,var(--line));border-radius:10px}
+.photocredits table{width:100%;border-collapse:collapse;font-size:14px}
 </style>
 </head>
 <body data-c="home">
@@ -1061,7 +1127,7 @@ function affNote(){
     return '<p class="note affnote"><b>'+L3('제휴 링크 안내','Affiliate link notice','联盟链接说明')+'</b> '+L3('이 표의 일부 예약 링크는 제휴 링크입니다. 링크로 예약하면 추가 비용 없이 운영자가 수수료를 받을 수 있으며, 표의 순서와 설명에는 영향을 주지 않습니다.','Some booking links in this table are affiliate links. If you book through one, the operator may earn a commission at no extra cost to you; it does not affect the order or descriptions in the table.','此表中的部分预订链接为联盟链接。通过链接预订时，运营者可能获得佣金，您无需额外付费；这不会影响表中的顺序和说明。')+' <a href="affiliate-disclosure/'+(LANG==='ko'?'':'?lang='+LANG)+'">'+L3('제휴 고지','Affiliate Disclosure','联盟披露')+'</a></p>';
   }catch(e){return ''}
 }
-var LEGAL=[['about','소개','About','关于'],['contact','문의','Contact','联系'],['privacy-policy','개인정보처리방침','Privacy Policy','隐私政策'],['affiliate-disclosure','제휴 고지','Affiliate Disclosure','联盟披露'],['travel-resources','여행 자료','Travel Resources','旅行资料']];
+var LEGAL=[['about','소개','About','关于'],['photo-credits','사진 출처','Photo credits','图片来源'],['contact','문의','Contact','联系'],['privacy-policy','개인정보처리방침','Privacy Policy','隐私政策'],['affiliate-disclosure','제휴 고지','Affiliate Disclosure','联盟披露'],['travel-resources','여행 자료','Travel Resources','旅行资料']];
 function legalHref(slug){return slug+'/'+(LANG==='ko'?'':'?lang='+LANG)}
 function legalNav(cls){
   return '<nav class="'+cls+'" data-notr="1" aria-label="'+L3('사이트 정보','Site information','网站信息')+'">'+LEGAL.map(function(x){return '<a href="'+legalHref(x[0])+'">'+L3(x[1],x[2],x[3])+'</a>'}).join('')+'</nav>';
@@ -1487,6 +1553,226 @@ function wireSearch(inp,list){
     lis.forEach(function(l,i){l.classList.toggle('on',i===idx)})});
 }
 
+/* ===================== Phase 1 홈 확장 (2026-12-10) =====================
+   추천기 · 예산 미리보기 · 비교 · 찜 모아보기 · 제휴 슬롯. 모두 COVER(89곳)·data/budget-meta.json 만 쓴다.
+   - 예산(budgetMin~Max)은 USD, 2인, 항공 제외. 하한=가성비(또는 첫 등급) 하한, 상한=중급(또는 둘째 등급) 상한.
+     고급 등급은 포함하지 않는다. 박수는 cost_example 에 적힌 값(budget-meta.json), 불명이면 박수를 표기하지 않는다.
+   - 새 localStorage 키는 trip-compare-2026 하나. 기존 trip-fav-2026(찜)은 형식 그대로 읽고 쓴다. */
+var BM=null,BM_LOAD=0,BM_Q=[];
+function loadBM(done){
+  if(BM){done&&done();return}
+  if(done)BM_Q.push(done);
+  if(BM_LOAD===1)return;BM_LOAD=1;
+  var url=((SITE&&SITE.dataUrl)||'data/{id}.json').replace('{id}','budget-meta');
+  var fin=function(j){BM=j;BM_LOAD=2;var q=BM_Q;BM_Q=[];q.forEach(function(f){f()})};
+  fetch(url).then(function(r){if(!r.ok)throw 0;return r.json()}).then(fin).catch(function(){fin({})});
+}
+function bmOf(id){return (BM&&BM[id])||{n:null,lo:'가성비',hi:'중급'}}
+var TIER={'가성비':['가성비','Budget','经济'],'중급':['중급','Mid-range','中档'],'로컬 섬':['로컬 섬','Local island','当地岛屿'],'보트 리조트':['보트 리조트','Boat-access resort','船程度假村'],'시내 숙박':['시내 숙박','Town stay','市区住宿'],'섬 리조트':['섬 리조트','Island resort','岛屿度假村']};
+function tierT(k){var t=TIER[k]||[k,k,k];return L3(t[0],t[1],t[2])}
+/* 카드·계산기 공용 예산 표기: "$700~$1,900 · 가성비~중급 · 2인 4박 · 항공 제외 · 추정" */
+function budgetNote(c){
+  var m=bmOf(c.id),n=m.n;
+  var nt=n?L3('2인 '+n+'박','2 people, '+n+' nights','2人'+n+'晚'):L3('2인','2 people','2人');
+  return tierT(m.lo)+'~'+tierT(m.hi)+' · '+nt+' · '+L3('항공 제외 · 추정','flights excluded · estimate','不含机票 · 估算');
+}
+/* ---------- 사진 ---------- */
+var PH=null,PH_LOAD=0,PH_Q=[];
+function loadPH(done){
+  if(PH){done&&done();return}
+  if(done)PH_Q.push(done);
+  if(PH_LOAD===1)return;PH_LOAD=1;
+  var fin=function(j){PH=j;PH_LOAD=2;var q=PH_Q;PH_Q=[];q.forEach(function(f){f()})};
+  fetch('assets/destinations/photos.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(fin).catch(function(){fin({})});
+}
+function photoImg(c,eager){
+  var p=PH&&PH[c.id];if(!p)return '';
+  var a=T(c.ko);
+  return '<img class="dc-photo" src="assets/destinations/'+c.id+'-480.webp" srcset="assets/destinations/'+c.id+'-480.webp 480w, assets/destinations/'+c.id+'-960.webp 960w" sizes="(min-width:960px) 280px, (min-width:600px) 45vw, 92vw" width="480" height="'+Math.round(480*p.h/p.w)+'" alt="'+esc(L3(c.ko+' 풍경 사진',a+' scenery',a+'风景照片'))+'" '+(eager?'':'loading="lazy" ')+'decoding="async">';
+}
+/* ---------- 비교 담기(최대 3곳) ---------- */
+var CMPK='trip-compare-2026',CMPSEL=[];
+try{var _cs=JSON.parse(localStorage.getItem(CMPK)||'[]');if(Array.isArray(_cs))CMPSEL=_cs.filter(function(i){return typeof i==='string'}).slice(0,3)}catch(e){CMPSEL=[]}
+function saveCmp(){try{localStorage.setItem(CMPK,JSON.stringify(CMPSEL))}catch(e){}}
+function cmpToggle(id){
+  var i=CMPSEL.indexOf(id);
+  if(i>=0)CMPSEL.splice(i,1);
+  else{if(CMPSEL.length>=3)return false;CMPSEL.push(id)}
+  saveCmp();return true;
+}
+/* ---------- 추천기 ---------- */
+var REC={hub:null,days:'4-5',budget:2000,cat:'all',month:null,ran:false};
+function recInit(){if(!REC.hub)REC.hub=ORIGIN;if(!REC.month)REC.month=F.month}
+var DURS=[['2-3','2~3일','2–3 days','2~3天',2,3],['4-5','4~5일','4–5 days','4~5天',4,5],['6-7','6~7일','6–7 days','6~7天',6,7],['8+','8일 이상','8+ days','8天以上',8,99]];
+/* 비행시간으로 본 현실적인 최소 체류 일수(추정): 편도 비행이 길수록 짧은 일정은 의미가 작다. 규칙은 화면에 그대로 적는다. */
+function minDaysFor(flyH){return flyH<=4?2:(flyH<=7?4:(flyH<=11?6:8))}
+function recScore(c,hub){
+  var v=hub==='KUL'?(function(){var k=kulOf(c.id);return k?{flyH:typeof k.flyH==='number'?k.flyH:99,direct:!!k.direct,missing:false}:{missing:true}})():{flyH:c.flyH,direct:c.direct,missing:false};
+  if(v.missing)return null;
+  var dur=DURS.filter(function(d){return d[0]===REC.days})[0],why=[],s=0;
+  var fit=fitOf(c,REC.month);
+  if(fit===2){s+=40;why.push(L3(MON(REC.month)+' 최적기','Best season in '+MON(REC.month),MON(REC.month)+'为最佳时节'))}
+  else if(fit===1){s+=20;why.push(L3(MON(REC.month)+' 가능 시기','Possible in '+MON(REC.month),MON(REC.month)+'尚可前往'))}
+  else s-=15;
+  if(REC.cat!=='all'){if(A(c.cats).indexOf(REC.cat)>=0){s+=25;why.push(T(REC.cat))}else s-=25}
+  var lo=c.budgetMin,hi=c.budgetMax,b=REC.budget;
+  if(b>=lo&&b<=hi){s+=25;why.push(L3('예산 범위 안','Within budget range','在预算范围内'))}
+  else if(b>hi){s+=15;why.push(L3('예산 여유','Under budget','预算有余'))}
+  else{var gap=(lo-b)/lo;if(gap>0.35)return null;s+=Math.max(0,10-gap*30);why.push(L3('예산 빠듯함','Tight on budget','预算偏紧'))}
+  var need=minDaysFor(v.flyH),maxd=dur[5];
+  if(maxd<need){s-=30}else{s+=10;if(v.direct)s+=4}
+  s+=Math.max(0,8-v.flyH);
+  why.push(L3('비행 '+fmtH(v.flyH),'Flight '+fmtH(v.flyH),'飞行'+fmtH(v.flyH)));
+  return {c:c,s:s,why:why,flyH:v.flyH,direct:v.direct,short:maxd<need};
+}
+function recRun(){
+  var hub=REC.hub,res=[];
+  COVER.forEach(function(c){if(c.domestic)return;var r=recScore(c,hub);if(r)res.push(r)});
+  res.sort(function(a,b){return b.s-a.s});
+  return res.slice(0,5);
+}
+function recHTML(){
+  recInit();
+  var h='<section class="p1sec rec" id="recommend"><h2>'+L3('나에게 맞는 여행지 찾기','Find Your Perfect Destination','找到适合你的目的地')+'</h2><p class="lead">'+L3('출발지·일정·예산·스타일·떠나는 달을 고르면 89곳 중 5곳을 추려 드립니다. 점수는 이 사이트의 월별 적합도와 예산 범위만으로 매기며, 서버로 아무것도 보내지 않습니다.','Pick your departure hub, trip length, budget, style and month and we shortlist 5 of 89. Scores use only this site\'s own seasonal fit and budget ranges; nothing is sent to a server.','选择出发地、天数、预算、风格和出发月份，从89处目的地中为你筛选5处。评分仅使用本站的月度适宜度和预算范围，不会向服务器发送任何内容。')+'</p>'+
+   '<form class="recform" id="recform" onsubmit="return false">'+
+   '<fieldset><legend>'+L3('출발지','Departure','出发地')+'</legend><div class="seg"><button type="button" data-rh="ICN" aria-pressed="'+(REC.hub==='ICN')+'">'+L3('인천 ICN','Incheon ICN','仁川 ICN')+'</button><button type="button" data-rh="KUL" aria-pressed="'+(REC.hub==='KUL')+'">'+L3('쿠알라룸푸르 KUL','Kuala Lumpur KUL','吉隆坡 KUL')+'</button></div></fieldset>'+
+   '<fieldset><legend>'+L3('일정','Trip length','天数')+'</legend><div class="seg">'+DURS.map(function(d){return '<button type="button" data-rd="'+d[0]+'" aria-pressed="'+(REC.days===d[0])+'">'+L3(d[1],d[2],d[3])+'</button>'}).join('')+'</div></fieldset>'+
+   '<fieldset><legend>'+L3('2인 예산(항공 제외, USD)','Budget for 2 (flights excluded, USD)','2人预算（不含机票，美元）')+'</legend><label class="num"><span class="sr">'+L3('예산','Budget','预算')+'</span><input id="recbud" type="number" inputmode="numeric" min="300" max="10000" step="100" value="'+REC.budget+'"> <small>USD</small></label></fieldset>'+
+   '<fieldset><legend>'+L3('스타일','Style','风格')+'</legend><div class="chips" id="reccat"><button type="button" data-rc="all" aria-pressed="'+(REC.cat==='all')+'">'+L3('전체','Any','不限')+'</button>'+CATS.map(function(x){return '<button type="button" data-rc="'+x+'" aria-pressed="'+(REC.cat===x)+'">'+T(x)+'</button>'}).join('')+'</div></fieldset>'+
+   '<fieldset><legend>'+L3('떠나는 달','Month','出发月份')+'</legend><div class="months" id="recmon">'+[1,2,3,4,5,6,7,8,9,10,11,12].map(function(m){return '<button type="button" data-rm="'+m+'" aria-pressed="'+(REC.month===m)+'">'+MONS(m)+'</button>'}).join('')+'</div></fieldset>'+
+   '<button type="button" class="pbtn" id="recgo">'+L3('추천 보기','Show matches','查看推荐')+'</button></form>'+
+   '<div id="recout" aria-live="polite"></div>'+
+   '<p class="note">'+L3('일정 길이는 비행시간으로 추정한 최소 체류 일수(편도 4시간 이하 2일, 7시간 이하 4일, 11시간 이하 6일, 그 이상 8일)를 기준으로 합니다. 각 여행지의 권장 일정이 아니라 이 사이트의 추정 규칙입니다.','Trip length is checked against an estimated minimum stay based on flight time (≤4 h: 2 days, ≤7 h: 4 days, ≤11 h: 6 days, longer: 8 days). It is this site\'s rule of thumb, not a per-destination recommendation.','天数依据飞行时间估算的最短停留日数判断（4小时以内2天，7小时以内4天，11小时以内6天，更长8天）。这是本站的经验规则，并非各目的地的官方建议。')+'</p></section>';
+  return h;
+}
+function recRender(){
+  var out=$('#recout');if(!out)return;
+  var r=recRun();
+  gaEv('recommendation_complete',{departure:REC.hub,duration:REC.days,budget_usd:REC.budget,style:REC.cat,month:REC.month,results:r.length,top_destination:r[0]?r[0].c.id:''});
+  if(!r.length){out.innerHTML='<div class="empty"><b>'+L3('조건에 맞는 여행지가 없습니다.','No destination matches.','没有符合条件的目的地。')+'</b><p>'+L3('예산을 늘리거나 스타일을 "전체"로 바꿔 보세요.','Raise the budget or set style to Any.','请提高预算或将风格改为“不限”。')+'</p></div>';applyLang(out);return}
+  out.innerHTML='<ol class="reclist">'+r.map(function(x,i){var c=x.c;
+    return '<li class="recitem"><span class="rank">'+(i+1)+'</span><div class="rbody"><h3><a href="'+urlFor(c.id)+'" data-go="'+c.id+'">'+esc(c.ko)+'</a> <small>'+esc(c.country)+'</small></h3><p class="why">'+x.why.map(esc).join(' · ')+'</p>'+
+     '<p class="meta"><b>'+money(c.budgetMin)+'~'+money(c.budgetMax)+'</b> <small>'+esc(budgetNote(c))+'</small>'+(x.short?'<span class="warnp">'+L3('선택한 일정이 짧은 편','Short for this flight time','所选天数偏短')+'</span>':'')+'</p></div>'+
+     '<button type="button" class="mini" data-cmp="'+c.id+'" aria-pressed="'+(CMPSEL.indexOf(c.id)>=0)+'">'+L3('비교 담기','Compare','加入对比')+'</button></li>'}).join('')+'</ol>';
+  applyLang(out);
+}
+/* ---------- 예산 미리보기 ---------- */
+var BUD={dest:'',air:'',stay:'',food:'',trans:'',act:''};
+function budHTML(){
+  var opts='<option value="">'+L3('여행지 선택(선택 사항)','Pick a destination (optional)','选择目的地（可选）')+'</option>'+COVER.slice().sort(function(a,b){return a.ko<b.ko?-1:1}).map(function(c){return '<option value="'+c.id+'">'+esc(c.ko)+' · '+esc(c.country)+'</option>'}).join('');
+  var f=function(k,ko,en,zh){return '<label class="num"><span>'+L3(ko,en,zh)+'</span><input type="number" inputmode="decimal" min="0" step="10" data-bud="'+k+'" placeholder="0"> <small>USD</small></label>'};
+  return '<section class="p1sec bud" id="budget"><h2>'+L3('여행 예산 미리보기','Travel Budget Preview','旅行预算预览')+'</h2><p class="lead">'+L3('여행지를 고르면 이 사이트의 예산 범위를 보여 드립니다. 아래 항목은 직접 입력하는 칸이며 기본값은 비어 있습니다. 입력하신 값은 이 브라우저에서만 계산합니다.','Choose a destination to see this site\'s budget range. The fields below are yours to fill in and start empty. Everything is calculated in this browser only.','选择目的地即可查看本站的预算范围。下方各项由你自己填写，默认留空，所有计算仅在本浏览器内完成。')+'</p>'+
+   '<div class="budgrid"><div><label class="sel"><span class="sr">'+L3('여행지','Destination','目的地')+'</span><select id="buddest">'+opts+'</select></label><div id="budrange" class="budrange" aria-live="polite"></div></div>'+
+   '<div class="budin">'+f('air','항공(2인 합계)','Flights (total for 2)','机票（2人合计）')+f('stay','숙박','Lodging','住宿')+f('food','식비','Food','餐饮')+f('trans','현지 교통','Local transport','当地交通')+f('act','액티비티·입장료','Activities & tickets','活动与门票')+
+   '<div class="budtot" id="budtot" aria-live="polite"></div></div></div>'+
+   '<div class="budcta" id="budcta"></div></section>';
+}
+function budRender(){
+  var c=BUD.dest?cvById(BUD.dest):null,r=$('#budrange');
+  if(r){r.innerHTML=c?'<p><b>'+money(c.budgetMin)+'~'+money(c.budgetMax)+'</b></p><p class="sm">'+esc(budgetNote(c))+'</p><p class="sm"><a href="'+urlFor(c.id)+'" data-go="'+c.id+'">'+L3('이 여행지의 비용 내역 보기','See this destination\'s cost breakdown','查看该目的地的费用明细')+'</a></p>':'<p class="sm">'+L3('여행지를 고르면 예산 범위가 나옵니다.','Pick a destination to see its range.','选择目的地后显示预算范围。')+'</p>'}
+  var keys=['air','stay','food','trans','act'],sum=0,any=false;
+  keys.forEach(function(k){var v=parseFloat(BUD[k]);if(isFinite(v)&&v>0){sum+=v;any=true}});
+  var t=$('#budtot');
+  if(t)t.innerHTML=any?'<p><span>'+L3('2인 합계','Total for 2','2人合计')+'</span> <b>'+money(Math.round(sum))+'</b></p><p><span>'+L3('1인당','Per person','人均')+'</span> <b>'+money(Math.round(sum/2))+'</b></p><p class="sm">'+L3('입력하신 값의 단순 합계이며 환율·세금은 반영하지 않습니다.','A plain sum of what you entered; no exchange rate or tax is applied.','仅为所填数值的简单相加，未计汇率与税费。')+'</p>':'<p class="sm">'+L3('항목을 입력하면 합계와 1인당 금액이 나옵니다.','Enter amounts to see the total and per-person cost.','填写金额后显示合计与人均。')+'</p>';
+  var cta=$('#budcta');
+  if(cta&&!cta.getAttribute('data-done')){
+    var u='travel-resources/'+(LANG==='ko'?'':'?lang='+LANG);
+    cta.innerHTML='<p>'+L3('예산을 항목별로 정리하고 한 번에 정산하고 싶다면, 운영자가 만든 <b>2027 Couple Travel Budget Planner</b>(9탭 엑셀, 구글시트·Numbers 호환)가 있습니다. 운영자 본인의 상품이며 제휴 상품이 아닙니다.','To organise a trip budget by line item and settle up in one transfer, there is the operator\'s own <b>2027 Couple Travel Budget Planner</b> (9-tab spreadsheet, works in Google Sheets and Numbers). It is the operator\'s product, not an affiliate product.','如需按项目整理预算并一次结清，可以看看运营者自己制作的<b>2027 Couple Travel Budget Planner</b>（9个工作表，兼容 Google Sheets 和 Numbers）。这是运营者本人的商品，并非联盟商品。')+'</p><a class="pbtn" href="'+u+'" data-ga="own_resource" data-bcta="1">'+L3('자료실에서 보기','See it in Travel Resources','在资料库中查看')+'</a>';
+    cta.setAttribute('data-done','1');
+  }
+  applyLang($('#budget'));
+}
+/* ---------- 비교 ---------- */
+function cmpTrayHTML(){
+  return '<section class="p1sec cmpx" id="compare"><h2>'+L3('여행지 나란히 비교','Compare Destinations','并排比较')+'</h2><p class="lead">'+L3('카드의 "비교 담기"로 2~3곳을 고르면 같은 기준으로 나란히 보여 드립니다.','Add 2–3 destinations with "Compare" on a card to see them side by side on the same terms.','在卡片上点击“加入对比”选择2~3处，即可按相同标准并排查看。')+'</p><div id="cmpxout" aria-live="polite"></div></section>';
+}
+function cmpxRender(){
+  var out=$('#cmpxout');if(!out)return;
+  var sel=CMPSEL.map(cvById).filter(Boolean);
+  if(sel.length<2){out.innerHTML='<p class="sm">'+(sel.length?L3('1곳을 담았습니다. 한 곳 이상 더 담아 주세요.','1 added. Add at least one more.','已加入1处，请至少再加入1处。'):L3('아직 담은 여행지가 없습니다.','Nothing added yet.','尚未加入任何目的地。'))+'</p>'+(sel.length?'<ul class="cmpchips">'+sel.map(function(c){return '<li>'+esc(c.ko)+' <button type="button" data-cmp="'+c.id+'" aria-label="'+esc(c.ko)+' '+L3('빼기','remove','移除')+'">×</button></li>'}).join('')+'</ul>':'');applyLang(out);return}
+  var vs=sel.map(function(c){return vw(c)});
+  var rows=[
+   [L3('나라·지역','Country · region','国家·地区'),function(c){return esc(c.country)+' · '+esc(c.region)}],
+   [L3('비행('+ORIGIN+' 출발)','Flight (from '+ORIGIN+')','飞行（'+ORIGIN+'出发）'),function(c,v){return v.missing?T('자료 없음'):esc(badgeOf(v))}],
+   [L3('가기 좋은 때','Best time','最佳时节'),function(c){return esc(T(c.best))}],
+   [L3(MON(F.month)+' 적합도',MON(F.month)+' fit',MON(F.month)+'适宜度'),function(c){return esc(FITT(fitOf(c,F.month)))}],
+   [L3('스타일','Style','风格'),function(c){return A(c.cats).map(function(x){return esc(T(x))}).join(' · ')}],
+   [L3('예산(USD, 2인, 항공 제외)','Budget (USD, 2 people, flights excluded)','预算（美元，2人，不含机票）'),function(c){return '<b>'+money(c.budgetMin)+'~'+money(c.budgetMax)+'</b><br><small>'+esc(budgetNote(c))+'</small>'}],
+   [L3('12월 기후','December climate','12月气候'),function(c){return esc(T(c.dec))}],
+   [L3('입국','Entry','入境'),function(c,v){return esc(T(v.visa))}]
+  ];
+  var h='<div class="tw"><table class="cmpx-t"><thead><tr><th></th>'+sel.map(function(c){return '<th><a href="'+urlFor(c.id)+'" data-go="'+c.id+'">'+esc(c.ko)+'</a> <button type="button" class="x" data-cmp="'+c.id+'" aria-label="'+esc(c.ko)+' '+L3('빼기','remove','移除')+'">×</button></th>'}).join('')+'</tr></thead><tbody>'+
+   rows.map(function(r){return '<tr><th scope="row">'+r[0]+'</th>'+sel.map(function(c,i){return '<td>'+r[1](c,vs[i])+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>';
+  out.innerHTML=h;applyLang(out);
+  gaEv('destination_comparison',{count:sel.length,destinations:sel.map(function(c){return c.id}).join(','),departure:ORIGIN});
+}
+/* ---------- 찜 모아보기 ---------- */
+function savedHTML(){return '<section class="p1sec saved" id="saved"><h2>'+L3('찜한 여행지','Saved Destinations','收藏的目的地')+'</h2><div id="savedout" aria-live="polite"></div></section>'}
+function savedRender(){
+  var out=$('#savedout');if(!out)return;
+  var ids=Object.keys(FAV).filter(function(i){return FAV[i]&&cvById(i)});
+  if(!ids.length){out.innerHTML='<p class="sm">'+L3('카드의 하트를 누르면 이 브라우저에 저장됩니다(로그인 없음).','Tap the heart on a card to save it in this browser (no sign-in).','点击卡片上的心形即可保存在本浏览器中（无需登录）。')+'</p>';applyLang(out);return}
+  out.innerHTML='<ul class="savedlist">'+ids.map(function(i){var c=cvById(i);return '<li><a href="'+urlFor(i)+'" data-go="'+i+'">'+esc(c.ko)+'</a> <small>'+esc(c.country)+'</small> <button type="button" class="x" data-fav="'+i+'" aria-label="'+esc(c.ko)+' '+L3('찜 해제','unsave','取消收藏')+'">×</button></li>'}).join('')+'</ul>';
+  applyLang(out);
+}
+/* ---------- 제휴 슬롯: 제휴가 하나라도 켜졌을 때만 렌더링, 꺼져 있으면 아무것도 만들지 않는다 ---------- */
+function affSlotsHTML(){
+  try{
+    if(!(AFF&&AFF.anyLive&&AFF.anyLive()))return '';
+    return '<section class="p1sec affslots" id="affslots" data-notr="1"><h2>'+L3('예약·준비 도구','Booking & Planning Tools','预订与准备工具')+'</h2><p class="note">'+L3('아래 링크 중 일부는 제휴 링크입니다. 이용자가 추가로 내는 비용은 없고, 운영자가 수수료를 받을 수 있습니다.','Some links below are affiliate links. You pay nothing extra and the operator may earn a commission.','以下部分链接为联盟链接。你无需额外付费，运营者可能获得佣金。')+' <a href="affiliate-disclosure/'+(LANG==='ko'?'':'?lang='+LANG)+'">'+L3('제휴 고지','Affiliate disclosure','联盟披露')+'</a></p><div class="affgrid">'+
+      ['klook','trip','agoda','booking','airalo','holafly'].filter(function(k){return AFF.isLive(k)}).map(function(k){return '<div class="affslot" data-affiliate="'+k+'"></div>'}).join('')+'</div></section>';
+  }catch(e){return ''}
+}
+/* ---------- 홈 조립 / 연결 ---------- */
+function p1HomeHTML(){return recHTML()+budHTML()+cmpTrayHTML()+savedHTML()+affSlotsHTML()}
+function p1Wire(){
+  var pend=2,fin=function(){if(--pend===0){drawCards();budRender();if(REC.ran)recRender()}};
+  loadBM(fin);loadPH(fin);
+  $$('#recform [data-rh]').forEach(function(b){b.addEventListener('click',function(){REC.hub=b.getAttribute('data-rh');if(REC.hub!==ORIGIN)setOrigin(REC.hub);$$('#recform [data-rh]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})})});
+  $$('#recform [data-rd]').forEach(function(b){b.addEventListener('click',function(){REC.days=b.getAttribute('data-rd');$$('#recform [data-rd]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})})});
+  $$('#reccat [data-rc]').forEach(function(b){b.addEventListener('click',function(){REC.cat=b.getAttribute('data-rc');$$('#reccat [data-rc]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})})});
+  $$('#recmon [data-rm]').forEach(function(b){b.addEventListener('click',function(){REC.month=parseInt(b.getAttribute('data-rm'),10);$$('#recmon [data-rm]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})})});
+  var rb=$('#recbud');if(rb)rb.addEventListener('input',function(){var v=parseFloat(rb.value);REC.budget=isFinite(v)&&v>0?v:2000});
+  var go1=$('#recgo');if(go1)go1.addEventListener('click',function(){REC.ran=true;recRender()});
+  var bd=$('#buddest');if(bd)bd.addEventListener('change',function(){BUD.dest=bd.value;budRender();if(BUD.dest)gaEv('budget_calculation',{action:'select_destination',destination_id:BUD.dest})});
+  var bt=null;$$('[data-bud]').forEach(function(i){i.addEventListener('input',function(){BUD[i.getAttribute('data-bud')]=i.value;budRender();clearTimeout(bt);bt=setTimeout(function(){var s=0;['air','stay','food','trans','act'].forEach(function(k){var v=parseFloat(BUD[k]);if(isFinite(v)&&v>0)s+=v});if(s>0)gaEv('budget_calculation',{action:'sum',total_usd:Math.round(s),destination_id:BUD.dest||''})},900)})});
+  budRender();cmpxRender();savedRender();
+}
+/* 홈 어디서든 쓰는 클릭: 비교 담기, 찜 해제, 자료 링크 */
+document.addEventListener('click',function(e){
+  var cb=e.target.closest&&e.target.closest('[data-cmp]');
+  if(cb){
+    e.preventDefault();e.stopPropagation();
+    var id=cb.getAttribute('data-cmp');
+    var full=!cmpToggle(id);
+    $$('[data-cmp="'+id+'"]').forEach(function(b){b.setAttribute('aria-pressed',CMPSEL.indexOf(id)>=0?'true':'false')});
+    cmpxRender();
+    if(full){var st=$('#cmpxout');if(st)st.insertAdjacentHTML('afterbegin','<p class="warnp" role="alert">'+L3('최대 3곳까지 담을 수 있습니다. 하나를 빼고 다시 담아 주세요.','You can compare up to 3. Remove one first.','最多可对比3处，请先移除一处。')+'</p>');applyLang(st)}
+    return;
+  }
+  var fb=e.target.closest&&e.target.closest('#savedout [data-fav]');
+  if(fb){setTimeout(function(){savedRender();$$('.dc-fav[data-fav="'+fb.getAttribute('data-fav')+'"]').forEach(function(b){b.setAttribute('aria-pressed','false')})},0)}
+},true);
+/* ---------- GA4 보조 이벤트 ---------- */
+(function(){
+  var st=null,last='';
+  document.addEventListener('input',function(e){
+    var t=e.target;if(!t||t.id!=='hsearch'&&t.id!=='gsearch')return;
+    clearTimeout(st);st=setTimeout(function(){var q=t.value.trim();if(q.length<2||q===last)return;last=q;gaEv('destination_search',{search_term:q.slice(0,40),results:(typeof searchHits==='function'?searchHits(q).length:0),location:t.id==='hsearch'?'hero':'top'})},800)});
+  document.addEventListener('click',function(e){
+    var el=e.target.closest&&e.target.closest('#fregion button,#fcat button,#fmonths button,.quick button');
+    if(el){var id=el.parentNode&&el.parentNode.id||'quick';gaEv('destination_filter',{filter:id,value:(el.getAttribute('data-v')||el.getAttribute('data-m')||el.getAttribute('data-q')||'').slice(0,20)})}
+    var f=e.target.closest&&e.target.closest('.dc-fav');
+    if(f){var fid=f.getAttribute('data-fav');setTimeout(function(){if(FAV[fid])gaEv('favorite_add',{destination_id:fid})},0)}
+    var a=e.target.closest&&e.target.closest('[data-affiliate] a[href]');
+    if(a)gaEv('affiliate_click',{partner:a.closest('[data-affiliate]').getAttribute('data-affiliate'),link_url:a.href.slice(0,100)});
+    var g=e.target.closest&&e.target.closest('a[href*="gumroad.com"]');
+    if(g)gaEv('digital_product_click',{product:(g.getAttribute('href').match(/\/l\/([a-z0-9-]+)/)||[])[1]||'',link_url:g.href.slice(0,100)});
+    var rc=e.target.closest&&e.target.closest('[data-bcta]');
+    if(rc)gaEv('digital_product_click',{product:'2027-couple-travel-budget-planner',via:'budget_preview'});
+  },true);
+})();
+
 /* ---------- 홈 화면 ---------- */
 function countryGroups(){var g={},o=[];COVER.forEach(function(c){var k=c.country;if(!g[k]){g[k]={name:k,iso:c.iso,list:[]};o.push(g[k])}g[k].list.push(c)});return o}
 /* 지구본 아래 국가 목록: 대륙(지역)별로 묶는다 */
@@ -1508,7 +1794,7 @@ function cmpSectionHTML(){
    '<label class="cmpq"><span class="sr">여행지 검색</span><input id="cmpq" type="search" placeholder="도시, 나라, 통화로 찾기" value="'+esc(CMP.q)+'" autocomplete="off"></label>'+
    '<button type="button" class="cmpreset" id="cmpreset" hidden>조건 모두 풀기</button><span class="cmpcount" id="cmpcount" role="status" aria-live="polite">'+cmpCountText(COVER.length)+'</span></div></div>'+
    '<div class="tw cmptw"><table class="cmptbl"><thead><tr><th>여행지</th><th id="cmpfly">'+esc(FROM(ORGN()))+'</th><th>입국</th><th>통화</th><th>12월 날씨·요금</th><th>외교부 경보 메모</th><th>잘 맞는 사람</th></tr></thead><tbody id="cmpbody">'+cmpRows()+'</tbody></table></div>'+
-   '<p class="note">예산은 항공을 뺀 2인 4박 추정 범위(USD)이며 각 여행지의 비용 항목이 자료의 범위를 합산한 값입니다. 환율은 2026-11-27 원/달러 1,338원 기준입니다. 외교부 경보는 검색 요약 기준이라 출발 전 <a href="https://www.0404.go.kr" target="_blank" rel="noopener noreferrer">0404.go.kr</a>에서 현재 단계를 직접 확인하세요.</p></section>';
+   '<p class="note">예산은 항공을 뺀 2인 추정 범위(USD)입니다. 하한은 가성비 등급 하한, 상한은 중급 등급 상한이며 고급은 포함하지 않습니다. 박수는 각 여행지 비용 예시에 적힌 값입니다(대부분 4박). 환율은 2026-11-27 원/달러 1,338원 기준입니다. 외교부 경보는 검색 요약 기준이라 출발 전 <a href="https://www.0404.go.kr" target="_blank" rel="noopener noreferrer">0404.go.kr</a>에서 현재 단계를 직접 확인하세요.</p></section>';
   return h;
 }
 function heatSectionHTML(){
@@ -1657,6 +1943,7 @@ function renderHome(){
    '<div class="frow"><div class="chips" id="fcat" role="group" aria-label="여행 스타일"><button type="button" data-v="all" aria-pressed="true">모든 스타일</button>'+CATS.map(function(r){return '<button type="button" data-v="'+r+'" aria-pressed="false">'+r+'</button>'}).join('')+'</div>'+
    '<div class="fsel"><label>비행시간<select id="fh"><option value="99">전체</option><option value="4">4시간 이내</option><option value="7">7시간 이내</option><option value="10">10시간 이내</option></select></label><label class="ck"><input type="checkbox" id="fdir">직항만</label><label class="ck"><input type="checkbox" id="ffav">찜한 곳만</label><label>정렬<select id="fsort"><option value="rec">추천순</option><option value="fly">비행 짧은 순</option><option value="cost">예산 낮은 순</option><option value="name">이름순</option></select></label></div></div></div>'+
    '<div class="dgrid" id="dgrid"></div><div class="dmore-w"><button type="button" class="dmore" id="dmore" hidden data-notr="1"></button></div></section>';
+  h+=p1HomeHTML();
   h+='<div class="lazy-sec" id="lz-cmp" data-lz="cmp" style="min-height:900px"></div><div class="lazy-sec" id="lz-heat" data-lz="heat" style="min-height:2400px"></div>'+
    resourcesSection()+'<footer>여행 백서 · 2026-11-29 · 가격·운항·입국 규정은 예약 전 다시 확인하세요. 이 문서는 정보 제공용이며 여행 중 발생한 손해를 보장하지 않습니다. 지도 © Natural Earth, 지도 타일 © OpenStreetMap 기여자.'+contactHTML()+'</footer>';
   return h;
@@ -1670,14 +1957,14 @@ function fmtMrz(x){var h=Math.floor(x+1e-9),m=Math.round((x-h)*60/5)*5;if(m===60
 function cardHTML(c){
   var f=fitOf(c,F.month),fav=!!FAV[c.id],v=vw(c);
   return '<article class="dcard" data-c="'+c.id+'" data-go="'+c.id+'" data-mrz="'+esc(mrzOf(c,v))+'">'+
-   '<div class="dc-img">'+sceneFor(c)+'<span class="dc-stamp" aria-hidden="true">'+esc(String(v.code||c.code).split('·')[0].trim().slice(0,3))+'</span><span class="dc-stamp s2" aria-hidden="true" data-notr="1">'+esc(stampCty(c))+'</span><span class="dc-badge'+(v.missing?' na':'')+'">'+badgeOf(v)+'</span>'+
+   '<div class="dc-img">'+(photoImg(c,false)||sceneFor(c))+'<span class="dc-stamp" aria-hidden="true">'+esc(String(v.code||c.code).split('·')[0].trim().slice(0,3))+'</span><span class="dc-stamp s2" aria-hidden="true" data-notr="1">'+esc(stampCty(c))+'</span><span class="dc-badge'+(v.missing?' na':'')+'">'+badgeOf(v)+'</span>'+
    '<button type="button" class="dc-fav" data-fav="'+c.id+'" aria-pressed="'+fav+'" aria-label="'+esc(AL('save',c.ko))+'"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2 0 3.6 1.1 4.4 2.6h.4C12 6.1 13.6 5 15.6 5 19 5 21.1 8.4 19.6 11.8 17.5 16.4 12 21 12 21z"/></svg></button>'+
-   '<button type="button" class="dc-loc" data-loc="'+c.id+'" aria-label="'+esc(AL('loc',c.ko))+'">지구본에서 보기</button></div>'+
+   '<button type="button" class="dc-loc" data-loc="'+c.id+'" aria-label="'+esc(AL('loc',c.ko))+'">지구본에서 보기</button>'+(PH&&PH[c.id]?'<a class="dc-credit" href="photo-credits/'+(LANG==='ko'?'':'?lang='+LANG)+'" title="'+esc(PH[c.id].a+' · '+PH[c.id].l)+'" data-notr="1">© '+esc(PH[c.id].a.split(',')[0].slice(0,22))+'</a>':'')+'</div>'+
    '<div class="dc-body"><h3><a class="dc-a" href="'+urlFor(c.id)+'" data-go="'+c.id+'">'+esc(c.ko)+'</a></h3>'+
    '<p class="dc-cty"><span>'+esc(c.country)+' · '+esc(c.region)+'</span><span class="rt">'+ORG().code+'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>'+esc(v.code)+'</span></p>'+
    '<p class="dc-tag">'+esc(c.tag)+'</p>'+
    '<div class="dc-meta"><span class="fit '+FITC[f]+'">'+MON(F.month)+' · '+FITT(f)+'</span><span>'+esc(c.best)+'</span></div>'+
-   '<div class="dc-foot"><span class="pr"><b>'+money(c.budgetMin)+'~'+money(c.budgetMax)+'</b> <small>2인 4박, 항공 제외</small></span><span class="cats">'+A(c.cats).slice(0,3).map(function(x){return '<em>'+esc(x)+'</em>'}).join('')+'</span></div></div></article>';
+   '<div class="dc-foot"><span class="pr"><b>'+money(c.budgetMin)+'~'+money(c.budgetMax)+'</b> <small>'+esc(budgetNote(c))+'</small></span><button type="button" class="mini" data-cmp="'+c.id+'" aria-pressed="'+(CMPSEL.indexOf(c.id)>=0)+'">'+L3('비교 담기','Compare','加入对比')+'</button><span class="cats">'+A(c.cats).slice(0,3).map(function(x){return '<em>'+esc(x)+'</em>'}).join('')+'</span></div></div></article>';
 }
 function filtered(){
   var l=COVER.filter(function(c){
@@ -2335,7 +2622,7 @@ function go(id,noPush,keep){
   document.body.classList.toggle('has-toc',id!=='home');
   stopGlobe();
   killMap();
-  if(id==='home'){if(!keep)CMP={region:'all',country:'all',q:'',sort:'rec'};v.innerHTML=renderHome();document.title=L3('세계 여행 백서 2026 · 한국 출발 89곳 여행지 비교·비자·비용','World Travel Guide 2026 · 89 Destinations from Korea','2026世界旅行指南 · 韩国出发89个目的地');$('#tocol').innerHTML='';window.onscroll=null;renderTop(id);wireFinder();initGlobe()}
+  if(id==='home'){if(!keep)CMP={region:'all',country:'all',q:'',sort:'rec'};v.innerHTML=renderHome();document.title=L3('세계 여행 백서 2026 · 한국 출발 89곳 여행지 비교·비자·비용','World Travel Guide 2026 · 89 Destinations from Korea','2026世界旅行指南 · 韩国出发89个目的地');$('#tocol').innerHTML='';window.onscroll=null;renderTop(id);wireFinder();p1Wire();initGlobe()}
   else{
     v.innerHTML=renderChapter(id);
     var cv=COVER.filter(function(c){return c.id===id})[0];document.title=L3(cv.ko+' 여행 백서 · 세계 여행 백서 2026',T(cv.ko)+' Travel Guide · World Travel Guide 2026',T(cv.ko)+'旅行指南 · 2026世界旅行指南');
