@@ -12,7 +12,7 @@
 - 직접 확인하지 못한 값은 "일반 상식", "자료 없음"으로 표시했다. 외교부 여행경보 단계는 챕터에서 직접 확인하지 못한 곳이 대부분이다.
 - 문의: hoon2u@naver.com
 - Honest Review Note: https://honestreviewnote.blogspot.com
-- Naver Blog: https://m.blog.naver.com/huginara
+- Korean Blog (Naver Blog, 후기나라): https://m.blog.naver.com/huginara
 - YouTube: https://youtube.com/@sehoon4u
 
 ## 동북아 (Northeast Asia)
@@ -127,3 +127,16 @@
 - [카파도키아·안탈리아 · 터키](https://hoon2ukr.github.io/travel-guide/#cappadocia): 눈 덮인 기암과 동굴 호텔의 카파도키아, 비 오는 지중해 안탈리아
 - [마라케시 · 모로코](https://hoon2ukr.github.io/travel-guide/#marrakech): 제마 엘프나 광장, 리아드 숙소, 사하라 2박 투어까지 한 번에
 - [페트라·와디럼 · 요르단](https://hoon2ukr.github.io/travel-guide/#petra): 페트라, 와디럼 사막 캠프, 사해, 암만을 4~5일에 엮는 일정
+
+## 여행 자료 · 디지털 상품 (Digital products)
+
+운영자(세훈)가 직접 만들고 Gumroad에서 판매하는 자료 8종. 모두 PDF + EPUB(커플 예산 플래너는 9탭 Excel 포함), 가격은 미국 달러. 표지·가격·구매 링크: https://hoon2ukr.github.io/travel-guide/travel-resources/
+
+- Travel & AI Starter Bundle — 4 guides, 121 pages, US$7.90: https://hooniverse67.gumroad.com/l/travel-ai-starter-bundle
+- Maldives Couple Travel Guide 2027 — 46 pages, US$4.90: https://hooniverse67.gumroad.com/l/maldives-couple-guide
+- Kuala Lumpur Arrival Kit 2027 — 43 pages, US$4.90: https://hooniverse67.gumroad.com/l/kuala-lumpur-arrival-kit-2027
+- Claude Code Weekend Kit 2027 — 41 pages, US$3.90: https://hooniverse67.gumroad.com/l/claude-code-weekend-kit
+- 50 Copy-Paste AI Prompts for Work & Business — 30 pages, US$3.90: https://hooniverse67.gumroad.com/l/ai-prompts-50
+- 2026 Korea Travel Survival Kit — 24 pages, US$2.90: https://hooniverse67.gumroad.com/l/korea-travel-survival-kit
+- 2027 Couple Travel Budget Planner — 43 pages + 9-tab Excel, US$2.90: https://hooniverse67.gumroad.com/l/2027-couple-travel-budget-planner
+- Maafushi Maldives Budget Blueprint 2026 — 21 pages, free (pay what you want): https://hooniverse67.gumroad.com/l/maafushi-budget-blueprint

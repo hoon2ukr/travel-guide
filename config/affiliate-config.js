@@ -6,7 +6,8 @@
  *
  * ── 기본 상태: 전부 꺼짐 ────────────────────────────────────────────────
  *  - 모든 사업자는 enabled:false 다. 이 상태에서는 어떤 링크에도 제휴 ID가 붙지 않고,
- *    사이트는 일반 안내 링크(제휴 아님)만 낸다. Gumroad 상품은 "Coming Soon"만 보인다.
+ *    사이트는 일반 안내 링크(제휴 아님)만 낸다. Gumroad 상품은 꺼져 있으면 "Coming Soon"만 보인다.
+ *    (2026-12-08: Gumroad 자체 상품 4종 공개 완료 → providers.gumroad.enabled:true, 상품 url 입력)
  *
  * ── 제휴를 켜는 순서 (사업자별) ─────────────────────────────────────────
  *  1) 해당 제휴 프로그램에 가입하고 "승인" 메일/화면을 확인한다. 승인 전에는 켜지 않는다.
@@ -73,17 +74,17 @@
         plainUrl: 'https://esim.holafly.com/'
       },
       gumroad: {
-        label: 'Gumroad', kind: 'own', enabled: false,
-        storeUrl: '', plainUrl: 'https://gumroad.com/'
+        label: 'Gumroad', kind: 'own', enabled: true,
+        storeUrl: 'https://hooniverse67.gumroad.com', plainUrl: 'https://gumroad.com/'
       }
     },
 
-    /* Gumroad 에서 준비 중인 상품. url 이 비어 있으면 Coming Soon. 가격은 예정가. */
+    /* Gumroad 자체 상품(2026-12-08 공개 완료). url 이 비어 있으면 Coming Soon. priceLabel 은 표시용 가격. */
     products: [
       {
         id: 'maldives-couple-2027',
         title: 'Maldives Couple Travel Guide 2027',
-        price: 9.9, priceLabel: '$9.90', url: '',
+        price: 4.9, priceLabel: '$4.90', url: 'https://hooniverse67.gumroad.com/l/maldives-couple-guide',
         desc: {
           ko: '커플 여행자를 위한 몰디브 여행 가이드 2027년판입니다.',
           en: 'A Maldives travel guide for couples, 2027 edition.',
@@ -93,7 +94,7 @@
       {
         id: 'ai-prompts-50',
         title: '50 Copy-Paste AI Prompts',
-        price: 9, priceLabel: '$9', url: '',
+        price: 3.9, priceLabel: '$3.90', url: 'https://hooniverse67.gumroad.com/l/ai-prompts-50',
         desc: {
           ko: '복사해서 바로 붙여 쓰는 AI 프롬프트 50개 모음입니다.',
           en: 'A set of 50 AI prompts you can copy and paste as they are.',
@@ -103,7 +104,7 @@
       {
         id: 'korea-survival-2026',
         title: '2026 Korea Travel Survival Kit',
-        price: 4.9, priceLabel: '$4.90', url: '',
+        price: 2.9, priceLabel: '$2.90', url: 'https://hooniverse67.gumroad.com/l/korea-travel-survival-kit',
         desc: {
           ko: '2026년 한국 여행을 위한 생존 키트입니다.',
           en: 'A 2026 survival kit for travel in Korea.',
@@ -113,7 +114,7 @@
       {
         id: 'maafushi-budget',
         title: 'Maafushi Budget Blueprint',
-        price: 0, priceLabel: '$0+', url: '',
+        price: 0, priceLabel: '$0+', url: 'https://hooniverse67.gumroad.com/l/maafushi-budget-blueprint',
         desc: {
           ko: '몰디브 로컬 섬 마푸시의 예산 여행 청사진입니다. 가격은 $0부터이며 낼 금액을 직접 정합니다(Gumroad 방식).',
           en: 'A budget-travel blueprint for Maafushi, a Maldivian local island. The price starts at $0 and you choose what to pay (Gumroad pay-what-you-want).',
