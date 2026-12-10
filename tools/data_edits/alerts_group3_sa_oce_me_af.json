@@ -1,0 +1,863 @@
+{
+ "_note": "그룹3(몰디브·스리랑카·인도·네팔·호주·뉴질랜드·UAE·이집트·요르단·모로코·터키). 2026-12-10에 외교부 0404 국가별 페이지 헤더를 직접 읽은 값(mofa_0404_alerts_2026-12-10.json의 head)만 사용해 '경보 단계 확인 못함' 서술을 교체. 헤더 아래 본문·공지는 읽지 않음. 몰디브·스리랑카는 0404 경보 서술이 없어 수정 없음.",
+ "edits": [
+  {
+   "id": "india",
+   "path": [
+    "key",
+    4,
+    "b"
+   ],
+   "old": "외교부 여행경보: 인도는 1단계 기본, 일부는 2~3단계",
+   "new": "외교부 여행경보: 인도는 1단계 기본, 카슈미르·카르길 시는 3단계"
+  },
+  {
+   "id": "india",
+   "path": [
+    "key",
+    4,
+    "t"
+   ],
+   "old": "0404.go.kr 요약상 라다크(카르길 제외)·비하르·자르칸드·오디샤·아삼 등 일부 주는 황색경보(2단계), 이 지역들을 제외한 곳은 남색경보(1단계)다. 델리·아그라·바라나시가 속한 우타르프라데시와 델리는 2단계 목록에 없다. 3단계 지정 지역이 따로 있어 잠무카슈미르·파키스탄 접경은 가지 않는다. 공식 페이지 직접 확인 못함.",
+   "new": "외교부 해외안전여행(0404) 인도 페이지는 3단계 지정 지역을 제외한 지역을 여행유의(1단계)로, 카슈미르와 카르길 시를 출국권고(3단계)로 표시한다(2026-12-10 외교부 0404 직접 확인). 헤더에 여행자제(2단계) 지역은 나오지 않는다. 델리·아그라·바라나시(우타르프라데시)는 이 3단계 지명에 없어 여행유의 구간에 해당한다. 잠무카슈미르·파키스탄 접경은 가지 않는다."
+  },
+  {
+   "id": "india",
+   "path": [
+    "tips",
+    0,
+    "items",
+    0
+   ],
+   "old": "외교부 해외안전여행(0404.go.kr) 안내 요약: 라다크(카르길 제외)·안드라프라데시·차티스가르·비하르·자르칸드·오디샤·시킴·나갈랜드·마니푸르·미조람·아루나찰·아삼·트리푸라·메갈라야·안다만니코바르는 황색경보(2단계, 여행자제). 이 지역을 제외한 곳은 남색경보(1단계). 델리·우타르프라데시(아그라·바라나시)는 이 2단계 목록에 없다. 공지 날짜가 불분명해 2026년 현재 기준인지 직접 확인 못함.",
+   "new": "외교부 해외안전여행(0404) 인도 페이지 헤더: 3단계 지정 지역을 제외한 지역은 여행유의(1단계), 카슈미르와 카르길 시는 출국권고(3단계)로 표시된다(2026-12-10 외교부 0404 직접 확인). 헤더에 여행자제(2단계) 지역은 나오지 않으며, 이전 요약에 있던 2단계(황색경보) 지역 목록은 현재 헤더에서 확인되지 않는다. 델리·우타르프라데시(아그라·바라나시)는 3단계 지명에 없어 여행유의 구간에 해당한다."
+  },
+  {
+   "id": "india",
+   "path": [
+    "tips",
+    0,
+    "items",
+    1
+   ],
+   "old": "국가 전체 여행금지 목록(10개국)에 인도는 없다(2026-07 외교부 보도자료). 3단계 지정 지역이 따로 있는 것으로 보이며 잠무카슈미르·파키스탄 접경은 가지 않는다. 0404.go.kr 인도 페이지에서 단계를 직접 본다.",
+   "new": "국가 전체 여행금지 목록(10개국)에 인도는 없다(2026-07 외교부 보도자료). 3단계(출국권고) 지정 지역은 카슈미르와 카르길 시다(2026-12-10 외교부 0404 직접 확인). 잠무카슈미르·파키스탄 접경은 가지 않는다. 출발 전 0404.go.kr 인도 페이지에서 단계를 다시 본다."
+  },
+  {
+   "id": "india",
+   "path": [
+    "limits",
+    0
+   ],
+   "old": "공식 사이트(indianvisaonline.gov.in, 0404.go.kr, ASI)는 직접 열어 확인하지 못했다. 이 챕터의 비자 요금·기간, 입국 공항, 입장료, 여행경보는 검색 요약과 2차 자료이며, 출발 전 공식 페이지에서 다시 확인해야 한다. 한국 국적 전용 e-Visa 요금표·VOA 조건은 못 찾았다.",
+   "new": "공식 사이트(indianvisaonline.gov.in, ASI)는 직접 열어 확인하지 못했다. 외교부 0404 인도 페이지 헤더(여행경보 단계)는 2026-12-10에 직접 열어 확인했다. 이 챕터의 비자 요금·기간, 입국 공항, 입장료는 검색 요약과 2차 자료이며, 출발 전 공식 페이지에서 다시 확인해야 한다. 한국 국적 전용 e-Visa 요금표·VOA 조건은 못 찾았다."
+  },
+  {
+   "id": "india",
+   "path": [
+    "limits",
+    3
+   ],
+   "old": "외교부 단계: 0404.go.kr 요약상 황색경보 지역 목록은 날짜가 불분명하다. 3단계 지정 지역과 잠무카슈미르·접경 단계, 델리·UP의 현재 단계는 직접 확인하지 못했다. 2025-11 델리 폭발 사건은 기억에 의존한 gen이다.",
+   "new": "외교부 단계: 0404 인도 페이지 헤더를 2026-12-10에 직접 열어 확인했다(3단계 지정 지역을 제외한 지역 여행유의, 카슈미르·카르길 시 출국권고, 여행자제 지역 표시 없음). 헤더 아래 본문과 공지는 읽지 않았고 잠무카슈미르 접경 등 세부 범위는 확인하지 못했다. 2025-11 델리 폭발 사건은 기억에 의존한 gen이다."
+  },
+  {
+   "id": "kathmandu",
+   "path": [
+    "cover",
+    "adv",
+    "t"
+   ],
+   "old": "현재 단계 확인 못함, 0404 확인",
+   "new": "바그마티 주 특별여행주의보, 간다키·룸비니·코시 주 여행자제(2026-12-10 외교부 확인)"
+  },
+  {
+   "id": "kathmandu",
+   "path": [
+    "entry",
+    "items",
+    4
+   ],
+   "old": "외교부 여행경보 단계는 직접 확인하지 못했다. 출발 전 0404.go.kr과 주네팔 한국대사관 공지를 확인한다.",
+   "new": "외교부 해외안전여행(0404) 네팔 페이지는 2026-12-10 기준 바그마티 주를 특별여행주의보로, 룸비니 주·코시 주·간다키 주를 여행자제(2단계)로, 특별여행주의보 및 2단계 지정 지역 외 전 지역을 여행유의(1단계)로 표시한다(직접 확인). 카트만두는 바그마티 주, 포카라는 간다키 주에 속한다(행정구역 일반 상식). 특별여행주의보의 발령 기간과 세부 내용은 읽지 않았으니 출발 전 0404.go.kr과 주네팔 한국대사관 공지를 확인한다."
+  },
+  {
+   "id": "kathmandu",
+   "path": [
+    "tips",
+    1,
+    "items",
+    0
+   ],
+   "old": "외교부 경보 단계는 직접 확인하지 못했다. 정치 상황·시위·교통 통제로 일정이 바뀔 수 있으니 출발 전 0404.go.kr과 주네팔 한국대사관 공지를 확인한다.",
+   "new": "외교부 해외안전여행(0404) 네팔 페이지: 바그마티 주는 특별여행주의보, 룸비니 주·코시 주·간다키 주는 여행자제(2단계), 특별여행주의보 및 2단계 지정 지역 외 전 지역은 여행유의(1단계)로 표시된다(2026-12-10 외교부 0404 직접 확인). 카트만두는 바그마티 주, 포카라는 간다키 주에 속한다(행정구역 일반 상식). 정치 상황·시위·교통 통제로 일정이 바뀔 수 있으니 출발 전 0404.go.kr과 주네팔 한국대사관 공지를 확인한다."
+  },
+  {
+   "id": "kathmandu",
+   "path": [
+    "limits",
+    0
+   ],
+   "old": "외교부 0404.go.kr 경보 단계와 네팔 이민국 공식 사이트는 직접 열람하지 못했다. 비자 요금은 주네팔 한국대사관 안내를 검색 요약으로 확인한 값이다. 출발 전 재확인.",
+   "new": "외교부 0404 네팔 페이지 헤더(여행경보 단계)는 2026-12-10에 직접 열어 확인했다. 특별여행주의보의 발령 기간과 세부 내용은 읽지 않았다. 네팔 이민국 공식 사이트는 직접 열람하지 못했다. 비자 요금은 주네팔 한국대사관 안내를 검색 요약으로 확인한 값이다. 출발 전 재확인."
+  },
+  {
+   "id": "perth",
+   "path": [
+    "key",
+    2,
+    "t"
+   ],
+   "old": "낮 평균 28~29℃, 자외선 지수 12(극단적), 폭염 시 40℃대도 기록돼 있다. 외교부 여행경보는 호주를 1단계(여행유의)로 두는 것으로 보이나 2026년 현재 단계를 명시한 문서는 못 찾았다. 해변은 깃발 사이에서만 수영하고 산불 경보를 확인한다.",
+   "new": "낮 평균 28~29℃, 자외선 지수 12(극단적), 폭염 시 40℃대도 기록돼 있다. 외교부 0404 호주 페이지에 표시된 여행경보 단계가 없다(2026-12-10 확인). 해변은 깃발 사이에서만 수영하고 산불 경보를 확인한다."
+  },
+  {
+   "id": "perth",
+   "path": [
+    "tips",
+    1,
+    "items",
+    0
+   ],
+   "old": "외교부 해외안전여행(0404.go.kr) 호주 여행경보는 2023-11 조정 이후 1단계(여행유의)로 유지되는 것으로 보이나 2026년 현재 단계를 명시한 문서는 못 찾았다. 출발 전 0404.go.kr에서 직접 확인.",
+   "new": "외교부 해외안전여행(0404) 호주 페이지에 표시된 여행경보 단계가 없다(2026-12-10 외교부 0404 직접 확인). 단계 표시가 없다는 뜻이며 안전하다는 뜻은 아니다. 안전공지는 같은 페이지에서 따로 확인하고, 출발 전 0404.go.kr에서 다시 본다."
+  },
+  {
+   "id": "perth",
+   "path": [
+    "limits",
+    0
+   ],
+   "old": "검색 한도가 소진돼 공항 택시 요금, 식당·호텔 추가 확인, 유심 요금, 렌터카 요금은 조사하지 못했다. Home Affairs·0404·ATO 등 공식 사이트는 WebFetch가 막혀 직접 열지 못했고 검색 요약과 2차 자료로 썼다(ETA A$20·12개월·3개월, TRS A$300·60일 포함).",
+   "new": "검색 한도가 소진돼 공항 택시 요금, 식당·호텔 추가 확인, 유심 요금, 렌터카 요금은 조사하지 못했다. Home Affairs·ATO 등 공식 사이트는 WebFetch가 막혀 직접 열지 못했고 검색 요약과 2차 자료로 썼다(ETA A$20·12개월·3개월, TRS A$300·60일 포함). 외교부 0404 호주 페이지 헤더는 2026-12-10에 직접 열어 확인했다."
+  },
+  {
+   "id": "perth",
+   "path": [
+    "limits",
+    3
+   ],
+   "old": "외교부 여행경보는 호주 1단계로 추정(2023-11 조정 이후 변동 정황 없음)이지만 2026년 현재 단계를 명시한 문서는 확인하지 못했다. 입국 신고 디지털(ATD)이 퍼스 도착편에 언제 적용되는지, ETA 조건 8503 반영 여부는 공식 확인이 필요하다.",
+   "new": "외교부 0404 호주 페이지 헤더에 표시된 여행경보 단계가 없음을 2026-12-10에 직접 확인했다(앞서 1단계로 추정한 서술은 철회). 입국 신고 디지털(ATD)이 퍼스 도착편에 언제 적용되는지, ETA 조건 8503 반영 여부는 공식 확인이 필요하다."
+  },
+  {
+   "id": "melbourne",
+   "path": [
+    "key",
+    3,
+    "t"
+   ],
+   "old": "12월 평균 최고 약 26℃, 최저 약 15℃지만 아침 쌀쌀·한낮 더위·저녁 소나기가 하루에 올 수 있다. 호주 기상청은 12~3월 평년보다 더울 것으로 예보했고 산불 위험 상승은 주로 1월 이후라는 보도다. 외교부 경보 단계는 이번에 확인 못함(0404.go.kr 확인).",
+   "new": "12월 평균 최고 약 26℃, 최저 약 15℃지만 아침 쌀쌀·한낮 더위·저녁 소나기가 하루에 올 수 있다. 호주 기상청은 12~3월 평년보다 더울 것으로 예보했고 산불 위험 상승은 주로 1월 이후라는 보도다. 외교부 0404 호주 페이지에 표시된 여행경보 단계가 없다(2026-12-10 확인)."
+  },
+  {
+   "id": "melbourne",
+   "path": [
+    "tips",
+    1,
+    "items",
+    0
+   ],
+   "old": "외교부 해외안전여행(0404.go.kr) 호주 여행경보는 현재 단계를 이번에 확인하지 못했다. 이전 조정 이후 1단계(여행유의)로 알려져 있으나 출발 전 직접 확인.",
+   "new": "외교부 해외안전여행(0404) 호주 페이지에 표시된 여행경보 단계가 없다(2026-12-10 외교부 0404 직접 확인). 단계 표시가 없다는 뜻이며 안전하다는 뜻은 아니다. 안전공지는 같은 페이지에서 따로 확인하고, 출발 전 0404.go.kr에서 다시 본다."
+  },
+  {
+   "id": "melbourne",
+   "path": [
+    "limits",
+    0
+   ],
+   "old": "공식 사이트(Home Affairs·0404·skybus.com.au·Transport Victoria·PTV·Phillip Island Nature Parks)는 직접 열람하지 못하고 검색 요약과 2차 자료로 썼다. 대한항공 취항 정보는 뉴스룸·언론 요약이며 예약 화면은 못 봤다. ETA·검역·TRS 값은 perth.json 확인값 재사용.",
+   "new": "공식 사이트(Home Affairs·skybus.com.au·Transport Victoria·PTV·Phillip Island Nature Parks)는 직접 열람하지 못하고 검색 요약과 2차 자료로 썼다. 외교부 0404 호주 페이지 헤더는 2026-12-10에 직접 열어 확인했다. 대한항공 취항 정보는 뉴스룸·언론 요약이며 예약 화면은 못 봤다. ETA·검역·TRS 값은 perth.json 확인값 재사용."
+  },
+  {
+   "id": "melbourne",
+   "path": [
+    "limits",
+    1
+   ],
+   "old": "외교부 호주 여행경보의 2026년 현재 단계는 확인하지 못했다(출발 전 0404.go.kr 확인). 멜버른 공항 TRS 위치·운영 시간, 대한항공 편의 입국 신고 방식(종이/디지털)도 확인 못함.",
+   "new": "외교부 0404 호주 페이지 헤더에 표시된 여행경보 단계가 없음을 2026-12-10에 직접 확인했다. 멜버른 공항 TRS 위치·운영 시간, 대한항공 편의 입국 신고 방식(종이/디지털)도 확인 못함."
+  },
+  {
+   "id": "sydney",
+   "path": [
+    "cover",
+    "adv",
+    "t"
+   ],
+   "old": "현재 단계 미확인, 0404 확인",
+   "new": "표시된 경보 단계 없음(2026-12-10 외교부 확인)"
+  },
+  {
+   "id": "sydney",
+   "path": [
+    "key",
+    2,
+    "t"
+   ],
+   "old": "평균 최고 약 25℃, 최저 약 18℃, 비 오는 날이 9일 안팎이다. 폭염일과 소나기성 뇌우가 섞인다. 숙박비는 연중 최고여서 Darling Harbour 인근은 KAYAK 기준 12월이 가장 비싼 달이다. 외교부 경보 단계는 이번에 못 봤다(0404.go.kr 확인).",
+   "new": "평균 최고 약 25℃, 최저 약 18℃, 비 오는 날이 9일 안팎이다. 폭염일과 소나기성 뇌우가 섞인다. 숙박비는 연중 최고여서 Darling Harbour 인근은 KAYAK 기준 12월이 가장 비싼 달이다. 외교부 0404 호주 페이지에 표시된 여행경보 단계가 없다(2026-12-10 확인)."
+  },
+  {
+   "id": "sydney",
+   "path": [
+    "tips",
+    1,
+    "items",
+    0
+   ],
+   "old": "외교부 해외안전여행(0404.go.kr) 호주 여행경보는 2023-11 조정 후 1단계(여행유의)로 알려져 있으나 현재 단계를 이번에 확인하지 못했다. 출발 전 0404.go.kr에서 직접 확인.",
+   "new": "외교부 해외안전여행(0404) 호주 페이지에 표시된 여행경보 단계가 없다(2026-12-10 외교부 0404 직접 확인). 단계 표시가 없다는 뜻이며 안전하다는 뜻은 아니다. 안전공지는 같은 페이지에서 따로 확인하고, 출발 전 0404.go.kr에서 다시 본다."
+  },
+  {
+   "id": "sydney",
+   "path": [
+    "limits",
+    0
+   ],
+   "old": "공식 사이트(Home Affairs·0404·transportnsw·Opera House·Taronga·Scenic World)는 직접 열람하지 못하고 검색 요약과 2차 자료로 썼다. ETA·검역·TRS 값은 perth.json 확인값 재사용이다.",
+   "new": "공식 사이트(Home Affairs·transportnsw·Opera House·Taronga·Scenic World)는 직접 열람하지 못하고 검색 요약과 2차 자료로 썼다. 외교부 0404 호주 페이지 헤더는 2026-12-10에 직접 열어 확인했다. ETA·검역·TRS 값은 perth.json 확인값 재사용이다."
+  },
+  {
+   "id": "sydney",
+   "path": [
+    "limits",
+    1
+   ],
+   "old": "외교부 호주 여행경보의 2026년 현재 단계는 확인하지 못했다(출발 전 0404.go.kr 확인). 항공 12월 구체 시각·요금, 대한항공 편의 입국 신고 방식(종이/디지털)도 확인 못함.",
+   "new": "외교부 0404 호주 페이지 헤더에 표시된 여행경보 단계가 없음을 2026-12-10에 직접 확인했다. 항공 12월 구체 시각·요금, 대한항공 편의 입국 신고 방식(종이/디지털)도 확인 못함."
+  },
+  {
+   "id": "goldcoast",
+   "path": [
+    "cover",
+    "adv",
+    "t"
+   ],
+   "old": "현재 단계 미확인, 0404 확인",
+   "new": "표시된 경보 단계 없음(2026-12-10 외교부 확인)"
+  },
+  {
+   "id": "goldcoast",
+   "path": [
+    "key",
+    3,
+    "t"
+   ],
+   "old": "낮 약 28℃, 비 오는 날 9일 안팎(SeasonMap, 자료 간 상충). 해파리·블루보틀이 가끔 나오지만 골드코스트는 박스젤리피시·이루칸지 분포 밖이라는 사이트 한 곳의 안내가 있다. 안전 요원 깃발 사이에서만 수영한다. 외교부 경보 단계는 이번에 확인 못함(0404.go.kr 확인).",
+   "new": "낮 약 28℃, 비 오는 날 9일 안팎(SeasonMap, 자료 간 상충). 해파리·블루보틀이 가끔 나오지만 골드코스트는 박스젤리피시·이루칸지 분포 밖이라는 사이트 한 곳의 안내가 있다. 안전 요원 깃발 사이에서만 수영한다. 외교부 0404 호주 페이지에 표시된 여행경보 단계가 없다(2026-12-10 확인)."
+  },
+  {
+   "id": "goldcoast",
+   "path": [
+    "tips",
+    1,
+    "items",
+    0
+   ],
+   "old": "외교부 해외안전여행(0404.go.kr) 호주 여행경보는 2023-11 조정 후 1단계(여행유의)로 알려져 있으나 현재 단계를 이번에 확인하지 못했다. 출발 전 0404.go.kr에서 직접 확인.",
+   "new": "외교부 해외안전여행(0404) 호주 페이지에 표시된 여행경보 단계가 없다(2026-12-10 외교부 0404 직접 확인). 단계 표시가 없다는 뜻이며 안전하다는 뜻은 아니다. 안전공지는 같은 페이지에서 따로 확인하고, 출발 전 0404.go.kr에서 다시 본다."
+  },
+  {
+   "id": "goldcoast",
+   "path": [
+    "limits",
+    0
+   ],
+   "old": "공식 사이트(Home Affairs·0404·Translink·테마파크·보호구역·항공사)는 직접 열람하지 못하고 검색 요약과 2차 자료로 썼다. ETA·검역·TRS 값은 perth.json 확인값 재사용이다. 검색 한도가 소진되어 이 챕터는 검색 3회(항공·테마파크·날씨·호텔 한 건씩)와 일반 상식으로 작성했다.",
+   "new": "공식 사이트(Home Affairs·Translink·테마파크·보호구역·항공사)는 직접 열람하지 못하고 검색 요약과 2차 자료로 썼다. 외교부 0404 호주 페이지 헤더는 2026-12-10에 직접 열어 확인했다. ETA·검역·TRS 값은 perth.json 확인값 재사용이다. 검색 한도가 소진되어 이 챕터는 검색 3회(항공·테마파크·날씨·호텔 한 건씩)와 일반 상식으로 작성했다."
+  },
+  {
+   "id": "goldcoast",
+   "path": [
+    "limits",
+    1
+   ],
+   "old": "외교부 호주 여행경보의 2026년 현재 단계는 확인하지 못했다(출발 전 0404.go.kr 확인). 인천~브리즈번 12월 정확한 편명·시각·요금, 브리즈번 공항~골드코스트 열차 요금·에어트레인, 대한항공 편의 입국 신고 방식은 확인 못함.",
+   "new": "외교부 0404 호주 페이지 헤더에 표시된 여행경보 단계가 없음을 2026-12-10에 직접 확인했다. 인천~브리즈번 12월 정확한 편명·시각·요금, 브리즈번 공항~골드코스트 열차 요금·에어트레인, 대한항공 편의 입국 신고 방식은 확인 못함."
+  },
+  {
+   "id": "queenstown",
+   "path": [
+    "cover",
+    "adv",
+    "t"
+   ],
+   "old": "현재 단계 확인 못함, 출발 전 확인",
+   "new": "표시된 경보 단계 없음(2026-12-10 외교부 확인)"
+  },
+  {
+   "id": "queenstown",
+   "path": [
+    "tips",
+    1,
+    "items",
+    0
+   ],
+   "old": "외교부 해외안전여행(0404.go.kr) 뉴질랜드 여행경보 현재 단계는 이번에 직접 확인하지 못했다. 2020-03 전 지역 1단계 발령 이후 상향 공지가 보이지 않아 1단계 이하일 가능성이 높지만 출발 전 0404.go.kr에서 확인한다.",
+   "new": "외교부 해외안전여행(0404) 뉴질랜드 페이지에 표시된 여행경보 단계가 없다(2026-12-10 외교부 0404 직접 확인). 단계 표시가 없다는 뜻이며 안전하다는 뜻은 아니다. 과거 자료에는 2020-03 전 지역 1단계 발령 이력이 있다. 출발 전 0404.go.kr에서 다시 확인한다."
+  },
+  {
+   "id": "queenstown",
+   "path": [
+    "limits",
+    2
+   ],
+   "old": "외교부 뉴질랜드 경보 단계는 직접 확인하지 못했다. 공지 이력으로 1단계 이하일 가능성이 높다고 추정했다. 출발 전 0404.go.kr 확인.",
+   "new": "외교부 0404 뉴질랜드 페이지 헤더에 표시된 여행경보 단계가 없음을 2026-12-10에 직접 확인했다(공지 이력으로 1단계 이하로 추정했던 서술은 철회). 출발 전 0404.go.kr 확인."
+  },
+  {
+   "id": "dubai",
+   "path": [
+    "cover",
+    "fly"
+   ],
+   "old": "직항 약 9시간 30분 | 에미레이트 매일 | 외교부 3단계 확인",
+   "new": "직항 약 9시간 30분 | 에미레이트 매일 | 외교부 출국권고(3단계) 전 지역"
+  },
+  {
+   "id": "dubai",
+   "path": [
+    "cover",
+    "visa"
+   ],
+   "old": "무비자 90일(180일 중) | 외교부 여행경보 3단계 발령(3월 상향, 현재 단계 재확인 필요)",
+   "new": "무비자 90일(180일 중) | 외교부 여행경보 출국권고(3단계) 전 지역(2026-12-10 외교부 0404 직접 확인, 출발 전 재확인)"
+  },
+  {
+   "id": "dubai",
+   "path": [
+    "meta",
+    "visa"
+   ],
+   "old": "한국 여권 무비자 입국, 체류 90일(180일 기간 중 합산 90일, 2차 자료). ICP 공식 페이지는 직접 확인 못함. 외교부 여행경보 3단계(철수권고) 발령 이력이 있어 출발 전 0404.go.kr 확인 필수",
+   "new": "한국 여권 무비자 입국, 체류 90일(180일 기간 중 합산 90일, 2차 자료). ICP 공식 페이지는 직접 확인 못함. 외교부 여행경보는 전 지역 출국권고(3단계)로 표시된다(2026-12-10 외교부 0404 직접 확인). 출발 전 0404.go.kr 재확인 필수"
+  },
+  {
+   "id": "dubai",
+   "path": [
+    "key",
+    0,
+    "t"
+   ],
+   "old": "외교부는 3월 2일 UAE에 특별여행주의보를 냈고 3월 8일 전 지역을 3단계(철수권고)로 올렸다. 10월 30일자 공지가 있으나 지금 단계가 유지되는지는 0404.go.kr 직접 확인을 못 했다. 3단계 해제 전 여행은 보험 약관과 항공·숙소 취소 규정을 먼저 본다.",
+   "new": "외교부 해외안전여행(0404) 아랍에미리트 페이지는 2026-12-10 기준 전 지역을 출국권고(3단계)로 표시한다(직접 확인). 보도 기준 이력은 3월 2일 특별여행주의보, 3월 8일 전 지역 3단계 상향이다. 10월 30일자 공지가 있다는 기록이 있으나 공지 본문은 읽지 않았다. 3단계 해제 전 여행은 보험 약관과 항공·숙소 취소 규정을 먼저 본다."
+  },
+  {
+   "id": "dubai",
+   "path": [
+    "entry",
+    "items",
+    3
+   ],
+   "old": "외교부 여행경보 3단계(철수권고) 이력: 3월 2일 특별여행주의보, 3월 8일 UAE 전역 3단계 상향. 이후 변경은 0404.go.kr/ntnSafetyInfo/135/detail에서 직접 확인(이번엔 열람 못 함).",
+   "new": "외교부 여행경보 현재 단계: 전 지역 출국권고(3단계)(2026-12-10 외교부 0404 직접 확인, 0404.go.kr/ntnSafetyInfo/135/detail). 이력(보도 기준): 3월 2일 특별여행주의보, 3월 8일 UAE 전역 3단계 상향."
+  },
+  {
+   "id": "dubai",
+   "path": [
+    "tips",
+    1,
+    "items",
+    0
+   ],
+   "old": "외교부 3단계(철수권고) 발령 이력: 3월 8일 UAE 전역 상향(src). 현재 단계는 확인 못함. 출발 전 0404.go.kr과 주UAE 대사관 공지 확인.",
+   "new": "외교부 현재 단계: 전 지역 출국권고(3단계)(2026-12-10 외교부 0404 직접 확인). 이력: 3월 8일 UAE 전역 3단계 상향(src). 출발 전 0404.go.kr과 주UAE 대사관 공지 확인."
+  },
+  {
+   "id": "dubai",
+   "path": [
+    "limits",
+    1
+   ],
+   "old": "한국 외교부(0404.go.kr)·주UAE 대사관·ICP 공식 사이트는 WebFetch가 막혀 직접 열람하지 못했다. 경보는 3월 8일 3단계 상향까지만 확인했고 현재 단계는 미확인이며, 무비자 90일도 2차 자료다.",
+   "new": "외교부 0404 아랍에미리트 페이지 헤더(전 지역 출국권고 3단계)는 2026-12-10에 직접 열어 확인했다. 헤더 아래 본문과 공지는 읽지 않았다. 주UAE 대사관·ICP 공식 사이트는 WebFetch가 막혀 직접 열람하지 못했고, 무비자 90일도 2차 자료다."
+  },
+  {
+   "id": "cairo",
+   "path": [
+    "key",
+    4,
+    "t"
+   ],
+   "old": "외교부 해외안전여행(0404.go.kr) 기준으로 시나이 북부와 리비아 국경 인근은 3단계(출국권고), 서부사막·남시나이 일부는 2단계로 검색 요약에 나온다. 2026년 현재 값과 카이로 단계는 직접 확인하지 못했다. 카이로 일정에서는 낙타·말 호객, 우리 사무실 가는 길, 택시 미터 사기를 가장 조심한다.",
+   "new": "외교부 해외안전여행(0404) 이집트 페이지는 2026-12-10 기준 여행유의(1단계) 다합·샴엘셰이크 지역, 카이로 등 나일강 유역 도시지역, 마르트루~지중해 유역 / 여행자제(2단계) 서부사막, 시나이반도 남부 일부(성캐더린·타바) / 출국권고(3단계) 중·북부 시나이 반도, 리비아 국경 30km까지로 표시한다(직접 확인). 헤더에 여행금지(4단계) 표기는 없다. 카이로 일정에서는 낙타·말 호객, 우리 사무실 가는 길, 택시 미터 사기를 가장 조심한다."
+  },
+  {
+   "id": "cairo",
+   "path": [
+    "tips",
+    1,
+    "items",
+    0
+   ],
+   "old": "외교부 해외안전여행(0404.go.kr) 검색 요약: 북부 시나이반도(1·2단계 지역 제외)와 리비아 국경 30km까지 3단계(출국권고), 서부사막과 남시나이 일부(성캐서린·타바) 2단계(여행자제). 4단계 지정은 확인하지 못함.",
+   "new": "외교부 해외안전여행(0404) 이집트 페이지 헤더(2026-12-10 직접 확인): 여행유의(1단계) 다합·샴엘셰이크 지역, 카이로 등 나일강 유역 도시지역, 마르트루~지중해 유역 / 여행자제(2단계) 서부사막, 시나이반도 남부 일부(성캐더린·타바) / 출국권고(3단계) 중·북부 시나이 반도, 리비아 국경 30km까지. 헤더에 여행금지(4단계) 표기는 없다. 룩소르·아스완·후르가다는 헤더에 지명이 나오지 않아 이 헤더만으로 단계를 단정하지 않는다."
+  },
+  {
+   "id": "cairo",
+   "path": [
+    "tips",
+    1,
+    "items",
+    1
+   ],
+   "old": "카이로·기자: 과거 조정 공지에서 카이로 등 기타 지역은 1단계(여행유의)로 표기. 2026년 현재 값과 이집트 전역 단계는 이번에 직접 확인하지 못했다. 출발 직전 0404.go.kr에서 반드시 본다.",
+   "new": "카이로·기자: 헤더가 '카이로 등 나일강 유역 도시지역'을 여행유의(1단계)로 표시한다(2026-12-10 외교부 0404 직접 확인). 출발 직전 0404.go.kr에서 방문 지역이 어느 구간인지 본문으로 다시 본다."
+  },
+  {
+   "id": "cairo",
+   "path": [
+    "limits",
+    0
+   ],
+   "old": "공식 사이트(visa2egypt.gov.eg, 0404.go.kr, egymonuments.com, tickets.gem.eg, 대한항공)는 WebFetch가 막혀 열람하지 못했고 검색 결과 요약과 2차 자료로 썼다. 비자 US$30·e-Visa 30/65·GEM 1,830 EGP 등은 출발 전 공식 페이지에서 반드시 재확인.",
+   "new": "공식 사이트(visa2egypt.gov.eg, egymonuments.com, tickets.gem.eg, 대한항공)는 WebFetch가 막혀 열람하지 못했고 검색 결과 요약과 2차 자료로 썼다. 비자 US$30·e-Visa 30/65·GEM 1,830 EGP 등은 출발 전 공식 페이지에서 반드시 재확인. 외교부 0404 이집트 페이지 헤더는 2026-12-10에 직접 열어 확인했다."
+  },
+  {
+   "id": "cairo",
+   "path": [
+    "limits",
+    1
+   ],
+   "old": "외교부 여행경보는 0404.go.kr 검색 요약(시점 불명 2025 표기)만 확인했다. 시나이 북부 3단계, 서부사막 2단계 등이 요약에 있으나 2026년 현재 값과 카이로 단계는 직접 확인하지 못했다. 일본·오스트리아 공식 단계는 참고용이다.",
+   "new": "외교부 0404 이집트 페이지 헤더(경보 단계별 지역)는 2026-12-10에 직접 열어 확인했다. 헤더 아래 본문과 공지는 읽지 않았고, 룩소르·아스완·후르가다 등 헤더에 지명이 없는 곳의 단계는 확인하지 못했다. 일본·오스트리아 공식 단계는 참고용이다."
+  },
+  {
+   "id": "petra",
+   "path": [
+    "cover",
+    "adv",
+    "t"
+   ],
+   "old": "3월 특별여행주의보, 현재 확인 필요",
+   "new": "자르카 시 동편 동부 출국권고, 3단계 제외 전 지역 특별여행주의보(2026-12-10 외교부 확인)"
+  },
+  {
+   "id": "petra",
+   "path": [
+    "key",
+    1,
+    "b"
+   ],
+   "old": "외교부 경보: 현재 단계를 못 봤다, 3월에 크게 올랐다",
+   "new": "외교부 경보: 3단계를 제외한 전 지역에 특별여행주의보(2026-12-10 확인)"
+  },
+  {
+   "id": "petra",
+   "path": [
+    "key",
+    1,
+    "t"
+   ],
+   "old": "2026-03-02 요르단 전역에 특별여행주의보(2.5단계)가 발령됐고 03-08에는 자르카 시 동편 경계선의 동부 지역이 3단계(철수권고)로 올랐다고 보도됐다. 그 이후 하향·연장 여부는 확인하지 못했다. 현재 단계 확인 못함, 출발 전 0404.go.kr에서 요르단 전역과 페트라·와디럼·사해·암만 지역을 직접 본다. 보험 약관도 경보 단계와 연동되는 경우가 있다.",
+   "new": "외교부 해외안전여행(0404) 요르단 페이지 헤더는 2026-12-10 기준 자르카 시 동편 경계선의 동부 지역은 출국권고(3단계), 3단계를 제외한 전 지역은 특별여행주의보로 표시한다(직접 확인). 보도로는 2026-03-02 요르단 전역에 특별여행주의보(2.5단계)가 발령됐고 03-08에 자르카 시 동편 경계선의 동부 지역이 3단계(출국권고)로 올랐다. 페트라·와디럼·사해·암만이 어느 구간에 드는지는 헤더 문구만으로 단정하지 않으니 출발 전 0404.go.kr 본문에서 지역을 직접 본다. 보험 약관도 경보 단계와 연동되는 경우가 있다."
+  },
+  {
+   "id": "petra",
+   "path": [
+    "entry",
+    "items",
+    6
+   ],
+   "old": "외교부 경보: 3월 특별여행주의보와 일부 3단계 이후 변경은 확인 못함. 출발 전 https://www.0404.go.kr 에서 요르단 확인.",
+   "new": "외교부 경보: 헤더는 자르카 시 동편 경계선의 동부 지역은 출국권고(3단계), 3단계를 제외한 전 지역은 특별여행주의보로 표시한다(2026-12-10 외교부 0404 직접 확인). 출발 전 https://www.0404.go.kr/ntnSafetyInfo/165/detail 에서 요르단 확인."
+  },
+  {
+   "id": "petra",
+   "path": [
+    "tips",
+    1,
+    "items",
+    0
+   ],
+   "old": "외교부 해외안전여행(0404.go.kr): 2026-03-02 요르단 전역 특별여행주의보(2.5단계), 03-08 자르카 시 동편 경계선의 동부 지역 3단계(철수권고)로 상향(뉴스 요약). 그 이후 하향·연장은 확인 못함. 현재 단계 확인 못함, 출발 전 0404.go.kr 확인.",
+   "new": "외교부 해외안전여행(0404) 요르단 페이지 헤더(2026-12-10 직접 확인): 자르카 시 동편 경계선의 동부 지역은 출국권고(3단계), 3단계를 제외한 전 지역은 특별여행주의보. 보도 이력: 2026-03-02 요르단 전역 특별여행주의보(2.5단계), 03-08 자르카 시 동편 경계선의 동부 지역 3단계 상향. 방문 지역이 어느 구간인지는 출발 전 0404.go.kr 본문에서 확인."
+  },
+  {
+   "id": "petra",
+   "path": [
+    "limits",
+    0
+   ],
+   "old": "외교부 0404.go.kr 현재 단계는 직접 확인하지 못했다. 2026-03 뉴스 요약(전역 특별여행주의보, 일부 3단계)만 확인했고 이후 변경은 모른다. 경보 단계 때문에 보험·항공·일정이 달라질 수 있어 출발 직전에 반드시 확인한다.",
+   "new": "외교부 0404 요르단 페이지 헤더(자르카 시 동편 경계선의 동부 지역 출국권고, 3단계를 제외한 전 지역 특별여행주의보)는 2026-12-10에 직접 열어 확인했다. 특별여행주의보의 발령 기간과 본문·공지는 읽지 않았고 2026-03 이후 변경 이력은 모른다. 경보 단계 때문에 보험·항공·일정이 달라질 수 있어 출발 직전에 반드시 확인한다."
+  },
+  {
+   "id": "marrakech",
+   "path": [
+    "cover",
+    "adv",
+    "t"
+   ],
+   "old": "현재 단계 확인 못함, 0404 확인",
+   "new": "서사하라 이외 지역 여행유의(1단계)(2026-12-10 외교부 확인)"
+  },
+  {
+   "id": "marrakech",
+   "path": [
+    "key",
+    1,
+    "t"
+   ],
+   "old": "주모로코 한국대사관 게시와 항공위키 모두 한국 일반여권 90일 무비자 입국을 안내한다. 입국신고서를 쓰는데 2023년 기준 종이 서류라는 글이 있으니 도착 직전 항공사·대사관 공지로 다시 본다. 한국 외교부의 현재 모로코 경보 단계는 직접 확인하지 못했다. 출발 전 0404.go.kr을 열어 본다.",
+   "new": "주모로코 한국대사관 게시와 항공위키 모두 한국 일반여권 90일 무비자 입국을 안내한다. 입국신고서를 쓰는데 2023년 기준 종이 서류라는 글이 있으니 도착 직전 항공사·대사관 공지로 다시 본다. 한국 외교부 해외안전여행(0404) 모로코 페이지는 2026-12-10 기준 서사하라 이외 지역을 여행유의(1단계)로 표시한다(직접 확인). 마라케시는 서사하라 이외 지역이다(지리 일반 상식). 출발 전 0404.go.kr에서 다시 본다."
+  },
+  {
+   "id": "marrakech",
+   "path": [
+    "entry",
+    "items",
+    5
+   ],
+   "old": "한국 외교부 현재 경보 단계는 확인하지 못했다. 출발 전 https://www.0404.go.kr 에서 모로코를 확인한다.",
+   "new": "한국 외교부 경보(2026-12-10 외교부 0404 직접 확인): 서사하라 이외 지역은 여행유의(1단계), 서사하라 내 모래방어벽 서쪽은 여행자제(2단계), 모래방어벽 동쪽은 출국권고(3단계). 마라케시는 서사하라 이외 지역이다(지리 일반 상식). 출발 전 https://www.0404.go.kr/ntnSafetyInfo/60/detail 에서 다시 확인한다."
+  },
+  {
+   "id": "marrakech",
+   "path": [
+    "tips",
+    1,
+    "items",
+    0
+   ],
+   "old": "외교부 해외안전여행(0404.go.kr) 모로코 페이지를 검색에서 확인했으나 현재 단계는 확인하지 못했다. 출발 전 0404.go.kr 확인.",
+   "new": "외교부 해외안전여행(0404) 모로코 페이지 헤더: 서사하라 이외 지역은 여행유의(1단계), 서사하라 내 모래방어벽 서쪽은 여행자제(2단계), 모래방어벽 동쪽은 출국권고(3단계)(2026-12-10 외교부 0404 직접 확인). 출발 전 0404.go.kr 확인."
+  },
+  {
+   "id": "marrakech",
+   "path": [
+    "limits",
+    1
+   ],
+   "old": "외교부 0404.go.kr 모로코 현재 경보 단계는 검색에서 확인하지 못했다. 미국·일본 단계는 참고용이다. 출발 전 직접 확인.",
+   "new": "외교부 0404 모로코 페이지 헤더(경보 단계)는 2026-12-10에 직접 열어 확인했다. 헤더 아래 본문과 공지는 읽지 않았다. 미국·일본 단계는 참고용이다. 출발 전 직접 확인."
+  },
+  {
+   "id": "istanbul",
+   "path": [
+    "key",
+    2,
+    "t"
+   ],
+   "old": "2026-03-12 외교부가 터키 동남부 일부(아다나·말라티아·하타이·오스마니예·가지안테프·킬리스)에 특별여행주의보를 냈고, 0404.go.kr 공지 목록에 2026-09-07자 해제 공지가 보인다. 3단계 출국권고는 빙괼·바트만·시이르트·시르나크·하카리와 시리아 국경 10km 이내다. 이스탄불은 이 목록에 없어 여행유의(1단계)로 보이지만 현재 단계는 직접 확인하지 못했다. 9월에 이스탄불 버스터미널 IS 연계 테러 용의자 사살 안전공지가 있었으니 집회·테러 주의 공지는 출발 직전에 다시 본다.",
+   "new": "2026-12-10 외교부 해외안전여행(0404) 튀르키예 페이지 헤더는 출국권고(3단계) 빙괼·바트만·시이르트·시르나크·하카리와 시리아 국경 10km 이내, 여행자제(2단계) 가지안테프·샨르우르파·툰젤리·엘라지즈·디야르바키르·마르딘·반·비틀리스, 여행유의(1단계) 2·3단계 및 특별여행주의보 지정 지역을 제외한 지역로 표시한다(직접 확인). 이스탄불은 이 지명들에 없어 여행유의 구간에 해당하며, 헤더에 특별여행주의보 지정 지역은 나오지 않는다. 2026-03-12 외교부가 터키 동남부 일부(아다나·말라티아·하타이·오스마니예·가지안테프·킬리스)에 특별여행주의보를 냈고, 0404.go.kr 공지 목록에 2026-09-07자 해제 공지가 보였다는 기존 기록이 있다(공지 본문은 읽지 않았다). 9월에 이스탄불 버스터미널 IS 연계 테러 용의자 사살 안전공지가 있었으니 집회·테러 주의 공지는 출발 직전에 다시 본다."
+  },
+  {
+   "id": "istanbul",
+   "path": [
+    "tips",
+    1,
+    "items",
+    0
+   ],
+   "old": "터키는 지역별로 단계가 갈린다. 외교부 0404.go.kr(2026-09 시점 요약): 3단계(출국권고) 빙괼·바트만·시이르트·시르나크·하카리와 시리아 국경 10km 이내, 2단계(여행자제) 마르딘·샨르우르파·비틀리스·반·엘라지즈·툰젤리·디야르바키르, 그 외는 1단계(여행유의). 이스탄불은 별도 지정이 없어 1단계로 보인다.",
+   "new": "터키는 지역별로 단계가 갈린다. 외교부 0404.go.kr 헤더(2026-12-10 직접 확인): 출국권고(3단계) 빙괼·바트만·시이르트·시르나크·하카리와 시리아 국경 10km 이내, 여행자제(2단계) 가지안테프·샨르우르파·툰젤리·엘라지즈·디야르바키르·마르딘·반·비틀리스, 여행유의(1단계) 2·3단계 및 특별여행주의보 지정 지역을 제외한 지역. 이스탄불은 이 지명들에 없어 1단계 구간에 해당한다."
+  },
+  {
+   "id": "istanbul",
+   "path": [
+    "tips",
+    1,
+    "items",
+    1
+   ],
+   "old": "2026-03-12 동남부 일부에 특별여행주의보가 내려졌고 0404.go.kr 목록에 2026-09-07자 해제 공지가 있다(본문 직접 확인 못함). 시리아·이라크·이란 접경 지역은 일정에 넣지 않는다.",
+   "new": "2026-03-12 동남부 일부에 특별여행주의보가 내려졌고 0404.go.kr 목록에 2026-09-07자 해제 공지가 있다(본문 직접 확인 못함). 2026-12-10 0404 헤더에는 특별여행주의보 지정 지역이 표시되지 않는다. 시리아·이라크·이란 접경 지역은 일정에 넣지 않는다."
+  },
+  {
+   "id": "istanbul",
+   "path": [
+    "limits",
+    1
+   ],
+   "old": "외교부 0404.go.kr과 주터키 대사관·총영사관 공지 원문은 접속이 막혀 직접 못 읽었다. 여행경보 단계는 검색 요약 기준이며 2026-09-07 해제 공지의 본문과 이스탄불의 현재 단계는 확인하지 못했다.",
+   "new": "외교부 0404 튀르키예 페이지 헤더(경보 단계별 지역)는 2026-12-10에 직접 열어 확인했다. 헤더 아래 본문과 주터키 대사관·총영사관 공지 원문은 접속이 막혀 직접 못 읽었고, 2026-09-07 해제 공지의 본문은 확인하지 못했다."
+  },
+  {
+   "id": "cappadocia",
+   "path": [
+    "cover",
+    "adv",
+    "t"
+   ],
+   "old": "경보 단계 확인 필요, 0404.go.kr",
+   "new": "카파도키아·안탈리아: 2·3단계 지명에 없음, 여행유의 구간(2026-12-10 외교부 확인)"
+  },
+  {
+   "id": "cappadocia",
+   "path": [
+    "key",
+    5,
+    "b"
+   ],
+   "old": "외교부 경보: 카파도키아·안탈리아 현재 단계 확인 못함",
+   "new": "외교부 경보: 카파도키아·안탈리아는 2·3단계 지명에 없다(2026-12-10 확인)"
+  },
+  {
+   "id": "cappadocia",
+   "path": [
+    "key",
+    5,
+    "t"
+   ],
+   "old": "istanbul 챕터 자료(0404.go.kr, 2026-09 시점 요약)에서 터키는 동남부 일부(빙괼·바트만·시이르트·시르나크·하카리 등)가 3단계, 마르딘·샨르우르파·디야르바키르 등이 2단계, 그 외는 1단계로 정리돼 있다. 카파도키아(네브셰히르)와 안탈리아는 이 목록에 없는 것으로 보이지만 이번에 직접 확인하지 못했다. 현재 단계 확인 못함, 출발 전 0404.go.kr 확인.",
+   "new": "외교부 해외안전여행(0404) 튀르키예 페이지 헤더(2026-12-10 직접 확인): 출국권고(3단계) 빙괼·바트만·시이르트·시르나크·하카리와 시리아 국경 10km 이내, 여행자제(2단계) 가지안테프·샨르우르파·툰젤리·엘라지즈·디야르바키르·마르딘·반·비틀리스, 여행유의(1단계) 2·3단계 및 특별여행주의보 지정 지역을 제외한 지역. 카파도키아(네브셰히르)와 안탈리아는 이 지명들에 없어 여행유의 구간에 해당한다. 출발 전 0404.go.kr에서 다시 본다."
+  },
+  {
+   "id": "cappadocia",
+   "path": [
+    "tips",
+    1,
+    "items",
+    0
+   ],
+   "old": "외교부 여행경보: 터키는 지역별로 단계가 갈린다(istanbul 챕터 자료, 0404.go.kr 2026-09 시점 요약). 3단계 빙괼·바트만·시이르트·시르나크·하카리와 시리아 국경 10km 이내, 2단계 마르딘·샨르우르파·디야르바키르 등, 그 외 1단계. 카파도키아와 안탈리아의 현재 단계는 확인 못함, 출발 전 0404.go.kr 확인.",
+   "new": "외교부 여행경보: 터키는 지역별로 단계가 갈린다(0404.go.kr 헤더, 2026-12-10 직접 확인). 출국권고(3단계) 빙괼·바트만·시이르트·시르나크·하카리와 시리아 국경 10km 이내, 여행자제(2단계) 가지안테프·샨르우르파·툰젤리·엘라지즈·디야르바키르·마르딘·반·비틀리스, 여행유의(1단계) 2·3단계 및 특별여행주의보 지정 지역을 제외한 지역. 카파도키아와 안탈리아는 이 지명들에 없어 여행유의 구간에 해당한다. 출발 전 0404.go.kr 확인."
+  },
+  {
+   "id": "cappadocia",
+   "path": [
+    "limits",
+    1
+   ],
+   "old": "직항 여부(인천–카파도키아·안탈리아, 카파도키아–안탈리아 구간), 12월 스케줄·요금, 외교부 현재 경보 단계는 확인하지 못했다.",
+   "new": "직항 여부(인천–카파도키아·안탈리아, 카파도키아–안탈리아 구간), 12월 스케줄·요금은 확인하지 못했다. 외교부 0404 튀르키예 페이지 헤더(경보 단계)는 2026-12-10에 직접 열어 확인했다."
+  }
+ ],
+ "tr": {
+  "외교부 여행경보: 인도는 1단계 기본, 카슈미르·카르길 시는 3단계": {
+   "en": "Foreign Ministry travel alert: India is Level 1 by default, with Kashmir and Kargil city at Level 3",
+   "zh": "外交部旅行警报：印度以1级为基本，克什米尔和卡尔吉尔市为3级"
+  },
+  "외교부 해외안전여행(0404) 인도 페이지는 3단계 지정 지역을 제외한 지역을 여행유의(1단계)로, 카슈미르와 카르길 시를 출국권고(3단계)로 표시한다(2026-12-10 외교부 0404 직접 확인). 헤더에 여행자제(2단계) 지역은 나오지 않는다. 델리·아그라·바라나시(우타르프라데시)는 이 3단계 지명에 없어 여행유의 구간에 해당한다. 잠무카슈미르·파키스탄 접경은 가지 않는다.": {
+   "en": "The Korean MOFA overseas travel safety site (0404) page for India shows areas outside the Level 3 designated areas as Travel Caution (Level 1) and Kashmir and Kargil city as Departure Recommended (Level 3) (2026-12-10 checked directly on MOFA 0404). No Travel Restraint (Level 2) area appears in the page header. Delhi, Agra and Varanasi (Uttar Pradesh) are not among these Level 3 names, so they fall under the Travel Caution clause. Do not go to Jammu and Kashmir or the Pakistan border.",
+   "zh": "韩国外交部海外安全旅行网站（0404）的印度页面将第3级指定地区以外的地区标为旅行留意（1级），将克什米尔和卡尔吉尔市标为出国劝告（3级）（2026-12-10 已直接核对外交部0404）。页面标题栏中没有旅行自制（2级）地区。德里、阿格拉、瓦拉纳西（北方邦）不在这些3级地名中，属于旅行留意一档。不要前往查谟和克什米尔及巴基斯坦边境。"
+  },
+  "외교부 해외안전여행(0404) 인도 페이지 헤더: 3단계 지정 지역을 제외한 지역은 여행유의(1단계), 카슈미르와 카르길 시는 출국권고(3단계)로 표시된다(2026-12-10 외교부 0404 직접 확인). 헤더에 여행자제(2단계) 지역은 나오지 않으며, 이전 요약에 있던 2단계(황색경보) 지역 목록은 현재 헤더에서 확인되지 않는다. 델리·우타르프라데시(아그라·바라나시)는 3단계 지명에 없어 여행유의 구간에 해당한다.": {
+   "en": "Header of the Korean MOFA overseas travel safety (0404) page for India: areas outside the Level 3 designated areas are Travel Caution (Level 1), and Kashmir and Kargil city are Departure Recommended (Level 3) (2026-12-10 checked directly on MOFA 0404). No Travel Restraint (Level 2) area appears in the header, and the list of Level 2 (yellow alert) areas found in earlier summaries cannot be confirmed in the current header. Delhi and Uttar Pradesh (Agra, Varanasi) are not among the Level 3 names, so they fall under the Travel Caution clause.",
+   "zh": "韩国外交部海外安全旅行（0404）印度页面标题栏：第3级指定地区以外的地区为旅行留意（1级），克什米尔和卡尔吉尔市为出国劝告（3级）（2026-12-10 已直接核对外交部0404）。标题栏中没有旅行自制（2级）地区，此前摘要中的2级（黄色警报）地区名单在当前标题栏中无法确认。德里和北方邦（阿格拉、瓦拉纳西）不在3级地名中，属于旅行留意一档。"
+  },
+  "국가 전체 여행금지 목록(10개국)에 인도는 없다(2026-07 외교부 보도자료). 3단계(출국권고) 지정 지역은 카슈미르와 카르길 시다(2026-12-10 외교부 0404 직접 확인). 잠무카슈미르·파키스탄 접경은 가지 않는다. 출발 전 0404.go.kr 인도 페이지에서 단계를 다시 본다.": {
+   "en": "India is not on the list of 10 countries under a nationwide Travel Ban (MOFA press release, 2026-07). The Level 3 (Departure Recommended) areas are Kashmir and Kargil city (2026-12-10 checked directly on MOFA 0404). Do not go to Jammu and Kashmir or the Pakistan border. Check the level again on the 0404.go.kr India page before departure.",
+   "zh": "印度不在全国禁止旅行的名单（10个国家）中（外交部2026-07新闻稿）。3级（出国劝告）指定地区为克什米尔和卡尔吉尔市（2026-12-10 已直接核对外交部0404）。不要前往查谟和克什米尔及巴基斯坦边境。出发前请在0404.go.kr的印度页面再次确认级别。"
+  },
+  "공식 사이트(indianvisaonline.gov.in, ASI)는 직접 열어 확인하지 못했다. 외교부 0404 인도 페이지 헤더(여행경보 단계)는 2026-12-10에 직접 열어 확인했다. 이 챕터의 비자 요금·기간, 입국 공항, 입장료는 검색 요약과 2차 자료이며, 출발 전 공식 페이지에서 다시 확인해야 한다. 한국 국적 전용 e-Visa 요금표·VOA 조건은 못 찾았다.": {
+   "en": "Official sites (indianvisaonline.gov.in, ASI) were not opened directly. The header (travel alert level) of the MOFA 0404 India page was opened directly on 2026-12-10. The visa fees and durations, entry airports and admission fees in this chapter come from search summaries and secondary sources, and must be checked again on official pages before departure. A Korea-specific e-Visa fee table and VOA conditions could not be found.",
+   "zh": "印度签证官网（indianvisaonline.gov.in）和印度考古调查局（ASI）官网未直接打开核对。外交部0404印度页面的标题栏（旅行警报级别）已于2026-12-10直接打开确认。本章的签证费用和期限、入境机场、门票均来自搜索摘要和二手资料，出发前须在官方页面再次确认。未找到针对韩国国籍的电子签证费用表和落地签条件。"
+  },
+  "외교부 단계: 0404 인도 페이지 헤더를 2026-12-10에 직접 열어 확인했다(3단계 지정 지역을 제외한 지역 여행유의, 카슈미르·카르길 시 출국권고, 여행자제 지역 표시 없음). 헤더 아래 본문과 공지는 읽지 않았고 잠무카슈미르 접경 등 세부 범위는 확인하지 못했다. 2025-11 델리 폭발 사건은 기억에 의존한 gen이다.": {
+   "en": "MOFA level: the header of the 0404 India page was opened directly on 2026-12-10 (Travel Caution for areas outside the Level 3 designated areas, Departure Recommended for Kashmir and Kargil city, no Travel Restraint area shown). The text below the header and the notices were not read, and detailed boundaries such as the Jammu and Kashmir border areas were not confirmed. The 2025-11 Delhi blast incident is a gen item that relies on memory.",
+   "zh": "外交部级别：0404印度页面的标题栏已于2026-12-10直接打开确认（第3级指定地区以外的地区为旅行留意，克什米尔和卡尔吉尔市为出国劝告，未显示旅行自制地区）。标题栏以下的正文和公告未阅读，查谟和克什米尔边境等具体范围未确认。2025-11德里爆炸事件为依靠记忆的gen内容。"
+  },
+  "바그마티 주 특별여행주의보, 간다키·룸비니·코시 주 여행자제(2026-12-10 외교부 확인)": {
+   "en": "Bagmati Province: Special Travel Advisory; Gandaki, Lumbini and Koshi provinces: Travel Restraint (checked on MOFA 2026-12-10)",
+   "zh": "巴格马蒂省为特别旅行注意报，甘达基、蓝毗尼、戈西省为旅行自制（2026-12-10 已核对外交部）"
+  },
+  "외교부 해외안전여행(0404) 네팔 페이지는 2026-12-10 기준 바그마티 주를 특별여행주의보로, 룸비니 주·코시 주·간다키 주를 여행자제(2단계)로, 특별여행주의보 및 2단계 지정 지역 외 전 지역을 여행유의(1단계)로 표시한다(직접 확인). 카트만두는 바그마티 주, 포카라는 간다키 주에 속한다(행정구역 일반 상식). 특별여행주의보의 발령 기간과 세부 내용은 읽지 않았으니 출발 전 0404.go.kr과 주네팔 한국대사관 공지를 확인한다.": {
+   "en": "As of 2026-12-10, the Korean MOFA overseas travel safety (0404) page for Nepal shows Bagmati Province as Special Travel Advisory, Lumbini, Koshi and Gandaki provinces as Travel Restraint (Level 2), and all areas other than Special Travel Advisory and Level 2 designated areas as Travel Caution (Level 1) (checked directly). Kathmandu is in Bagmati Province and Pokhara is in Gandaki Province (general knowledge of administrative divisions). The period and details of the Special Travel Advisory were not read, so check 0404.go.kr and the notices of the Korean Embassy in Nepal before departure.",
+   "zh": "截至2026-12-10，韩国外交部海外安全旅行（0404）尼泊尔页面将巴格马蒂省标为特别旅行注意报，将蓝毗尼省、戈西省、甘达基省标为旅行自制（2级），将特别旅行注意报及2级指定地区以外的所有地区标为旅行留意（1级）（已直接核对）。加德满都属于巴格马蒂省，博卡拉属于甘达基省（行政区划常识）。特别旅行注意报的发布期限和详细内容未阅读，出发前请查看0404.go.kr和韩国驻尼泊尔大使馆公告。"
+  },
+  "외교부 해외안전여행(0404) 네팔 페이지: 바그마티 주는 특별여행주의보, 룸비니 주·코시 주·간다키 주는 여행자제(2단계), 특별여행주의보 및 2단계 지정 지역 외 전 지역은 여행유의(1단계)로 표시된다(2026-12-10 외교부 0404 직접 확인). 카트만두는 바그마티 주, 포카라는 간다키 주에 속한다(행정구역 일반 상식). 정치 상황·시위·교통 통제로 일정이 바뀔 수 있으니 출발 전 0404.go.kr과 주네팔 한국대사관 공지를 확인한다.": {
+   "en": "Korean MOFA overseas travel safety (0404) page for Nepal: Bagmati Province is shown as Special Travel Advisory, Lumbini, Koshi and Gandaki provinces as Travel Restraint (Level 2), and all areas other than Special Travel Advisory and Level 2 designated areas as Travel Caution (Level 1) (2026-12-10 checked directly on MOFA 0404). Kathmandu is in Bagmati Province and Pokhara is in Gandaki Province (general knowledge of administrative divisions). Plans can change because of the political situation, protests and traffic controls, so check 0404.go.kr and the notices of the Korean Embassy in Nepal before departure.",
+   "zh": "韩国外交部海外安全旅行（0404）尼泊尔页面：巴格马蒂省标为特别旅行注意报，蓝毗尼省、戈西省、甘达基省标为旅行自制（2级），特别旅行注意报及2级指定地区以外的所有地区标为旅行留意（1级）（2026-12-10 已直接核对外交部0404）。加德满都属于巴格马蒂省，博卡拉属于甘达基省（行政区划常识）。政治局势、示威和交通管制可能导致行程变动，出发前请查看0404.go.kr和韩国驻尼泊尔大使馆公告。"
+  },
+  "외교부 0404 네팔 페이지 헤더(여행경보 단계)는 2026-12-10에 직접 열어 확인했다. 특별여행주의보의 발령 기간과 세부 내용은 읽지 않았다. 네팔 이민국 공식 사이트는 직접 열람하지 못했다. 비자 요금은 주네팔 한국대사관 안내를 검색 요약으로 확인한 값이다. 출발 전 재확인.": {
+   "en": "The header (travel alert level) of the MOFA 0404 Nepal page was opened directly on 2026-12-10. The period and details of the Special Travel Advisory were not read. The official Nepal immigration site could not be opened directly. Visa fees are values confirmed through search summaries of the Korean Embassy in Nepal guidance. Check again before departure.",
+   "zh": "外交部0404尼泊尔页面的标题栏（旅行警报级别）已于2026-12-10直接打开确认。特别旅行注意报的发布期限和详细内容未阅读。尼泊尔移民局官网未能直接打开。签证费用是通过搜索摘要确认的韩国驻尼泊尔大使馆说明中的数值。出发前请再次确认。"
+  },
+  "낮 평균 28~29℃, 자외선 지수 12(극단적), 폭염 시 40℃대도 기록돼 있다. 외교부 0404 호주 페이지에 표시된 여행경보 단계가 없다(2026-12-10 확인). 해변은 깃발 사이에서만 수영하고 산불 경보를 확인한다.": {
+   "en": "Daytime highs average 28-29℃, the UV index is 12 (extreme), and heat waves have reached the 40s℃. No travel alert level is shown on the MOFA 0404 page for Australia (checked 2026-12-10). Swim only between the flags at beaches and check bushfire warnings.",
+   "zh": "白天平均气温28~29℃，紫外线指数12（极端），热浪时也有40多度的记录。外交部0404澳大利亚页面上没有显示旅行警报级别（2026-12-10 已核对）。在海滩只在旗帜之间游泳，并留意山火警报。"
+  },
+  "외교부 해외안전여행(0404) 호주 페이지에 표시된 여행경보 단계가 없다(2026-12-10 외교부 0404 직접 확인). 단계 표시가 없다는 뜻이며 안전하다는 뜻은 아니다. 안전공지는 같은 페이지에서 따로 확인하고, 출발 전 0404.go.kr에서 다시 본다.": {
+   "en": "No travel alert level is shown on the Korean MOFA overseas travel safety (0404) page for Australia (2026-12-10 checked directly on MOFA 0404). This means no level is displayed, not that the country is safe. Check safety notices separately on the same page, and look at 0404.go.kr again before departure.",
+   "zh": "韩国外交部海外安全旅行（0404）澳大利亚页面上没有显示旅行警报级别（2026-12-10 已直接核对外交部0404）。这只表示没有显示级别，并不代表安全。安全公告请在同一页面另行查看，出发前请在0404.go.kr再次确认。"
+  },
+  "검색 한도가 소진돼 공항 택시 요금, 식당·호텔 추가 확인, 유심 요금, 렌터카 요금은 조사하지 못했다. Home Affairs·ATO 등 공식 사이트는 WebFetch가 막혀 직접 열지 못했고 검색 요약과 2차 자료로 썼다(ETA A$20·12개월·3개월, TRS A$300·60일 포함). 외교부 0404 호주 페이지 헤더는 2026-12-10에 직접 열어 확인했다.": {
+   "en": "The search quota ran out, so airport taxi fares, extra checks of restaurants and hotels, SIM prices and rental car prices were not researched. Official sites such as Home Affairs and ATO were blocked for WebFetch and could not be opened directly, so search summaries and secondary sources were used (including ETA A$20, 12 months, 3 months, TRS A$300, 60 days). The header of the MOFA 0404 Australia page was opened directly on 2026-12-10.",
+   "zh": "搜索额度已用完，因此机场出租车费、餐厅和酒店的补充核对、SIM卡费用、租车费用均未调查。内政部（Home Affairs）、税务局（ATO）等官方网站被WebFetch拦截，无法直接打开，使用了搜索摘要和二手资料（包括ETA A$20、12个月、3个月、TRS A$300、60天）。外交部0404澳大利亚页面的标题栏已于2026-12-10直接打开确认。"
+  },
+  "외교부 0404 호주 페이지 헤더에 표시된 여행경보 단계가 없음을 2026-12-10에 직접 확인했다(앞서 1단계로 추정한 서술은 철회). 입국 신고 디지털(ATD)이 퍼스 도착편에 언제 적용되는지, ETA 조건 8503 반영 여부는 공식 확인이 필요하다.": {
+   "en": "It was confirmed directly on 2026-12-10 that no travel alert level is shown in the header of the MOFA 0404 Australia page (the earlier assumption of Level 1 is withdrawn). When the digital arrival declaration (ATD) applies to flights arriving in Perth, and whether ETA condition 8503 is reflected, need official confirmation.",
+   "zh": "已于2026-12-10直接确认外交部0404澳大利亚页面的标题栏没有显示旅行警报级别（此前推测为1级的说法撤回）。数字入境申报（ATD）何时适用于抵达珀斯的航班，以及是否已反映ETA条件8503，需要官方确认。"
+  },
+  "12월 평균 최고 약 26℃, 최저 약 15℃지만 아침 쌀쌀·한낮 더위·저녁 소나기가 하루에 올 수 있다. 호주 기상청은 12~3월 평년보다 더울 것으로 예보했고 산불 위험 상승은 주로 1월 이후라는 보도다. 외교부 0404 호주 페이지에 표시된 여행경보 단계가 없다(2026-12-10 확인).": {
+   "en": "December averages a high of about 26℃ and a low of about 15℃, but a chilly morning, midday heat and an evening shower can all come in one day. The Bureau of Meteorology forecast December to March to be hotter than average, and reports say the rise in bushfire risk comes mainly from January onward. No travel alert level is shown on the MOFA 0404 page for Australia (checked 2026-12-10).",
+   "zh": "12月平均最高气温约26℃、最低约15℃，但一天之内可能出现清晨偏凉、中午炎热、傍晚阵雨。澳大利亚气象局预报12月至3月比常年更热，有报道称山火风险上升主要在1月以后。外交部0404澳大利亚页面上没有显示旅行警报级别（2026-12-10 已核对）。"
+  },
+  "공식 사이트(Home Affairs·skybus.com.au·Transport Victoria·PTV·Phillip Island Nature Parks)는 직접 열람하지 못하고 검색 요약과 2차 자료로 썼다. 외교부 0404 호주 페이지 헤더는 2026-12-10에 직접 열어 확인했다. 대한항공 취항 정보는 뉴스룸·언론 요약이며 예약 화면은 못 봤다. ETA·검역·TRS 값은 perth.json 확인값 재사용.": {
+   "en": "Official sites (Home Affairs, skybus.com.au, Transport Victoria, PTV, Phillip Island Nature Parks) were not opened directly and search summaries and secondary sources were used. The header of the MOFA 0404 Australia page was opened directly on 2026-12-10. Korean Air route information comes from newsroom and press summaries, and the booking screen was not seen. ETA, quarantine and TRS values reuse the values confirmed in perth.json.",
+   "zh": "官方网站（Home Affairs、skybus.com.au、Transport Victoria、PTV、菲利普岛自然公园）未直接打开，使用了搜索摘要和二手资料。外交部0404澳大利亚页面的标题栏已于2026-12-10直接打开确认。大韩航空航线信息来自新闻稿和媒体摘要，未看到预订页面。ETA、检疫和TRS数值沿用perth.json中确认的值。"
+  },
+  "외교부 0404 호주 페이지 헤더에 표시된 여행경보 단계가 없음을 2026-12-10에 직접 확인했다. 멜버른 공항 TRS 위치·운영 시간, 대한항공 편의 입국 신고 방식(종이/디지털)도 확인 못함.": {
+   "en": "It was confirmed directly on 2026-12-10 that no travel alert level is shown in the header of the MOFA 0404 Australia page. The location and operating hours of the TRS at Melbourne Airport and the arrival declaration method on Korean Air flights (paper or digital) were also not confirmed.",
+   "zh": "已于2026-12-10直接确认外交部0404澳大利亚页面的标题栏没有显示旅行警报级别。墨尔本机场TRS的位置和营业时间、大韩航空航班的入境申报方式（纸质或数字）也未确认。"
+  },
+  "표시된 경보 단계 없음(2026-12-10 외교부 확인)": {
+   "en": "No alert level shown (checked on MOFA 2026-12-10)",
+   "zh": "未显示警报级别（2026-12-10 已核对外交部）"
+  },
+  "평균 최고 약 25℃, 최저 약 18℃, 비 오는 날이 9일 안팎이다. 폭염일과 소나기성 뇌우가 섞인다. 숙박비는 연중 최고여서 Darling Harbour 인근은 KAYAK 기준 12월이 가장 비싼 달이다. 외교부 0404 호주 페이지에 표시된 여행경보 단계가 없다(2026-12-10 확인).": {
+   "en": "The average high is about 25℃ and the low about 18℃, with around 9 rainy days. Heat-wave days and showery thunderstorms are mixed in. Accommodation is at its yearly peak, and December is the most expensive month near Darling Harbour by KAYAK. No travel alert level is shown on the MOFA 0404 page for Australia (checked 2026-12-10).",
+   "zh": "平均最高气温约25℃、最低约18℃，雨天约9天。热浪日和阵雨雷暴交替出现。住宿费为全年最高，据KAYAK，达令港附近12月是最贵的月份。外交部0404澳大利亚页面上没有显示旅行警报级别（2026-12-10 已核对）。"
+  },
+  "공식 사이트(Home Affairs·transportnsw·Opera House·Taronga·Scenic World)는 직접 열람하지 못하고 검색 요약과 2차 자료로 썼다. 외교부 0404 호주 페이지 헤더는 2026-12-10에 직접 열어 확인했다. ETA·검역·TRS 값은 perth.json 확인값 재사용이다.": {
+   "en": "Official sites (Home Affairs, transportnsw, Opera House, Taronga, Scenic World) were not opened directly and search summaries and secondary sources were used. The header of the MOFA 0404 Australia page was opened directly on 2026-12-10. ETA, quarantine and TRS values reuse the values confirmed in perth.json.",
+   "zh": "官方网站（Home Affairs、transportnsw、悉尼歌剧院、塔龙加动物园、Scenic World）未直接打开，使用了搜索摘要和二手资料。外交部0404澳大利亚页面的标题栏已于2026-12-10直接打开确认。ETA、检疫和TRS数值沿用perth.json中确认的值。"
+  },
+  "외교부 0404 호주 페이지 헤더에 표시된 여행경보 단계가 없음을 2026-12-10에 직접 확인했다. 항공 12월 구체 시각·요금, 대한항공 편의 입국 신고 방식(종이/디지털)도 확인 못함.": {
+   "en": "It was confirmed directly on 2026-12-10 that no travel alert level is shown in the header of the MOFA 0404 Australia page. Specific December flight times and fares and the arrival declaration method on Korean Air flights (paper or digital) were also not confirmed.",
+   "zh": "已于2026-12-10直接确认外交部0404澳大利亚页面的标题栏没有显示旅行警报级别。12月航班的具体时刻和票价、大韩航空航班的入境申报方式（纸质或数字）也未确认。"
+  },
+  "낮 약 28℃, 비 오는 날 9일 안팎(SeasonMap, 자료 간 상충). 해파리·블루보틀이 가끔 나오지만 골드코스트는 박스젤리피시·이루칸지 분포 밖이라는 사이트 한 곳의 안내가 있다. 안전 요원 깃발 사이에서만 수영한다. 외교부 0404 호주 페이지에 표시된 여행경보 단계가 없다(2026-12-10 확인).": {
+   "en": "Daytime about 28℃ with around 9 rainy days (SeasonMap, sources conflict). Jellyfish and bluebottles appear occasionally, but one site says the Gold Coast is outside the range of box jellyfish and Irukandji. Swim only between the lifeguard flags. No travel alert level is shown on the MOFA 0404 page for Australia (checked 2026-12-10).",
+   "zh": "白天约28℃，雨天约9天（SeasonMap，资料之间有冲突）。偶尔会出现水母和蓝瓶水母，但有一个网站称黄金海岸不在箱形水母和伊鲁康吉水母的分布范围内。只在救生员旗帜之间游泳。外交部0404澳大利亚页面上没有显示旅行警报级别（2026-12-10 已核对）。"
+  },
+  "공식 사이트(Home Affairs·Translink·테마파크·보호구역·항공사)는 직접 열람하지 못하고 검색 요약과 2차 자료로 썼다. 외교부 0404 호주 페이지 헤더는 2026-12-10에 직접 열어 확인했다. ETA·검역·TRS 값은 perth.json 확인값 재사용이다. 검색 한도가 소진되어 이 챕터는 검색 3회(항공·테마파크·날씨·호텔 한 건씩)와 일반 상식으로 작성했다.": {
+   "en": "Official sites (Home Affairs, Translink, theme parks, nature reserves, airlines) were not opened directly and search summaries and secondary sources were used. The header of the MOFA 0404 Australia page was opened directly on 2026-12-10. ETA, quarantine and TRS values reuse the values confirmed in perth.json. The search quota ran out, so this chapter was written from 3 searches (one each for flights, theme parks, weather and hotels) and general knowledge.",
+   "zh": "官方网站（Home Affairs、Translink、主题公园、保护区、航空公司）未直接打开，使用了搜索摘要和二手资料。外交部0404澳大利亚页面的标题栏已于2026-12-10直接打开确认。ETA、检疫和TRS数值沿用perth.json中确认的值。搜索额度已用完，本章仅依据3次搜索（航班、主题公园、天气、酒店各一次）和常识撰写。"
+  },
+  "외교부 0404 호주 페이지 헤더에 표시된 여행경보 단계가 없음을 2026-12-10에 직접 확인했다. 인천~브리즈번 12월 정확한 편명·시각·요금, 브리즈번 공항~골드코스트 열차 요금·에어트레인, 대한항공 편의 입국 신고 방식은 확인 못함.": {
+   "en": "It was confirmed directly on 2026-12-10 that no travel alert level is shown in the header of the MOFA 0404 Australia page. Exact December flight numbers, times and fares from Incheon to Brisbane, train fares and the Airtrain between Brisbane Airport and the Gold Coast, and the arrival declaration method on Korean Air flights were not confirmed.",
+   "zh": "已于2026-12-10直接确认外交部0404澳大利亚页面的标题栏没有显示旅行警报级别。仁川至布里斯班12月的准确航班号、时刻和票价，布里斯班机场至黄金海岸的火车票价和Airtrain，以及大韩航空航班的入境申报方式均未确认。"
+  },
+  "외교부 해외안전여행(0404) 뉴질랜드 페이지에 표시된 여행경보 단계가 없다(2026-12-10 외교부 0404 직접 확인). 단계 표시가 없다는 뜻이며 안전하다는 뜻은 아니다. 과거 자료에는 2020-03 전 지역 1단계 발령 이력이 있다. 출발 전 0404.go.kr에서 다시 확인한다.": {
+   "en": "No travel alert level is shown on the Korean MOFA overseas travel safety (0404) page for New Zealand (2026-12-10 checked directly on MOFA 0404). This means no level is displayed, not that the country is safe. Earlier materials record a nationwide Level 1 issued in 2020-03. Check 0404.go.kr again before departure.",
+   "zh": "韩国外交部海外安全旅行（0404）新西兰页面上没有显示旅行警报级别（2026-12-10 已直接核对外交部0404）。这只表示没有显示级别，并不代表安全。此前资料记载2020-03曾对全境发布1级。出发前请在0404.go.kr再次确认。"
+  },
+  "외교부 0404 뉴질랜드 페이지 헤더에 표시된 여행경보 단계가 없음을 2026-12-10에 직접 확인했다(공지 이력으로 1단계 이하로 추정했던 서술은 철회). 출발 전 0404.go.kr 확인.": {
+   "en": "It was confirmed directly on 2026-12-10 that no travel alert level is shown in the header of the MOFA 0404 New Zealand page (the earlier assumption of Level 1 or below from notice history is withdrawn). Check 0404.go.kr before departure.",
+   "zh": "已于2026-12-10直接确认外交部0404新西兰页面的标题栏没有显示旅行警报级别（此前根据公告记录推测为1级以下的说法撤回）。出发前请查看0404.go.kr。"
+  },
+  "직항 약 9시간 30분 | 에미레이트 매일 | 외교부 출국권고(3단계) 전 지역": {
+   "en": "Direct flight about 9h 30m | Emirates daily | MOFA Departure Recommended (Level 3) for all areas",
+   "zh": "直飞约9小时30分钟 | 阿联酋航空每日 | 外交部出国劝告（3级）全境"
+  },
+  "무비자 90일(180일 중) | 외교부 여행경보 출국권고(3단계) 전 지역(2026-12-10 외교부 0404 직접 확인, 출발 전 재확인)": {
+   "en": "Visa-free 90 days (within 180 days) | MOFA travel alert: Departure Recommended (Level 3) for all areas (2026-12-10 checked directly on MOFA 0404, check again before departure)",
+   "zh": "免签90天（180天内） | 外交部旅行警报：全境出国劝告（3级）（2026-12-10 已直接核对外交部0404，出发前请再次确认）"
+  },
+  "한국 여권 무비자 입국, 체류 90일(180일 기간 중 합산 90일, 2차 자료). ICP 공식 페이지는 직접 확인 못함. 외교부 여행경보는 전 지역 출국권고(3단계)로 표시된다(2026-12-10 외교부 0404 직접 확인). 출발 전 0404.go.kr 재확인 필수": {
+   "en": "Visa-free entry on a Korean passport, stay of 90 days (90 days in total within a 180-day period, secondary source). The official ICP page was not checked directly. The MOFA travel alert is shown as Departure Recommended (Level 3) for all areas (2026-12-10 checked directly on MOFA 0404). Check 0404.go.kr again before departure",
+   "zh": "韩国护照免签入境，停留90天（180天内累计90天，二手资料）。未直接核对ICP官方页面。外交部旅行警报显示为全境出国劝告（3级）（2026-12-10 已直接核对外交部0404）。出发前必须在0404.go.kr再次确认"
+  },
+  "외교부 해외안전여행(0404) 아랍에미리트 페이지는 2026-12-10 기준 전 지역을 출국권고(3단계)로 표시한다(직접 확인). 보도 기준 이력은 3월 2일 특별여행주의보, 3월 8일 전 지역 3단계 상향이다. 10월 30일자 공지가 있다는 기록이 있으나 공지 본문은 읽지 않았다. 3단계 해제 전 여행은 보험 약관과 항공·숙소 취소 규정을 먼저 본다.": {
+   "en": "As of 2026-12-10, the Korean MOFA overseas travel safety (0404) page for the UAE shows all areas as Departure Recommended (Level 3) (checked directly). The history from news reports is a Special Travel Advisory on March 2 and an upgrade of all areas to Level 3 on March 8. A notice dated October 30 is recorded, but its text was not read. Before the Level 3 is lifted, check your insurance terms and the flight and accommodation cancellation rules first.",
+   "zh": "截至2026-12-10，韩国外交部海外安全旅行（0404）阿联酋页面将全境标为出国劝告（3级）（已直接核对）。据报道，3月2日发布特别旅行注意报，3月8日全境上调为3级。有10月30日的公告记录，但公告正文未阅读。在3级解除之前出行，请先查看保险条款以及机票和住宿的取消规定。"
+  },
+  "외교부 여행경보 현재 단계: 전 지역 출국권고(3단계)(2026-12-10 외교부 0404 직접 확인, 0404.go.kr/ntnSafetyInfo/135/detail). 이력(보도 기준): 3월 2일 특별여행주의보, 3월 8일 UAE 전역 3단계 상향.": {
+   "en": "Current MOFA travel alert level: Departure Recommended (Level 3) for all areas (2026-12-10 checked directly on MOFA 0404, 0404.go.kr/ntnSafetyInfo/135/detail). History (from news reports): Special Travel Advisory on March 2, and all of the UAE raised to Level 3 on March 8.",
+   "zh": "外交部旅行警报当前级别：全境出国劝告（3级）（2026-12-10 已直接核对外交部0404，0404.go.kr/ntnSafetyInfo/135/detail）。历史（据报道）：3月2日发布特别旅行注意报，3月8日阿联酋全境上调为3级。"
+  },
+  "외교부 현재 단계: 전 지역 출국권고(3단계)(2026-12-10 외교부 0404 직접 확인). 이력: 3월 8일 UAE 전역 3단계 상향(src). 출발 전 0404.go.kr과 주UAE 대사관 공지 확인.": {
+   "en": "Current MOFA level: Departure Recommended (Level 3) for all areas (2026-12-10 checked directly on MOFA 0404). History: all of the UAE raised to Level 3 on March 8 (src). Check 0404.go.kr and the notices of the Korean Embassy in the UAE before departure.",
+   "zh": "外交部当前级别：全境出国劝告（3级）（2026-12-10 已直接核对外交部0404）。历史：3月8日阿联酋全境上调为3级（src）。出发前请查看0404.go.kr和韩国驻阿联酋大使馆公告。"
+  },
+  "외교부 0404 아랍에미리트 페이지 헤더(전 지역 출국권고 3단계)는 2026-12-10에 직접 열어 확인했다. 헤더 아래 본문과 공지는 읽지 않았다. 주UAE 대사관·ICP 공식 사이트는 WebFetch가 막혀 직접 열람하지 못했고, 무비자 90일도 2차 자료다.": {
+   "en": "The header of the MOFA 0404 UAE page (Departure Recommended, Level 3, for all areas) was opened directly on 2026-12-10. The text below the header and the notices were not read. The Korean Embassy in the UAE and the official ICP site were blocked for WebFetch and could not be opened directly, and the 90-day visa-free stay is also from secondary sources.",
+   "zh": "外交部0404阿联酋页面的标题栏（全境出国劝告3级）已于2026-12-10直接打开确认。标题栏以下的正文和公告未阅读。韩国驻阿联酋大使馆和ICP官方网站被WebFetch拦截，无法直接打开，免签90天也来自二手资料。"
+  },
+  "외교부 해외안전여행(0404) 이집트 페이지는 2026-12-10 기준 여행유의(1단계) 다합·샴엘셰이크 지역, 카이로 등 나일강 유역 도시지역, 마르트루~지중해 유역 / 여행자제(2단계) 서부사막, 시나이반도 남부 일부(성캐더린·타바) / 출국권고(3단계) 중·북부 시나이 반도, 리비아 국경 30km까지로 표시한다(직접 확인). 헤더에 여행금지(4단계) 표기는 없다. 카이로 일정에서는 낙타·말 호객, 우리 사무실 가는 길, 택시 미터 사기를 가장 조심한다.": {
+   "en": "The Korean MOFA overseas travel safety (0404) page for Egypt shows, as of 2026-12-10, Travel Caution (Level 1): Dahab and Sharm el-Sheikh area, Nile valley urban areas including Cairo, Marsa Matruh to the Mediterranean coast; Travel Restraint (Level 2): the Western Desert and part of southern Sinai (Saint Catherine and Taba); Departure Recommended (Level 3): central and northern Sinai Peninsula and up to 30 km from the Libyan border (checked directly). No Travel Ban (Level 4) is shown in the header. For a Cairo itinerary, be most careful about camel and horse touts, the road to our office, and taxi meter scams.",
+   "zh": "截至2026-12-10，韩国外交部海外安全旅行（0404）埃及页面显示：旅行留意（1级）：达哈布和沙姆沙伊赫地区、包括开罗在内的尼罗河流域城市地区、马特鲁到地中海沿岸；旅行自制（2级）：西部沙漠和南西奈部分地区（圣凯瑟琳和塔巴）；出国劝告（3级）：中北部西奈半岛、距利比亚边境30公里以内（已直接核对）。标题栏中没有禁止旅行（4级）的标示。在开罗的行程中，最需要提防骆驼和马的拉客、去我们办公室的路，以及出租车计价器骗局。"
+  },
+  "외교부 해외안전여행(0404) 이집트 페이지 헤더(2026-12-10 직접 확인): 여행유의(1단계) 다합·샴엘셰이크 지역, 카이로 등 나일강 유역 도시지역, 마르트루~지중해 유역 / 여행자제(2단계) 서부사막, 시나이반도 남부 일부(성캐더린·타바) / 출국권고(3단계) 중·북부 시나이 반도, 리비아 국경 30km까지. 헤더에 여행금지(4단계) 표기는 없다. 룩소르·아스완·후르가다는 헤더에 지명이 나오지 않아 이 헤더만으로 단계를 단정하지 않는다.": {
+   "en": "Header of the Korean MOFA overseas travel safety (0404) page for Egypt (2026-12-10 checked directly): Travel Caution (Level 1): Dahab and Sharm el-Sheikh area, Nile valley urban areas including Cairo, Marsa Matruh to the Mediterranean coast; Travel Restraint (Level 2): the Western Desert and part of southern Sinai (Saint Catherine and Taba); Departure Recommended (Level 3): central and northern Sinai Peninsula and up to 30 km from the Libyan border. No Travel Ban (Level 4) is shown in the header. Luxor, Aswan and Hurghada are not named in the header, so their level is not concluded from this header alone.",
+   "zh": "韩国外交部海外安全旅行（0404）埃及页面标题栏（2026-12-10 已直接核对）：旅行留意（1级）：达哈布和沙姆沙伊赫地区、包括开罗在内的尼罗河流域城市地区、马特鲁到地中海沿岸；旅行自制（2级）：西部沙漠和南西奈部分地区（圣凯瑟琳和塔巴）；出国劝告（3级）：中北部西奈半岛、距利比亚边境30公里以内。标题栏中没有禁止旅行（4级）的标示。卢克索、阿斯旺、赫尔格达在标题栏中没有出现地名，仅凭该标题栏不能断定其级别。"
+  },
+  "카이로·기자: 헤더가 '카이로 등 나일강 유역 도시지역'을 여행유의(1단계)로 표시한다(2026-12-10 외교부 0404 직접 확인). 출발 직전 0404.go.kr에서 방문 지역이 어느 구간인지 본문으로 다시 본다.": {
+   "en": "Cairo and Giza: the header shows 'Nile valley urban areas including Cairo' as Travel Caution (Level 1) (2026-12-10 checked directly on MOFA 0404). Right before departure, check on 0404.go.kr, in the page text, which tier your destination falls under.",
+   "zh": "开罗和吉萨：标题栏将“包括开罗在内的尼罗河流域城市地区”标为旅行留意（1级）（2026-12-10 已直接核对外交部0404）。出发前请在0404.go.kr的正文中再次确认目的地属于哪一档。"
+  },
+  "공식 사이트(visa2egypt.gov.eg, egymonuments.com, tickets.gem.eg, 대한항공)는 WebFetch가 막혀 열람하지 못했고 검색 결과 요약과 2차 자료로 썼다. 비자 US$30·e-Visa 30/65·GEM 1,830 EGP 등은 출발 전 공식 페이지에서 반드시 재확인. 외교부 0404 이집트 페이지 헤더는 2026-12-10에 직접 열어 확인했다.": {
+   "en": "Official sites (visa2egypt.gov.eg, egymonuments.com, tickets.gem.eg, Korean Air) were blocked for WebFetch and could not be opened, so search result summaries and secondary sources were used. Figures such as the US$30 visa, e-Visa 30/65 and GEM 1,830 EGP must be checked again on official pages before departure. The header of the MOFA 0404 Egypt page was opened directly on 2026-12-10.",
+   "zh": "官方网站（visa2egypt.gov.eg、egymonuments.com、tickets.gem.eg、大韩航空）被WebFetch拦截，无法打开，使用了搜索结果摘要和二手资料。签证US$30、电子签证30/65、大埃及博物馆1,830埃镑等数据，出发前务必在官方页面再次确认。外交部0404埃及页面的标题栏已于2026-12-10直接打开确认。"
+  },
+  "외교부 0404 이집트 페이지 헤더(경보 단계별 지역)는 2026-12-10에 직접 열어 확인했다. 헤더 아래 본문과 공지는 읽지 않았고, 룩소르·아스완·후르가다 등 헤더에 지명이 없는 곳의 단계는 확인하지 못했다. 일본·오스트리아 공식 단계는 참고용이다.": {
+   "en": "The header of the MOFA 0404 Egypt page (areas by alert level) was opened directly on 2026-12-10. The text below the header and the notices were not read, and the level of places not named in the header, such as Luxor, Aswan and Hurghada, was not confirmed. The official levels of Japan and Austria are for reference only.",
+   "zh": "外交部0404埃及页面的标题栏（各警报级别对应的地区）已于2026-12-10直接打开确认。标题栏以下的正文和公告未阅读，卢克索、阿斯旺、赫尔格达等标题栏中没有地名的地方的级别未确认。日本和奥地利的官方级别仅供参考。"
+  },
+  "자르카 시 동편 동부 출국권고, 3단계 제외 전 지역 특별여행주의보(2026-12-10 외교부 확인)": {
+   "en": "East of Zarqa city: Departure Recommended; all areas other than Level 3: Special Travel Advisory (checked on MOFA 2026-12-10)",
+   "zh": "扎尔卡市以东为出国劝告，3级以外所有地区为特别旅行注意报（2026-12-10 已核对外交部）"
+  },
+  "외교부 경보: 3단계를 제외한 전 지역에 특별여행주의보(2026-12-10 확인)": {
+   "en": "MOFA alert: Special Travel Advisory for all areas other than Level 3 (checked 2026-12-10)",
+   "zh": "外交部警报：3级以外所有地区为特别旅行注意报（2026-12-10 已核对）"
+  },
+  "외교부 해외안전여행(0404) 요르단 페이지 헤더는 2026-12-10 기준 자르카 시 동편 경계선의 동부 지역은 출국권고(3단계), 3단계를 제외한 전 지역은 특별여행주의보로 표시한다(직접 확인). 보도로는 2026-03-02 요르단 전역에 특별여행주의보(2.5단계)가 발령됐고 03-08에 자르카 시 동편 경계선의 동부 지역이 3단계(출국권고)로 올랐다. 페트라·와디럼·사해·암만이 어느 구간에 드는지는 헤더 문구만으로 단정하지 않으니 출발 전 0404.go.kr 본문에서 지역을 직접 본다. 보험 약관도 경보 단계와 연동되는 경우가 있다.": {
+   "en": "As of 2026-12-10, the header of the Korean MOFA overseas travel safety (0404) page for Jordan shows that the area east of the eastern boundary line of Zarqa city is Departure Recommended (Level 3), and all areas other than Level 3 are under a Special Travel Advisory (checked directly). News reports say a Special Travel Advisory (level 2.5) was issued for all of Jordan on 2026-03-02, and on 03-08 the area east of the eastern boundary line of Zarqa city was raised to Level 3 (Departure Recommended). Which tier Petra, Wadi Rum, the Dead Sea and Amman fall under is not concluded from the header wording alone, so check the areas in the text of 0404.go.kr before departure. Insurance terms are sometimes tied to the alert level.",
+   "zh": "截至2026-12-10，韩国外交部海外安全旅行（0404）约旦页面的标题栏显示：扎尔卡市东侧边界线以东地区为出国劝告（3级），3级以外的所有地区为特别旅行注意报（已直接核对）。据报道，2026-03-02约旦全境发布了特别旅行注意报（2.5级），03-08扎尔卡市东侧边界线以东地区上调为3级（出国劝告）。佩特拉、瓦迪拉姆、死海和安曼属于哪一档，不能仅凭标题栏文字断定，出发前请在0404.go.kr的正文中直接查看地区。保险条款有时也与警报级别挂钩。"
+  },
+  "외교부 경보: 헤더는 자르카 시 동편 경계선의 동부 지역은 출국권고(3단계), 3단계를 제외한 전 지역은 특별여행주의보로 표시한다(2026-12-10 외교부 0404 직접 확인). 출발 전 https://www.0404.go.kr/ntnSafetyInfo/165/detail 에서 요르단 확인.": {
+   "en": "MOFA alert: the header shows that the area east of the eastern boundary line of Zarqa city is Departure Recommended (Level 3), and all areas other than Level 3 are under a Special Travel Advisory (2026-12-10 checked directly on MOFA 0404). Check Jordan at https://www.0404.go.kr/ntnSafetyInfo/165/detail before departure.",
+   "zh": "外交部警报：标题栏显示：扎尔卡市东侧边界线以东地区为出国劝告（3级），3级以外的所有地区为特别旅行注意报（2026-12-10 已直接核对外交部0404）。出发前请在 https://www.0404.go.kr/ntnSafetyInfo/165/detail 确认约旦。"
+  },
+  "외교부 해외안전여행(0404) 요르단 페이지 헤더(2026-12-10 직접 확인): 자르카 시 동편 경계선의 동부 지역은 출국권고(3단계), 3단계를 제외한 전 지역은 특별여행주의보. 보도 이력: 2026-03-02 요르단 전역 특별여행주의보(2.5단계), 03-08 자르카 시 동편 경계선의 동부 지역 3단계 상향. 방문 지역이 어느 구간인지는 출발 전 0404.go.kr 본문에서 확인.": {
+   "en": "Header of the Korean MOFA overseas travel safety (0404) page for Jordan (2026-12-10 checked directly): the area east of the eastern boundary line of Zarqa city is Departure Recommended (Level 3), and all areas other than Level 3 are under a Special Travel Advisory. News history: Special Travel Advisory (level 2.5) for all of Jordan on 2026-03-02, and the area east of the eastern boundary line of Zarqa city raised to Level 3 on 03-08. Check in the text of 0404.go.kr before departure which tier your destination falls under.",
+   "zh": "韩国外交部海外安全旅行（0404）约旦页面标题栏（2026-12-10 已直接核对）：扎尔卡市东侧边界线以东地区为出国劝告（3级），3级以外的所有地区为特别旅行注意报。报道历史：2026-03-02约旦全境特别旅行注意报（2.5级），03-08扎尔卡市东侧边界线以东地区上调为3级。目的地属于哪一档，出发前请在0404.go.kr正文中确认。"
+  },
+  "외교부 0404 요르단 페이지 헤더(자르카 시 동편 경계선의 동부 지역 출국권고, 3단계를 제외한 전 지역 특별여행주의보)는 2026-12-10에 직접 열어 확인했다. 특별여행주의보의 발령 기간과 본문·공지는 읽지 않았고 2026-03 이후 변경 이력은 모른다. 경보 단계 때문에 보험·항공·일정이 달라질 수 있어 출발 직전에 반드시 확인한다.": {
+   "en": "The header of the MOFA 0404 Jordan page (Departure Recommended for the area east of the eastern boundary line of Zarqa city, Special Travel Advisory for all areas other than Level 3) was opened directly on 2026-12-10. The period of the Special Travel Advisory, the page text and the notices were not read, and the change history after 2026-03 is unknown. The alert level can change insurance, flights and the schedule, so be sure to check right before departure.",
+   "zh": "外交部0404约旦页面的标题栏（扎尔卡市东侧边界线以东地区为出国劝告，3级以外所有地区为特别旅行注意报）已于2026-12-10直接打开确认。特别旅行注意报的发布期限、页面正文和公告未阅读，2026-03之后的变更历史不详。警报级别可能影响保险、航班和日程，出发前务必确认。"
+  },
+  "서사하라 이외 지역 여행유의(1단계)(2026-12-10 외교부 확인)": {
+   "en": "Areas other than Western Sahara: Travel Caution (Level 1) (checked on MOFA 2026-12-10)",
+   "zh": "西撒哈拉以外地区为旅行留意（1级）（2026-12-10 已核对外交部）"
+  },
+  "주모로코 한국대사관 게시와 항공위키 모두 한국 일반여권 90일 무비자 입국을 안내한다. 입국신고서를 쓰는데 2023년 기준 종이 서류라는 글이 있으니 도착 직전 항공사·대사관 공지로 다시 본다. 한국 외교부 해외안전여행(0404) 모로코 페이지는 2026-12-10 기준 서사하라 이외 지역을 여행유의(1단계)로 표시한다(직접 확인). 마라케시는 서사하라 이외 지역이다(지리 일반 상식). 출발 전 0404.go.kr에서 다시 본다.": {
+   "en": "Both the Korean Embassy in Morocco notice and the Hangong Wiki say Korean ordinary passport holders can enter visa-free for 90 days. An arrival card is required, and one article says it was a paper form as of 2023, so check again with the airline or embassy notices right before arrival. As of 2026-12-10, the Korean MOFA overseas travel safety (0404) page for Morocco shows areas other than Western Sahara as Travel Caution (Level 1) (checked directly). Marrakech is outside Western Sahara (general geographic knowledge). Check 0404.go.kr again before departure.",
+   "zh": "韩国驻摩洛哥大使馆公告和航空维基都说明韩国普通护照可免签入境90天。需要填写入境卡，有文章称2023年时为纸质表格，因此抵达前请再次向航空公司或大使馆公告确认。截至2026-12-10，韩国外交部海外安全旅行（0404）摩洛哥页面将西撒哈拉以外的地区标为旅行留意（1级）（已直接核对）。马拉喀什位于西撒哈拉以外（地理常识）。出发前请在0404.go.kr再次确认。"
+  },
+  "한국 외교부 경보(2026-12-10 외교부 0404 직접 확인): 서사하라 이외 지역은 여행유의(1단계), 서사하라 내 모래방어벽 서쪽은 여행자제(2단계), 모래방어벽 동쪽은 출국권고(3단계). 마라케시는 서사하라 이외 지역이다(지리 일반 상식). 출발 전 https://www.0404.go.kr/ntnSafetyInfo/60/detail 에서 다시 확인한다.": {
+   "en": "Korean MOFA alert (2026-12-10 checked directly on MOFA 0404): areas other than Western Sahara are Travel Caution (Level 1), the area west of the sand wall inside Western Sahara is Travel Restraint (Level 2), and the area east of the sand wall is Departure Recommended (Level 3). Marrakech is outside Western Sahara (general geographic knowledge). Check again at https://www.0404.go.kr/ntnSafetyInfo/60/detail before departure.",
+   "zh": "韩国外交部警报（2026-12-10 已直接核对外交部0404）：西撒哈拉以外的地区为旅行留意（1级），西撒哈拉境内沙墙以西为旅行自制（2级），沙墙以东为出国劝告（3级）。马拉喀什位于西撒哈拉以外（地理常识）。出发前请在 https://www.0404.go.kr/ntnSafetyInfo/60/detail 再次确认。"
+  },
+  "외교부 해외안전여행(0404) 모로코 페이지 헤더: 서사하라 이외 지역은 여행유의(1단계), 서사하라 내 모래방어벽 서쪽은 여행자제(2단계), 모래방어벽 동쪽은 출국권고(3단계)(2026-12-10 외교부 0404 직접 확인). 출발 전 0404.go.kr 확인.": {
+   "en": "Header of the Korean MOFA overseas travel safety (0404) page for Morocco: areas other than Western Sahara are Travel Caution (Level 1), the area west of the sand wall inside Western Sahara is Travel Restraint (Level 2), and the area east of the sand wall is Departure Recommended (Level 3) (2026-12-10 checked directly on MOFA 0404). Check 0404.go.kr before departure.",
+   "zh": "韩国外交部海外安全旅行（0404）摩洛哥页面标题栏：西撒哈拉以外的地区为旅行留意（1级），西撒哈拉境内沙墙以西为旅行自制（2级），沙墙以东为出国劝告（3级）（2026-12-10 已直接核对外交部0404）。出发前请查看0404.go.kr。"
+  },
+  "외교부 0404 모로코 페이지 헤더(경보 단계)는 2026-12-10에 직접 열어 확인했다. 헤더 아래 본문과 공지는 읽지 않았다. 미국·일본 단계는 참고용이다. 출발 전 직접 확인.": {
+   "en": "The header (alert level) of the MOFA 0404 Morocco page was opened directly on 2026-12-10. The text below the header and the notices were not read. The US and Japanese levels are for reference only. Check directly before departure.",
+   "zh": "外交部0404摩洛哥页面的标题栏（警报级别）已于2026-12-10直接打开确认。标题栏以下的正文和公告未阅读。美国和日本的级别仅供参考。出发前请直接确认。"
+  },
+  "2026-12-10 외교부 해외안전여행(0404) 튀르키예 페이지 헤더는 출국권고(3단계) 빙괼·바트만·시이르트·시르나크·하카리와 시리아 국경 10km 이내, 여행자제(2단계) 가지안테프·샨르우르파·툰젤리·엘라지즈·디야르바키르·마르딘·반·비틀리스, 여행유의(1단계) 2·3단계 및 특별여행주의보 지정 지역을 제외한 지역로 표시한다(직접 확인). 이스탄불은 이 지명들에 없어 여행유의 구간에 해당하며, 헤더에 특별여행주의보 지정 지역은 나오지 않는다. 2026-03-12 외교부가 터키 동남부 일부(아다나·말라티아·하타이·오스마니예·가지안테프·킬리스)에 특별여행주의보를 냈고, 0404.go.kr 공지 목록에 2026-09-07자 해제 공지가 보였다는 기존 기록이 있다(공지 본문은 읽지 않았다). 9월에 이스탄불 버스터미널 IS 연계 테러 용의자 사살 안전공지가 있었으니 집회·테러 주의 공지는 출발 직전에 다시 본다.": {
+   "en": "On 2026-12-10, the header of the Korean MOFA overseas travel safety (0404) page for Türkiye shows: Departure Recommended (Level 3): Bingol, Batman, Siirt, Sirnak, Hakkari and within 10 km of the Syrian border; Travel Restraint (Level 2): Gaziantep, Sanliurfa, Tunceli, Elazig, Diyarbakir, Mardin, Van and Bitlis; Travel Caution (Level 1): areas other than the Level 2 and 3 areas and the areas designated under a Special Travel Advisory (checked directly). Istanbul is not among these names, so it falls under the Travel Caution tier, and no area designated under a Special Travel Advisory appears in the header. An earlier record says that on 2026-03-12 MOFA issued a Special Travel Advisory for part of southeastern Turkey (Adana, Malatya, Hatay, Osmaniye, Gaziantep and Kilis), and a release notice dated 2026-09-07 was seen in the 0404.go.kr notice list (the notice text was not read). A safety notice in September covered the shooting of an IS-linked terror suspect at the Istanbul bus terminal, so check notices on rallies and terrorism again right before departure.",
+   "zh": "2026-12-10，韩国外交部海外安全旅行（0404）土耳其页面的标题栏显示：出国劝告（3级）：宾格尔、巴特曼、锡尔特、什尔纳克、哈卡里以及叙利亚边境10公里以内；旅行自制（2级）：加济安泰普、尚勒乌尔法、通杰利、埃拉泽、迪亚巴克尔、马尔丁、凡城和比特利斯；旅行留意（1级）：2级、3级及特别旅行注意报指定地区以外的地区（已直接核对）。伊斯坦布尔不在这些地名之中，属于旅行留意一档，标题栏中也没有出现特别旅行注意报指定地区。此前记录称，2026-03-12外交部对土耳其东南部部分地区（阿达纳、马拉蒂亚、哈塔伊、奥斯曼尼耶、加济安泰普、基利斯）发布了特别旅行注意报，0404.go.kr公告列表中看到过2026-09-07的解除公告（公告正文未阅读）。9月曾有伊斯坦布尔长途汽车站击毙与IS有关的恐怖嫌疑人的安全公告，因此出发前请再次查看集会和恐怖袭击提示公告。"
+  },
+  "터키는 지역별로 단계가 갈린다. 외교부 0404.go.kr 헤더(2026-12-10 직접 확인): 출국권고(3단계) 빙괼·바트만·시이르트·시르나크·하카리와 시리아 국경 10km 이내, 여행자제(2단계) 가지안테프·샨르우르파·툰젤리·엘라지즈·디야르바키르·마르딘·반·비틀리스, 여행유의(1단계) 2·3단계 및 특별여행주의보 지정 지역을 제외한 지역. 이스탄불은 이 지명들에 없어 1단계 구간에 해당한다.": {
+   "en": "Alert levels in Türkiye differ by region. Header of MOFA 0404.go.kr (2026-12-10 checked directly): Departure Recommended (Level 3): Bingol, Batman, Siirt, Sirnak, Hakkari and within 10 km of the Syrian border; Travel Restraint (Level 2): Gaziantep, Sanliurfa, Tunceli, Elazig, Diyarbakir, Mardin, Van and Bitlis; Travel Caution (Level 1): areas other than the Level 2 and 3 areas and the areas designated under a Special Travel Advisory. Istanbul is not among these names, so it falls under the Level 1 tier.",
+   "zh": "土耳其的警报级别因地区而异。外交部0404.go.kr标题栏（2026-12-10 已直接核对）：出国劝告（3级）：宾格尔、巴特曼、锡尔特、什尔纳克、哈卡里以及叙利亚边境10公里以内；旅行自制（2级）：加济安泰普、尚勒乌尔法、通杰利、埃拉泽、迪亚巴克尔、马尔丁、凡城和比特利斯；旅行留意（1级）：2级、3级及特别旅行注意报指定地区以外的地区。伊斯坦布尔不在这些地名之中，属于1级一档。"
+  },
+  "2026-03-12 동남부 일부에 특별여행주의보가 내려졌고 0404.go.kr 목록에 2026-09-07자 해제 공지가 있다(본문 직접 확인 못함). 2026-12-10 0404 헤더에는 특별여행주의보 지정 지역이 표시되지 않는다. 시리아·이라크·이란 접경 지역은 일정에 넣지 않는다.": {
+   "en": "A Special Travel Advisory was issued for part of the southeast on 2026-03-12, and a release notice dated 2026-09-07 is in the 0404.go.kr list (the text was not checked directly). On 2026-12-10, no area designated under a Special Travel Advisory is shown in the 0404 header. Do not put areas near the Syrian, Iraqi and Iranian borders in the itinerary.",
+   "zh": "2026-03-12对东南部部分地区发布了特别旅行注意报，0404.go.kr列表中有2026-09-07的解除公告（正文未直接核对）。2026-12-10，0404标题栏中没有显示特别旅行注意报指定地区。不要把靠近叙利亚、伊拉克和伊朗边境的地区排进行程。"
+  },
+  "외교부 0404 튀르키예 페이지 헤더(경보 단계별 지역)는 2026-12-10에 직접 열어 확인했다. 헤더 아래 본문과 주터키 대사관·총영사관 공지 원문은 접속이 막혀 직접 못 읽었고, 2026-09-07 해제 공지의 본문은 확인하지 못했다.": {
+   "en": "The header of the MOFA 0404 Türkiye page (areas by alert level) was opened directly on 2026-12-10. The text below the header and the original notices of the Korean Embassy and Consulates General in Türkiye were blocked and could not be read directly, and the text of the 2026-09-07 release notice was not confirmed.",
+   "zh": "外交部0404土耳其页面的标题栏（各警报级别对应的地区）已于2026-12-10直接打开确认。标题栏以下的正文和韩国驻土耳其大使馆、总领事馆的公告原文因无法访问而未能直接阅读，2026-09-07解除公告的正文未确认。"
+  },
+  "카파도키아·안탈리아: 2·3단계 지명에 없음, 여행유의 구간(2026-12-10 외교부 확인)": {
+   "en": "Cappadocia and Antalya: not among the Level 2 and 3 names, Travel Caution tier (checked on MOFA 2026-12-10)",
+   "zh": "卡帕多奇亚和安塔利亚：不在2级、3级地名中，属于旅行留意一档（2026-12-10 已核对外交部）"
+  },
+  "외교부 경보: 카파도키아·안탈리아는 2·3단계 지명에 없다(2026-12-10 확인)": {
+   "en": "MOFA alert: Cappadocia and Antalya are not among the Level 2 and 3 names (checked 2026-12-10)",
+   "zh": "外交部警报：卡帕多奇亚和安塔利亚不在2级、3级地名中（2026-12-10 已核对）"
+  },
+  "외교부 해외안전여행(0404) 튀르키예 페이지 헤더(2026-12-10 직접 확인): 출국권고(3단계) 빙괼·바트만·시이르트·시르나크·하카리와 시리아 국경 10km 이내, 여행자제(2단계) 가지안테프·샨르우르파·툰젤리·엘라지즈·디야르바키르·마르딘·반·비틀리스, 여행유의(1단계) 2·3단계 및 특별여행주의보 지정 지역을 제외한 지역. 카파도키아(네브셰히르)와 안탈리아는 이 지명들에 없어 여행유의 구간에 해당한다. 출발 전 0404.go.kr에서 다시 본다.": {
+   "en": "Header of the Korean MOFA overseas travel safety (0404) page for Türkiye (2026-12-10 checked directly): Departure Recommended (Level 3): Bingol, Batman, Siirt, Sirnak, Hakkari and within 10 km of the Syrian border; Travel Restraint (Level 2): Gaziantep, Sanliurfa, Tunceli, Elazig, Diyarbakir, Mardin, Van and Bitlis; Travel Caution (Level 1): areas other than the Level 2 and 3 areas and the areas designated under a Special Travel Advisory. Cappadocia (Nevsehir) and Antalya are not among these names, so they fall under the Travel Caution tier. Check 0404.go.kr again before departure.",
+   "zh": "韩国外交部海外安全旅行（0404）土耳其页面标题栏（2026-12-10 已直接核对）：出国劝告（3级）：宾格尔、巴特曼、锡尔特、什尔纳克、哈卡里以及叙利亚边境10公里以内；旅行自制（2级）：加济安泰普、尚勒乌尔法、通杰利、埃拉泽、迪亚巴克尔、马尔丁、凡城和比特利斯；旅行留意（1级）：2级、3级及特别旅行注意报指定地区以外的地区。卡帕多奇亚（内夫谢希尔）和安塔利亚不在这些地名之中，属于旅行留意一档。出发前请在0404.go.kr再次确认。"
+  },
+  "외교부 여행경보: 터키는 지역별로 단계가 갈린다(0404.go.kr 헤더, 2026-12-10 직접 확인). 출국권고(3단계) 빙괼·바트만·시이르트·시르나크·하카리와 시리아 국경 10km 이내, 여행자제(2단계) 가지안테프·샨르우르파·툰젤리·엘라지즈·디야르바키르·마르딘·반·비틀리스, 여행유의(1단계) 2·3단계 및 특별여행주의보 지정 지역을 제외한 지역. 카파도키아와 안탈리아는 이 지명들에 없어 여행유의 구간에 해당한다. 출발 전 0404.go.kr 확인.": {
+   "en": "MOFA travel alert: levels in Türkiye differ by region (0404.go.kr header, 2026-12-10 checked directly). Departure Recommended (Level 3): Bingol, Batman, Siirt, Sirnak, Hakkari and within 10 km of the Syrian border; Travel Restraint (Level 2): Gaziantep, Sanliurfa, Tunceli, Elazig, Diyarbakir, Mardin, Van and Bitlis; Travel Caution (Level 1): areas other than the Level 2 and 3 areas and the areas designated under a Special Travel Advisory. Cappadocia and Antalya are not among these names, so they fall under the Travel Caution tier. Check 0404.go.kr before departure.",
+   "zh": "外交部旅行警报：土耳其的级别因地区而异（0404.go.kr标题栏，2026-12-10 已直接核对）。出国劝告（3级）：宾格尔、巴特曼、锡尔特、什尔纳克、哈卡里以及叙利亚边境10公里以内；旅行自制（2级）：加济安泰普、尚勒乌尔法、通杰利、埃拉泽、迪亚巴克尔、马尔丁、凡城和比特利斯；旅行留意（1级）：2级、3级及特别旅行注意报指定地区以外的地区。卡帕多奇亚和安塔利亚不在这些地名之中，属于旅行留意一档。出发前请查看0404.go.kr。"
+  },
+  "직항 여부(인천–카파도키아·안탈리아, 카파도키아–안탈리아 구간), 12월 스케줄·요금은 확인하지 못했다. 외교부 0404 튀르키예 페이지 헤더(경보 단계)는 2026-12-10에 직접 열어 확인했다.": {
+   "en": "Whether there are direct flights (Incheon to Cappadocia and Antalya, and the Cappadocia to Antalya leg) and December schedules and fares were not confirmed. The header (alert level) of the MOFA 0404 Türkiye page was opened directly on 2026-12-10.",
+   "zh": "直飞情况（仁川至卡帕多奇亚和安塔利亚，以及卡帕多奇亚至安塔利亚区间）和12月的航班时刻与票价未确认。外交部0404土耳其页面的标题栏（警报级别）已于2026-12-10直接打开确认。"
+  }
+ }
+}
