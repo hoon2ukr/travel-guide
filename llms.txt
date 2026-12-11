@@ -8,7 +8,7 @@
 
 - 언어: 한국어(원문), English, 简体中文 (화면 오른쪽 위 버튼으로 전환)
 - 출발지: 인천(ICN) 기준, 쿠알라룸푸르(KUL) 출발로 전환 가능
-- 기준일: 2026-12-08. 가격·운항·입국 규정은 변동되므로 예약 전 재확인이 필요하다.
+- 기준일: 2026-12-11. 가격·운항·입국 규정은 변동되므로 예약 전 재확인이 필요하다.
 - 직접 확인하지 못한 값은 "일반 상식", "자료 없음"으로 표시했다. 외교부 여행경보 단계는 챕터에서 직접 확인하지 못한 곳이 대부분이다.
 - 문의: hoon2u@naver.com
 - Honest Review Note: https://honestreviewnote.blogspot.com
@@ -130,7 +130,7 @@
 
 ## 여행 자료 · 디지털 상품 (Digital products)
 
-운영자(세훈)가 직접 만들고 Gumroad에서 판매하는 자료 8종. 모두 PDF + EPUB(커플 예산 플래너는 9탭 Excel 포함), 가격은 미국 달러. 표지·가격·구매 링크: https://hoon2ukr.github.io/travel-guide/travel-resources/
+운영자(세훈)가 직접 만들고 Gumroad에서 판매하는 자료 13종. 대부분 PDF + EPUB이고(커플 예산 플래너는 9탭 Excel 포함), 계산기·이주 가이드 상품은 아래에 형식을 적었습니다. 가격은 미국 달러. 표지·가격·구매 링크: https://hoon2ukr.github.io/travel-guide/travel-resources/
 
 - Travel & AI Starter Bundle — 4 guides, 121 pages, US$7.90: https://hooniverse67.gumroad.com/l/travel-ai-starter-bundle
 - Maldives Couple Travel Guide 2027 — 46 pages, US$4.90: https://hooniverse67.gumroad.com/l/maldives-couple-guide
@@ -140,3 +140,8 @@
 - 2026 Korea Travel Survival Kit — 24 pages, US$2.90: https://hooniverse67.gumroad.com/l/korea-travel-survival-kit
 - 2027 Couple Travel Budget Planner — 43 pages + 9-tab Excel, US$2.90: https://hooniverse67.gumroad.com/l/2027-couple-travel-budget-planner
 - Maafushi Maldives Budget Blueprint 2026 — 21 pages, free (pay what you want): https://hooniverse67.gumroad.com/l/maafushi-budget-blueprint
+- Kuala Lumpur: A Field Guide to the City 2026 — 49 pages, PDF, US$6.90: https://hooniverse67.gumroad.com/l/kuala-lumpur-field-guide-2026
+- Maldives on a Budget: Maafushi 5-Night Calculator — Excel, 5 sheets, US$4.90: https://hooniverse67.gumroad.com/l/maafushi-budget-calculator-2026
+- Malaysia Relocation Master Guide 2026 — 61 pages, PDF, US$14.00: https://hooniverse67.gumroad.com/l/malaysia-relocation-master-guide-2026
+- Malaysia Relocation + KL Field Guide Bundle — 2 PDFs + Excel, US$24.00 (list US$25.80): https://hooniverse67.gumroad.com/l/malaysia-relocation-kl-field-guide-bundle
+- The Two-City Starter Pack: KL Guide + Maafushi Calculator — PDF 49 pages + Excel, US$9.90: https://hooniverse67.gumroad.com/l/kl-maafushi-travel-bundle-2026
