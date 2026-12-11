@@ -132,7 +132,7 @@ def main():
         rel = l[len(base):]
         t = ROOT + "/" + rel + ("index.html" if rel.endswith("/") or rel == "" else "")
         if not os.path.exists(t): D.append(("sitemap url without page", l))
-    have = {os.path.relpath(p, ROOT).replace("\\", "/")[:-10] for p in pages}
+    have = {os.path.relpath(p, ROOT).replace("\\", "/")[:-10].rstrip("/") for p in pages}
     for h in sorted(have):
         u = base + (h + "/" if h else "")
         if h and u not in locs: D.append(("page missing from sitemap", u))

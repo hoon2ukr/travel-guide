@@ -1,0 +1,10 @@
+{
+ "_note": "Phase 2: 비교표 주석 번역 추가(기존에 en/zh 키 없음)",
+ "edits": [],
+ "tr": {
+  "예산은 항공을 뺀 2인 추정 범위(USD)입니다. 하한은 가성비 등급 하한, 상한은 중급 등급 상한이며 고급은 포함하지 않습니다. 박수는 각 여행지 비용 예시에 적힌 값입니다(대부분 4박). 환율은 2026-11-27 원/달러 1,338원 기준입니다. 외교부 경보 배지는 2026-12-10에 0404.go.kr 국가 페이지를 직접 읽은 값이며(표의 셀에는 날짜를 적지 않았습니다. 한국·괌·사이판 제외), 경보는 수시로 바뀌므로 출발 전": {
+   "en": "Budgets are estimated ranges in USD for 2 people, flights excluded. The low end is the budget-tier low and the high end is the mid-range high; luxury is not included. Nights are the figure given in each destination's cost example (mostly 4 nights). The exchange rate is KRW 1,338 per USD as of 2026-11-27. Travel-advisory badges were read directly from the country pages at 0404.go.kr on 2026-12-10 (dates are not shown in the table cells; Korea, Guam and Saipan excluded). Advisories change often, so recheck at",
+   "zh": "预算为不含机票的2人估算区间（美元）。下限为经济档下限，上限为中档上限，不含高档。晚数以各目的地费用示例中标注的数字为准（多为4晚）。汇率按2026-11-27的1美元兑1,338韩元计算。旅行警报标识是2026-12-10在0404.go.kr各国页面直接读取的结果（表格单元格中未标注日期；不含韩国、关岛、塞班）。警报变动频繁，出发前请在以下网站再次确认："
+  }
+ }
+}
