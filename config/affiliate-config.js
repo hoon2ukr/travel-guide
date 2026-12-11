@@ -39,7 +39,7 @@
   var REL_SPONSORED = 'sponsored nofollow noopener noreferrer';
 
   var config = {
-    updated: '2026-12-08',
+    updated: '2026-12-11',
     disclosurePath: 'affiliate-disclosure/',
 
     providers: {
@@ -59,9 +59,14 @@
         plainUrl: 'https://www.trip.com/'
       },
       klook: {
-        label: 'Klook', kind: 'affiliate', enabled: false,
-        id: '', param: 'aid', extraParams: {}, linkTemplate: '',
+        label: 'Klook', kind: 'affiliate', enabled: true,
+        id: '147123', param: 'aid', extraParams: {}, linkTemplate: '',
         plainUrl: 'https://www.klook.com/'
+      },
+      amazon: {
+        label: 'Amazon', kind: 'affiliate', enabled: true,
+        id: 'honestrev0303-20', param: 'tag', extraParams: {}, linkTemplate: '',
+        plainUrl: 'https://www.amazon.com/'
       },
       airalo: {
         label: 'Airalo', kind: 'affiliate', enabled: false,
@@ -113,12 +118,62 @@
       },
       {
         id: 'maafushi-budget',
-        title: 'Maafushi Budget Blueprint',
+        title: 'Maafushi Maldives Budget Blueprint 2026',
         price: 0, priceLabel: '$0+', url: 'https://hooniverse67.gumroad.com/l/maafushi-budget-blueprint',
         desc: {
           ko: '몰디브 로컬 섬 마푸시의 예산 여행 청사진입니다. 가격은 $0부터이며 낼 금액을 직접 정합니다(Gumroad 방식).',
           en: 'A budget-travel blueprint for Maafushi, a Maldivian local island. The price starts at $0 and you choose what to pay (Gumroad pay-what-you-want).',
           zh: '马尔代夫当地岛屿马富希的预算旅行蓝图。价格$0起，付款金额由您自行决定（Gumroad自选价格）。'
+        }
+      },
+      {
+        id: 'kuala-lumpur-field-guide-2026',
+        title: 'Kuala Lumpur: A Field Guide to the City 2026',
+        price: 6.9, priceLabel: '$6.90', url: 'https://hooniverse67.gumroad.com/l/kuala-lumpur-field-guide-2026',
+        desc: {
+          ko: '쿠알라룸푸르 시내 가이드 49쪽. 공항에서 시내까지 네 가지 방법, 네 개 지구 비교, 한 달 살기 동선, 먹거리 해설.',
+          en: 'A 49-page field guide to Kuala Lumpur: four ways in from KLIA, four districts compared, a one-month plan and a menu decoder.',
+          zh: '49页的吉隆坡市区指南。从机场进城的四种方式、四个街区对比、一个月居住路线与美食解说。'
+        }
+      },
+      {
+        id: 'maafushi-budget-calculator-2026',
+        title: 'Maldives on a Budget: Maafushi 5-Night Calculator',
+        price: 4.9, priceLabel: '$4.90', url: 'https://hooniverse67.gumroad.com/l/maafushi-budget-calculator-2026',
+        desc: {
+          ko: '엑셀 5시트 계산기. 서비스료 10%와 GST 17%, 그린택스, 스피드보트, 데이패스, 투어를 USD·KRW·MYR·MVR로 계산합니다.',
+          en: 'A five-sheet Excel workbook: the 10% service charge and 17% GST, green tax, speedboat, day passes and tours, in USD, KRW, MYR and MVR.',
+          zh: 'Excel五表计算器：10%服务费与17%GST、绿色税、快艇、日票与行程，按USD·KRW·MYR·MVR换算。'
+        }
+      },
+      {
+        id: 'malaysia-relocation-master-guide-2026',
+        title: 'Malaysia Relocation Master Guide 2026',
+        price: 14.0, priceLabel: '$14.00', url: 'https://hooniverse67.gumroad.com/l/malaysia-relocation-master-guide-2026',
+        desc: {
+          ko: '말레이시아 이주 가이드 61쪽. MM2H·PVIP·취업비자, KL 다섯 지구 월세, 임대·매매, 학교, 병원, 생활비까지 2026년 수치로 정리했습니다.',
+          en: 'A 61-page relocation guide: MM2H, PVIP and work passes, five KL districts by rent, renting and buying, schools, hospitals and real monthly budgets, on 2026 figures.',
+          zh: '61页的马来西亚移居指南：MM2H、PVIP与工作签证、吉隆坡五个街区租金、租买、学校、医院与生活费用，全部按2026年数据整理。'
+        }
+      },
+      {
+        id: 'malaysia-relocation-kl-bundle',
+        title: 'Malaysia Relocation + KL Field Guide Bundle',
+        price: 24.0, priceLabel: '$24.00', url: 'https://hooniverse67.gumroad.com/l/malaysia-relocation-kl-field-guide-bundle',
+        desc: {
+          ko: '이주 가이드 61쪽과 KL 시내 가이드 49쪽, 마푸시 계산기를 한 번에. 따로 사는 것보다 쌉니다.',
+          en: 'The 61-page relocation guide, the 49-page KL field guide and the Maafushi calculator in one download, cheaper than buying them separately.',
+          zh: '61页移居指南、49页吉隆坡市区指南与马富希计算器一次下载，比单买更便宜。'
+        }
+      },
+      {
+        id: 'kl-maafushi-travel-bundle',
+        title: 'The Two-City Starter Pack: KL Guide + Maafushi Calculator',
+        price: 9.9, priceLabel: '$9.90', url: 'https://hooniverse67.gumroad.com/l/kl-maafushi-travel-bundle-2026',
+        desc: {
+          ko: '쿠알라룸푸르 일주일과 몰디브 로컬 섬 5박을 함께 준비하는 묶음. 시내 가이드와 예산 계산기.',
+          en: 'For a week in Kuala Lumpur followed by five nights on a Maldivian local island: the city guide and the budget calculator together.',
+          zh: '为吉隆坡一周加马尔代夫本地岛5晚准备：市区指南与预算计算器组合。'
         }
       }
     ]
