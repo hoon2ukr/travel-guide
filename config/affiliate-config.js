@@ -4,10 +4,11 @@
  * 이 파일 하나로 제휴 사업자 6곳(Agoda, Booking.com, Trip.com, Klook, Airalo, Holafly)과
  * 자체 디지털 상품 판매처(Gumroad)를 관리한다. 사이트 코드는 이 파일의 값만 읽는다.
  *
- * ── 기본 상태: 전부 꺼짐 ────────────────────────────────────────────────
- *  - 모든 사업자는 enabled:false 다. 이 상태에서는 어떤 링크에도 제휴 ID가 붙지 않고,
- *    사이트는 일반 안내 링크(제휴 아님)만 낸다. Gumroad 상품은 꺼져 있으면 "Coming Soon"만 보인다.
- *    (2026-12-08: Gumroad 자체 상품 4종 공개 완료 → providers.gumroad.enabled:true, 상품 url 입력)
+ * ── 현재 상태 (2026-12-11) ──────────────────────────────────────────────
+ *  - Klook(enabled:true, aid 147123)과 Amazon(enabled:true, tag honestrev0303-20)만 켜져 있다.
+ *    나머지 사업자(Booking·Agoda·Trip.com·Airalo·Holafly)는 꺼져 있어 일반 링크로 나간다
+ *    (Trip.com은 심사 중, Involve Asia는 거절).
+ *  - Gumroad(자체 상품 13종)는 providers.gumroad.enabled:true 이고 상품 url 이 공개 주소다.
  *
  * ── 제휴를 켜는 순서 (사업자별) ─────────────────────────────────────────
  *  1) 해당 제휴 프로그램에 가입하고 "승인" 메일/화면을 확인한다. 승인 전에는 켜지 않는다.
@@ -87,13 +88,43 @@
     /* Gumroad 자체 상품(2026-12-08 공개 완료). url 이 비어 있으면 Coming Soon. priceLabel 은 표시용 가격. */
     products: [
       {
+        id: 'travel-ai-starter-bundle',
+        title: 'Travel & AI Starter Bundle',
+        price: 7.9, priceLabel: '$7.90', url: 'https://hooniverse67.gumroad.com/l/travel-ai-starter-bundle',
+        desc: {
+          ko: '네 권을 한 값에: 실비 영수증이 붙은 몰디브, 예산형 마푸시, 앱 때문에 헤매지 않는 한국, AI 프롬프트 50개. 원하는 형식으로 받습니다.',
+          en: 'Four guides for one price: the Maldives with real receipts, Maafushi on a budget, Korea without the app confusion, and fifty AI prompts.',
+          zh: '四本指南一份价钱：附实付票据的马尔代夫、预算版马富希、不再被应用困扰的韩国，以及50条AI提示词。'
+        }
+      },
+      {
         id: 'maldives-couple-2027',
         title: 'Maldives Couple Travel Guide 2027',
         price: 4.9, priceLabel: '$4.90', url: 'https://hooniverse67.gumroad.com/l/maldives-couple-guide',
         desc: {
-          ko: '커플 여행자를 위한 몰디브 여행 가이드 2027년판입니다.',
-          en: 'A Maldives travel guide for couples, 2027 edition.',
-          zh: '面向情侣的马尔代夫旅行指南2027年版。'
+          ko: '2인 5박을 약 US$1,600에: 로컬 섬 숙소, 리조트 데이패스, 피해야 할 방 번호, 영수증 그대로.',
+          en: 'Five nights of Maldives for two at about US$1,600 — local-island rooms, resort day passes, room numbers to avoid and every receipt kept.',
+          zh: '两人五晚马尔代夫约1,600美元——本地岛住宿、度假村日票、要避开的房号与全部实付票据。'
+        }
+      },
+      {
+        id: 'kuala-lumpur-arrival-kit-2027',
+        title: 'Kuala Lumpur Arrival Kit 2027',
+        price: 4.9, priceLabel: '$4.90', url: 'https://hooniverse67.gumroad.com/l/kuala-lumpur-arrival-kit-2027',
+        desc: {
+          ko: 'KL 이주 첫 90일: 비자별 자본금 비교, 지역별 월세, 3.5개월 보증금, 외국인 요금표. 링깃 기준.',
+          en: 'The first 90 days of moving to KL: visas compared by capital locked, district rents, the 3.5-month deposit and the foreigner price list.',
+          zh: '移居吉隆坡的前90天：按资金门槛比较签证、区域租金、3.5个月押金与外国人价目。'
+        }
+      },
+      {
+        id: 'claude-code-weekend-kit',
+        title: 'Claude Code Weekend Kit 2027',
+        price: 3.9, priceLabel: '$3.90', url: 'https://hooniverse67.gumroad.com/l/claude-code-weekend-kit',
+        desc: {
+          ko: '주말 이틀, 9시간, 파일 5개로 진짜 웹사이트 하나. 코드 없이 Cloudflare Pages에 무료로 올리고 일요일 밤 폰으로 엽니다.',
+          en: 'One real website in one weekend, without learning to code: nine hours, five files, published free on Cloudflare Pages.',
+          zh: '一个周末做出一个真实网站，无需学编程：九小时、五个文件，免费发布到Cloudflare Pages。'
         }
       },
       {
@@ -101,9 +132,9 @@
         title: '50 Copy-Paste AI Prompts',
         price: 3.9, priceLabel: '$3.90', url: 'https://hooniverse67.gumroad.com/l/ai-prompts-50',
         desc: {
-          ko: '복사해서 바로 붙여 쓰는 AI 프롬프트 50개 모음입니다.',
-          en: 'A set of 50 AI prompts you can copy and paste as they are.',
-          zh: '50条可直接复制粘贴使用的AI提示词合集。'
+          ko: '그대로 보낼 수 있는 결과를 만드는 프롬프트 50개. 상황과 요령을 붙였고, 6가지 워크플로와 2026 모델 가이드도 함께.',
+          en: 'Fifty prompts that produce work you can send, each with the situation and a pro tip, plus six multi-step workflows.',
+          zh: '50条能直接产出可用成果的提示词，附适用场景与高手提示，另有6个多步工作流。'
         }
       },
       {
@@ -111,9 +142,19 @@
         title: '2026 Korea Travel Survival Kit',
         price: 2.9, priceLabel: '$2.90', url: 'https://hooniverse67.gumroad.com/l/korea-travel-survival-kit',
         desc: {
-          ko: '2026년 한국 여행을 위한 생존 키트입니다.',
-          en: 'A 2026 survival kit for travel in Korea.',
-          zh: '2026年韩国旅行生存指南。'
+          ko: '한국 첫 여행에 필요한 다섯 앱, 교통카드, 식당 규칙, 30문장. 도착하는 순서 그대로 정리했습니다.',
+          en: 'The five apps to install before you land, the transit card, restaurant rules and thirty phrases — in the order you need them.',
+          zh: '落地前必装的五个应用、交通卡、餐厅规矩与30句实用语——按需要的顺序排列。'
+        }
+      },
+      {
+        id: 'couple-budget-2027',
+        title: '2027 Couple Travel Budget Planner',
+        price: 2.9, priceLabel: '$2.90', url: 'https://hooniverse67.gumroad.com/l/2027-couple-travel-budget-planner',
+        desc: {
+          ko: '8개국 숨은 호텔 세금과 12개 예산 항목, 한 번의 이체로 끝나는 커플 정산, 엑셀·구글시트·Numbers에서 작동하는 9탭 계산기.',
+          en: 'Eight countries of hidden hotel taxes, twelve budget lines, a couple split that ends in one transfer, and a nine-tab calculator.',
+          zh: '八国的酒店隐藏税费、十二条预算线、收尾只需一次转账的情侣分摊，以及九标签计算器。'
         }
       },
       {
@@ -121,9 +162,9 @@
         title: 'Maafushi Maldives Budget Blueprint 2026',
         price: 0, priceLabel: '$0+', url: 'https://hooniverse67.gumroad.com/l/maafushi-budget-blueprint',
         desc: {
-          ko: '몰디브 로컬 섬 마푸시의 예산 여행 청사진입니다. 가격은 $0부터이며 낼 금액을 직접 정합니다(Gumroad 방식).',
-          en: 'A budget-travel blueprint for Maafushi, a Maldivian local island. The price starts at $0 and you choose what to pay (Gumroad pay-what-you-want).',
-          zh: '马尔代夫当地岛屿马富希的预算旅行蓝图。价格$0起，付款金额由您自行决定（Gumroad自选价格）。'
+          ko: '몰디브 예산판 요약본: 두 개의 몰디브 가격표, 4단계 플레이북, 데이패스 비교, 그리고 모든 계산서가 28.7% 더 붙는 이유.',
+          en: 'The short version of the Maldives on a budget: the two-Maldives price table, the four-step playbook, the day-pass comparison.',
+          zh: '预算版马尔代夫精简读本：两种马尔代夫价格表、四步打法、日票对比。'
         }
       },
       {
@@ -131,9 +172,9 @@
         title: 'Kuala Lumpur: A Field Guide to the City 2026',
         price: 6.9, priceLabel: '$6.90', url: 'https://hooniverse67.gumroad.com/l/kuala-lumpur-field-guide-2026',
         desc: {
-          ko: '쿠알라룸푸르 시내 가이드 49쪽. 공항에서 시내까지 네 가지 방법, 네 개 지구 비교, 한 달 살기 동선, 먹거리 해설.',
-          en: 'A 49-page field guide to Kuala Lumpur: four ways in from KLIA, four districts compared, a one-month plan and a menu decoder.',
-          zh: '49页的吉隆坡市区指南。从机场进城的四种方式、四个街区对比、一个月居住路线与美食解说。'
+          ko: '쿠알라룸푸르 49쪽 시내 가이드. 공항에서 시내까지 네 가지 방법의 문 앞 기준 요금, 네 개 지구 비교, 한 달 살기 동선, 먹거리 해설.',
+          en: 'A 49-page field guide to Kuala Lumpur: four ways in from KLIA priced door to door, four districts compared, a one-month plan.',
+          zh: '49页的吉隆坡市区指南。从机场进城的四种方式（门到门价格）、四个街区对比、一个月居住路线。'
         }
       },
       {
@@ -141,9 +182,9 @@
         title: 'Maldives on a Budget: Maafushi 5-Night Calculator',
         price: 4.9, priceLabel: '$4.90', url: 'https://hooniverse67.gumroad.com/l/maafushi-budget-calculator-2026',
         desc: {
-          ko: '엑셀 5시트 계산기. 서비스료 10%와 GST 17%, 그린택스, 스피드보트, 데이패스, 투어를 USD·KRW·MYR·MVR로 계산합니다.',
-          en: 'A five-sheet Excel workbook: the 10% service charge and 17% GST, green tax, speedboat, day passes and tours, in USD, KRW, MYR and MVR.',
-          zh: 'Excel五表计算器：10%服务费与17%GST、绿色税、快艇、日票与行程，按USD·KRW·MYR·MVR换算。'
+          ko: '몰디브 예산을 계산하는 엑셀 5시트. 서비스료 10%와 GST 17%, 그린택스, 스피드보트, 데이패스, 투어를 USD·KRW·MYR·MVR 네 통화로.',
+          en: 'A five-sheet Excel workbook: the 10% service charge and 17% GST, green tax, speedboat, day passes and tours, in four currencies.',
+          zh: 'Excel五个工作表：10%服务费与17%GST、绿色税、快艇、日票与行程，支持四种货币。'
         }
       },
       {
@@ -151,9 +192,9 @@
         title: 'Malaysia Relocation Master Guide 2026',
         price: 14.0, priceLabel: '$14.00', url: 'https://hooniverse67.gumroad.com/l/malaysia-relocation-master-guide-2026',
         desc: {
-          ko: '말레이시아 이주 가이드 61쪽. MM2H·PVIP·취업비자, KL 다섯 지구 월세, 임대·매매, 학교, 병원, 생활비까지 2026년 수치로 정리했습니다.',
-          en: 'A 61-page relocation guide: MM2H, PVIP and work passes, five KL districts by rent, renting and buying, schools, hospitals and real monthly budgets, on 2026 figures.',
-          zh: '61页的马来西亚移居指南：MM2H、PVIP与工作签证、吉隆坡五个街区租金、租买、学校、医院与生活费用，全部按2026年数据整理。'
+          ko: '말레이시아 이주 61쪽. MM2H·PVIP·취업비자 조건과 비용, KL 다섯 지구 월세, 임대·매매, 학교·병원, 실제 생활비를 2026년 수치로.',
+          en: 'A 61-page relocation guide: MM2H, PVIP and work passes with 2026 costs, five KL districts by rent, renting and buying, schools, hospitals.',
+          zh: '61页的马来西亚移居指南：MM2H、PVIP与工作签证的2026年条件与费用、五个街区租金、学校、医院与生活费用。'
         }
       },
       {
@@ -161,9 +202,9 @@
         title: 'Malaysia Relocation + KL Field Guide Bundle',
         price: 24.0, priceLabel: '$24.00', url: 'https://hooniverse67.gumroad.com/l/malaysia-relocation-kl-field-guide-bundle',
         desc: {
-          ko: '이주 가이드 61쪽과 KL 시내 가이드 49쪽, 마푸시 계산기를 한 번에. 따로 사는 것보다 쌉니다.',
-          en: 'The 61-page relocation guide, the 49-page KL field guide and the Maafushi calculator in one download, cheaper than buying them separately.',
-          zh: '61页移居指南、49页吉隆坡市区指南与马富希计算器一次下载，比单买更便宜。'
+          ko: '이주 가이드 61쪽과 KL 시내 가이드 49쪽, 마푸시 계산기를 한 번에. 따로 사는 것보다 쌉니다(정가 $25.80).',
+          en: 'The 61-page relocation guide, the 49-page KL field guide and the Maafushi calculator in one download (list US$25.80).',
+          zh: '61页移居指南、49页吉隆坡市区指南与马富希计算器一次下载（原价US$25.80）。'
         }
       },
       {
@@ -171,8 +212,8 @@
         title: 'The Two-City Starter Pack: KL Guide + Maafushi Calculator',
         price: 9.9, priceLabel: '$9.90', url: 'https://hooniverse67.gumroad.com/l/kl-maafushi-travel-bundle-2026',
         desc: {
-          ko: '쿠알라룸푸르 일주일과 몰디브 로컬 섬 5박을 함께 준비하는 묶음. 시내 가이드와 예산 계산기.',
-          en: 'For a week in Kuala Lumpur followed by five nights on a Maldivian local island: the city guide and the budget calculator together.',
+          ko: '쿠알라룸푸르 일주일과 몰디브 로컬 섬 5박을 함께 준비하는 묶음. 시내 가이드 49쪽과 예산 계산기.',
+          en: 'For a week in Kuala Lumpur followed by five nights on a Maldivian local island: the city guide and the budget calculator.',
           zh: '为吉隆坡一周加马尔代夫本地岛5晚准备：市区指南与预算计算器组合。'
         }
       }
