@@ -1189,6 +1189,14 @@ input[type=checkbox]{width:16px;height:16px}
 .simcard a.sn:hover{color:var(--brand)}
 .simcard p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.5}
 .simcard .mini{justify-self:start}
+/* ===== Phase 2: 쿠알라룸푸르(KUL) 출발 보기 일관성 ===== */
+.kulflight{margin:0 0 14px;padding:12px 16px;border:1.5px solid var(--brand);border-radius:10px;background:color-mix(in srgb,var(--brand) 7%,var(--panel))}
+.kulflight b{font-family:var(--display)}
+.kulflight p{margin:4px 0 0;font-size:14px;line-height:1.55}
+.kulflight .kf-list{margin:6px 0 0;padding-left:18px;font-size:13.5px}
+.icnb{display:inline-block;margin-right:6px;padding:0 7px;border-radius:5px;background:var(--warn-soft);color:var(--warn);font-size:11.5px;font-weight:700;line-height:1.7;vertical-align:1px;white-space:nowrap}
+.kulban{margin:0 0 16px}
+.kulban ul{margin:6px 0 0;padding-left:18px;font-size:13.5px}
 </style>
 </head>
 <body data-c="home">
@@ -1413,6 +1421,7 @@ function applyLang(root){
   [].slice.call(root.querySelectorAll('option')).forEach(function(o){
     if(hasHan(o.textContent)){var t=D[h53(o.textContent.trim())];if(t!==undefined)o.textContent=t}
   });
+  if(typeof kulSwapDOM==='function')kulSwapDOM(root);
 }
 /* 언어 전환 */
 function setLang(l){
@@ -1892,6 +1901,42 @@ document.addEventListener('click',function(e){
   var sm=e.target.closest&&e.target.closest('.simcard [data-cmp]');
   if(sm)setTimeout(function(){if(CMPSEL.indexOf(sm.getAttribute('data-cmp'))>=0&&CMPSEL.indexOf(CUR)<0&&CUR!=='home'){/* 현재 여행지를 같이 담아 바로 2곳 비교가 되게 한다 */if(CMPSEL.length<3){CMPSEL.push(CUR);saveCmp()}}},0);
 },true);
+/* ===================== Phase 2: KUL 출발 보기 ===================== */
+/* 원칙: 새 사실을 만들지 않는다.
+   1) '인천 출발'처럼 항공 사실이 없는 단순 이동 문구만 KUL 용어로 바꾼다.
+   2) 항공편·시각표·편수 같은 사실이 있는 문장은 그대로 두고 '[인천 기준]' 표시를 붙인다.
+   3) 핵심 요약 첫 항목(항공 요약) 위에 KUL 자료(KUL[id].fly·routes·notes)로 만든 상자를 둔다. */
+var ICN_FACT=/대한항공|아시아나|제주항공|진에어|티웨이|에어서울|이스타|에어부산|에어프레미아|[A-Z]{2}\d{2,4}|직항|경유|\d{1,2}:\d{2}|주 \d+편|하루 약|비행시간|항공권|\bT[12]\b|야간 출발|김포/;
+var ICN_WORD=/인천|김포|ICN\b|GMP\b|KTX|인천공항/;
+function kulMode(){return ORIGIN==='KUL'}
+function kulRich(t){
+  if(typeof t!=='string')return rich(t);
+  if(!kulMode()||!ICN_WORD.test(t)||ICN_FACT.test(t))return rich(t);
+  /* 번역을 먼저 하고, 번역된 글에서 출발지 낱말만 바꾼다(새 한글 문장을 만들지 않아 en/zh 사전과 어긋나지 않는다) */
+  var narrow=/인천(\s?(저녁|오전|오후|야간|새벽))?\s?(출발|발)|인천에서 |인천 귀국|인천으로 /;
+  var rest=t.replace(new RegExp(narrow.source,'g'),'');
+  if(!narrow.test(t)||/인천|김포/.test(rest))return rich(t);
+  var o=rich(t);
+  if(LANG==='en')return '<span data-kulswap="en">'+o.replace(/Incheon/g,'Kuala Lumpur')+'</span>';
+  if(LANG==='zh')return '<span data-kulswap="zh">'+o.replace(/仁川/g,'吉隆坡')+'</span>';
+  return o.replace(/인천/g,'쿠알라룸푸르');
+}
+/* 사전이 늦게 로드되면 한국어 상태로 그려진 뒤 번역된다. 번역이 끝난 다음 출발지 낱말을 한 번 더 바꾼다 */
+function kulSwapDOM(root){
+  [].slice.call((root||document).querySelectorAll('[data-kulswap]')).forEach(function(e){
+    var zh=e.getAttribute('data-kulswap')==='zh',re=zh?/仁川/g:/Incheon/g,to=zh?'吉隆坡':'Kuala Lumpur';
+    var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n,l=[];while((n=w.nextNode()))l.push(n);
+    l.forEach(function(t){t.nodeValue=t.nodeValue.replace(re,to)});
+  });
+}
+function icnTag(t){return (kulMode()&&typeof t==='string'&&ICN_WORD.test(t)&&ICN_FACT.test(t))?'<span class="icnb" data-notr="1">'+L3('인천 기준','ICN basis','以仁川为准')+'</span>':''}
+function kulFlightBox(c){
+  if(!kulMode())return '';
+  var k=kulOf(c.id);if(!k)return '';
+  var rows=A(k.routes).slice(0,3).map(function(r){return '<li>'+esc(T(r[0]))+' — '+esc(T(r[2]||''))+'</li>'}).join('');
+  var note=A(k.notes)[0];
+  return '<div class="kulflight" data-kul="1"><b>'+L3('쿠알라룸푸르(KUL) 출발 기준 항공','Flights from Kuala Lumpur (KUL)','吉隆坡（KUL）出发的航班')+'</b><p>'+esc(k.fly||'')+'</p>'+(rows?'<ul class="kf-list">'+rows+'</ul>':'')+(note?'<p>'+esc(note)+'</p>':'')+'<p class="note" style="margin:6px 0 0">'+L3('아래 핵심 요약의 항공 문장은 인천 출발 기준입니다. 이 상자가 쿠알라룸푸르 출발 기준입니다.','The flight lines in the key points below are for Incheon departures. This box is for Kuala Lumpur.','下方要点中的航班说明以仁川出发为准，本框为吉隆坡出发。')+'</p></div>';
+}
 /* ---------- 비교 담기(최대 3곳) ---------- */
 var CMPK='trip-compare-2026',CMPSEL=[];
 try{var _cs=JSON.parse(localStorage.getItem(CMPK)||'[]');if(Array.isArray(_cs))CMPSEL=_cs.filter(function(i){return typeof i==='string'}).slice(0,3)}catch(e){CMPSEL=[]}
@@ -2663,7 +2708,9 @@ function head(c,cv){
 /* ---------- 섹션들 ---------- */
 function sKey(c){
   if(!A(c.key).length)return '';
-  return sec('s0',0,'핵심 요약',lead('s0')+'<ol class="key">'+c.key.map(function(k){return typeof k==='string'?'<li>'+rich(k)+'</li>':'<li><b>'+rich(k.b)+'</b>'+rich(k.t)+'</li>'}).join('')+'</ol>');
+  return sec('s0',0,'핵심 요약',lead('s0')+kulFlightBox(c)+'<ol class="key">'+c.key.map(function(k,i){
+    if(typeof k==='string')return '<li>'+icnTag(k)+kulRich(k)+'</li>';
+    return '<li>'+icnTag(k.b+' '+k.t)+'<b>'+kulRich(k.b)+'</b>'+kulRich(k.t)+'</li>'}).join('')+'</ol>');
 }
 function sStyles(c){
   if(!c.styles)return '';
@@ -2852,9 +2899,9 @@ function sTips(c){
 }
 function sPlan(c){
   var it=c.itinerary;if(!it)return '';
-  var h=(it.lead?'<p class="lead">'+rich(it.lead)+'</p>':'');
+  var h=(it.lead?'<p class="lead">'+kulRich(it.lead)+'</p>':'');
   h+='<div class="grid g2">'+A(it.plans).map(function(p){
-    return '<div class="card"><span class="tag">'+esc(p.tag)+'</span>'+(p.tag2?'<span class="tag s">'+esc(p.tag2)+'</span>':'')+'<h3 class="ch">'+esc(p.h)+'</h3><dl class="kv">'+A(p.days).map(function(d){return '<dt>'+esc(d[0])+'</dt><dd>'+rich(d[1])+'</dd>'}).join('')+'</dl></div>';
+    return '<div class="card"><span class="tag">'+esc(p.tag)+'</span>'+(p.tag2?'<span class="tag s">'+esc(p.tag2)+'</span>':'')+'<h3 class="ch">'+esc(p.h)+'</h3><dl class="kv">'+A(p.days).map(function(d){return '<dt>'+esc(d[0])+'</dt><dd>'+icnTag(d[1])+kulRich(d[1])+'</dd>'}).join('')+'</dl></div>';
   }).join('')+'</div>';
   if(A(it.extras).length)h+='<div class="grid g3" style="margin-top:12px">'+it.extras.map(cardList).join('')+'</div>';
   return sec('s12',12,'모범 일정 예시',h);
@@ -2945,7 +2992,7 @@ function renderChapter(id){
   var fns=[sKey,sStyles,sMap,sAreas,sHotels,sTransport,sCost,sTours,sFood,sSocial,sSeason,sTips,sPlan,sCheck,sSources];
   var secs=fns.slice(0,2).map(function(f){return f(c)}).join('');
   CH_REST={id:id,fns:fns.slice(2)};
-  var kb=ORIGIN==='KUL'?'<p class="kulban"><b>쿠알라룸푸르 출발 보기</b> 항공·입국·이동 정보만 바꿨습니다. 핵심 요약, 비용, 일정의 문장 일부는 인천 출발 기준으로 쓰여 있습니다.</p>':'';
+  var kb=ORIGIN==='KUL'?'<div class="callout kulban"><b>'+L3('쿠알라룸푸르 출발 보기','Kuala Lumpur departure view','吉隆坡出发视图')+'</b><ul><li>'+L3('바뀐 것: 상단 항공 요약, 직항·비행시간, 항공 경로 표, 입국 조건, 단순 출발·귀국 문구','Changed: flight summary, nonstop/flight time, route table, entry rules, plain departure/return wording','已更改：航班摘要、直飞/飞行时间、航线表、入境条件、简单的出发/返程措辞')+'</li><li>'+L3('그대로인 것: 항공사·편명·시각이 적힌 문장은 인천 출발 기준이며 [인천 기준] 표시가 붙습니다. 비용 항목은 아직 인천 출발 기준일 수 있습니다.','Unchanged: sentences with airlines, flight numbers or times are Incheon-based and carry an [ICN basis] tag. Cost items may still be Incheon-based.','保持不变：含航空公司、航班号或时刻的句子以仁川出发为准，并标有[以仁川为准]。费用项目可能仍以仁川出发为准。')+'</li></ul></div>':'';
   return '<article class="chapter">'+head(c,cv)+affDestCTA(cv)+kb+'<nav class="mtoc" id="mtoc" aria-label="이 챕터의 목차"></nav>'+secs+'<div id="ch-rest" style="min-height:2400px"></div>'+similarHTML(cv)+
    (sameC.length?'<section class="related" aria-label="같은 나라의 다른 여행지"><h3>'+esc(T(cv.country))+L3(' 다른 여행지',' — more destinations',' 的其他目的地')+'</h3><div class="rel-row">'+sameC.map(function(x){return '<a class="rel" href="'+urlFor(x.id)+'" data-go="'+x.id+'"><i style="background:'+x.accent+'"></i><span>'+esc(x.ko)+'</span></a>'}).join('')+'</div></section>':'')+
    '<div class="nextup"><a class="nx" href="'+urlFor(prev.id)+'" data-go="'+prev.id+'"><small>'+esc(cv.region)+L3(' 이전',' · previous',' · 上一个')+'</small><b>'+esc(prev.ko)+'</b></a><a class="nx" href="'+urlFor('home')+'" data-go="home"><small>'+L3('전체 목록','All destinations','全部目的地')+'</small><b>'+L3('홈으로','Back to home','返回首页')+'</b></a><a class="nx" href="'+urlFor(next.id)+'" data-go="'+next.id+'"><small>'+esc(cv.region)+L3(' 다음',' · next',' · 下一个')+'</small><b>'+esc(next.ko)+'</b></a></div>'+
