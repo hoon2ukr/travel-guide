@@ -1,0 +1,66 @@
+{
+ "_note": "홈 비교표 경보 배지(COVER.adv) 문구 번역. COVER 는 index.html 인라인이라 기존 apply_edits 대상 data/*.json 이 아니고, 사전만 갱신.",
+ "edits": [],
+ "tr": {
+  "0404 일본: 출국권고는 후쿠시마 원전 인근만(2026-12-10)": {
+   "en": "0404 Japan: departure-recommended level only near the Fukushima plant (2026-12-10)",
+   "zh": "0404 日本：出国劝告仅限福岛核电站周边（2026-12-10）"
+  },
+  "나일강 유역 도시지역 1단계, 시나이 북부 3단계(2026-12-10 확인)": {
+   "en": "Nile Valley cities level 1, northern Sinai level 3 (checked 2026-12-10)",
+   "zh": "尼罗河流域城市地区1级，北西奈3级（2026-12-10核对）"
+  },
+  "말레이시아 헤더에 지명 없음(2026-12-10 확인)": {
+   "en": "Not named in the Malaysia header (checked 2026-12-10)",
+   "zh": "马来西亚页面标题中未列出地名（2026-12-10核对）"
+  },
+  "미국 헤더: 하와이 제외 지역 1단계(2026-12-10 확인)": {
+   "en": "US header: level 1 for areas excluding Hawaii (checked 2026-12-10)",
+   "zh": "美国页面标题：除夏威夷外地区1级（2026-12-10核对）"
+  },
+  "사바주 동부 해안 여행자제, 동부도서 출국권고(2026-12-10 확인)": {
+   "en": "Sabah east coast: Travel Restraint; eastern islands: Departure Recommended (checked 2026-12-10)",
+   "zh": "沙巴州东海岸：旅行自制；东部岛屿：出国劝告（2026-12-10核对）"
+  },
+  "스위스 여행유의 1단계 전 지역(2026-12-10 확인)": {
+   "en": "Switzerland: level 1 Travel Caution, all regions (checked 2026-12-10)",
+   "zh": "瑞士：全境1级旅行留意（2026-12-10核对）"
+  },
+  "스페인 여행유의 1단계 전 지역(2026-12-10 확인)": {
+   "en": "Spain: level 1 Travel Caution, all regions (checked 2026-12-10)",
+   "zh": "西班牙：全境1级旅行留意（2026-12-10核对）"
+  },
+  "여행유의 1단계 전 지역(2026-12-10 확인)": {
+   "en": "Level 1 Travel Caution, all regions (checked 2026-12-10)",
+   "zh": "全境1级旅行留意（2026-12-10核对）"
+  },
+  "여행유의 1단계, 티베트·신장 제외 지역(2026-12-10 확인)": {
+   "en": "Level 1 Travel Caution, areas other than Tibet and Xinjiang (checked 2026-12-10)",
+   "zh": "1级旅行留意，西藏和新疆以外地区（2026-12-10核对）"
+  },
+  "여행자제 지정 지역(서파푸아 등)에 없음(2026-12-10 확인)": {
+   "en": "Not in the Travel Restraint areas (West Papua etc.) (checked 2026-12-10)",
+   "zh": "不在旅行自制地区（西巴布亚等）之列（2026-12-10核对）"
+  },
+  "영국 여행유의 1단계 전 지역(2026-12-10 확인)": {
+   "en": "United Kingdom: level 1 Travel Caution, all regions (checked 2026-12-10)",
+   "zh": "英国：全境1级旅行留意（2026-12-10核对）"
+  },
+  "이탈리아 여행유의 1단계 전 지역(2026-12-10 확인)": {
+   "en": "Italy: level 1 Travel Caution, all regions (checked 2026-12-10)",
+   "zh": "意大利：全境1级旅行留意（2026-12-10核对）"
+  },
+  "출국권고 3단계 전 지역(2026-12-10 확인)": {
+   "en": "Level 3 Departure Recommended, all regions (checked 2026-12-10)",
+   "zh": "全境3级出国劝告（2026-12-10核对）"
+  },
+  "태국 헤더 나열 지역에 없음(2026-12-10 확인)": {
+   "en": "Not among the areas listed in the Thailand header (checked 2026-12-10)",
+   "zh": "不在泰国页面标题所列地区之内（2026-12-10核对）"
+  },
+  "프랑스 여행유의 1단계 전 지역(2026-12-10 확인)": {
+   "en": "France: level 1 Travel Caution, all regions (checked 2026-12-10)",
+   "zh": "法国：全境1级旅行留意（2026-12-10核对）"
+  }
+ }
+}

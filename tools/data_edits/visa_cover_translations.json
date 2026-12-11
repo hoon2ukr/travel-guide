@@ -1,0 +1,22 @@
+{
+ "_note": "COVER/KUL(index.html) 입국 문구 번역. 중국 5곳 무비자 기한을 외교부 0404 기준 2028-12-31로 맞춤. 몽골은 0404가 2026-12-31까지 한시 적용이라고 적어 기한은 그대로 두고 확인 표기만 추가.",
+ "edits": [],
+ "tr": {
+  "관광 무비자 90일(2026-12-31까지 한시 적용, 외교부 0404 확인) + 종이 입국신고서": {
+   "en": "Tourist visa-free 90 days (temporary until 2026-12-31, confirmed on MOFA 0404) + paper arrival card",
+   "zh": "旅游免签90天（临时适用至2026-12-31，已在外交部0404核实）+ 纸质入境卡"
+  },
+  "한국 여권: 무비자 30일(2028-12-31까지, 외교부 0404 확인) + 온라인 입국신고": {
+   "en": "Korean passport: visa-free 30 days (until 2028-12-31, confirmed on MOFA 0404) + online arrival declaration",
+   "zh": "韩国护照：免签30天（至2028-12-31，已在外交部0404核实）+ 线上入境申报"
+  },
+  "한국 여권: 무비자 90일(2026-12-31까지 한시 적용, 외교부 0404 확인), 이후는 출발 전 확인": {
+   "en": "Korean passport: visa-free 90 days (temporary until 2026-12-31, confirmed on MOFA 0404); check again before departure for later dates",
+   "zh": "韩国护照：免签90天（临时适用至2026-12-31，已在外交部0404核实），之后的日期请出发前再确认"
+  },
+  "한국인 무비자 30일 (2028-12-31까지, 외교부 0404 확인) + 온라인 입국신고": {
+   "en": "Korean visa-free 30 days (until 2028-12-31, confirmed on MOFA 0404) + online arrival declaration",
+   "zh": "韩国人免签30天（至2028-12-31，已在外交部0404核实）+ 线上入境申报"
+  }
+ }
+}
