@@ -2093,7 +2093,7 @@ function renderHome(){
   h+='<div class="lazy-sec" id="lz-cmp" data-lz="cmp" style="min-height:900px"></div>'+
    resourcesSection()+
    '<div class="lazy-sec" id="lz-heat" data-lz="heat" style="min-height:2400px"></div>'+
-   '<footer>여행 백서 · 2026-11-29 · 가격·운항·입국 규정은 예약 전 다시 확인하세요. 이 문서는 정보 제공용이며 여행 중 발생한 손해를 보장하지 않습니다. 지도 © Natural Earth, 지도 타일 © OpenStreetMap 기여자.'+contactHTML()+'</footer>';
+   '<footer>여행 백서 · 2026-12-11 · 가격·운항·입국 규정은 예약 전 다시 확인하세요. 이 문서는 정보 제공용이며 여행 중 발생한 손해를 보장하지 않습니다. 지도 © Natural Earth, 지도 타일 © OpenStreetMap 기여자.'+contactHTML()+'</footer>';
   return h;
 }
 var STAMPC={"대만":["대만","TWN","台湾"],"일본":["일본","JPN","日本"],"중국":["중국","CHN","中国"],"몽골":["몽골","MNG","蒙古"],"인도네시아":["인니","IDN","印尼"],"베트남":["베트남","VNM","越南"],"태국":["태국","THA","泰国"],"필리핀":["필리","PHL","菲律"],"싱가포르":["싱가","SGP","新加"],"말레이시아":["말련","MYS","马来"],"몰디브":["몰디","MDV","马尔"],"스리랑카":["스리","LKA","斯里"],"인도":["인도","IND","印度"],"호주":["호주","AUS","澳洲"],"이탈리아":["이탈","ITA","意大"],"스페인":["스페","ESP","西班"],"스위스":["스위스","CHE","瑞士"],"영국":["영국","GBR","英国"],"프랑스":["프랑","FRA","法国"],"터키":["터키","TUR","土耳"],"아랍에미리트":["UAE","UAE","阿联"],"이집트":["이집","EGY","埃及"],"홍콩":["홍콩","HKG","香港"],"미국":["미국","USA","美国"],"한국":["한국","KOR","韩国"],"캄보디아":["캄보","KHM","柬埔"],"라오스":["라오","LAO","老挝"],"뉴질랜드":["뉴질","NZL","新西"],"체코":["체코","CZE","捷克"],"헝가리":["헝가","HUN","匈牙"],"포르투갈":["포르","PRT","葡萄"],"그리스":["그리스","GRC","希腊"],"네덜란드":["네덜","NLD","荷兰"],"독일":["독일","DEU","德国"],"괌·사이판(미국령)":["괌·사이판","GUM·SPN","关岛·塞班"],"캐나다":["캐나","CAN","加拿"],"멕시코":["멕시","MEX","墨西"],"모로코":["모로","MAR","摩洛"],"요르단":["요르","JOR","约旦"],"우즈베키스탄":["우즈","UZB","乌兹"],"카자흐스탄":["카자","KAZ","哈萨"],"네팔":["네팔","NPL","尼泊"]};
@@ -2707,7 +2707,7 @@ function renderChapter(id){
   return '<article class="chapter">'+head(c,cv)+affDestCTA(cv)+kb+'<nav class="mtoc" id="mtoc" aria-label="이 챕터의 목차"></nav>'+secs+'<div id="ch-rest" style="min-height:2400px"></div>'+
    (sameC.length?'<section class="related" aria-label="같은 나라의 다른 여행지"><h3>'+esc(T(cv.country))+L3(' 다른 여행지',' — more destinations',' 的其他目的地')+'</h3><div class="rel-row">'+sameC.map(function(x){return '<a class="rel" href="'+urlFor(x.id)+'" data-go="'+x.id+'"><i style="background:'+x.accent+'"></i><span>'+esc(x.ko)+'</span></a>'}).join('')+'</div></section>':'')+
    '<div class="nextup"><a class="nx" href="'+urlFor(prev.id)+'" data-go="'+prev.id+'"><small>'+esc(cv.region)+L3(' 이전',' · previous',' · 上一个')+'</small><b>'+esc(prev.ko)+'</b></a><a class="nx" href="'+urlFor('home')+'" data-go="home"><small>'+L3('전체 목록','All destinations','全部目的地')+'</small><b>'+L3('홈으로','Back to home','返回首页')+'</b></a><a class="nx" href="'+urlFor(next.id)+'" data-go="'+next.id+'"><small>'+esc(cv.region)+L3(' 다음',' · next',' · 下一个')+'</small><b>'+esc(next.ko)+'</b></a></div>'+
-   '</article><footer>'+esc(T(c.ko))+' '+esc(T(c.rev?'여행 백서 · '+c.rev+' 개정 · 가격·운항·입국 규정은 예약 전 다시 확인하세요. 이 문서는 정보 제공용이며 여행 중 발생한 손해를 보장하지 않습니다.':'여행 백서 · 2026-11-29 개정 · 가격·운항·입국 규정은 예약 전 다시 확인하세요. 이 문서는 정보 제공용이며 여행 중 발생한 손해를 보장하지 않습니다.'))+contactHTML()+'</footer>';
+   '</article><footer>'+esc(T(c.ko))+' '+esc(T(c.rev?'여행 백서 · '+c.rev+' 개정 · 가격·운항·입국 규정은 예약 전 다시 확인하세요. 이 문서는 정보 제공용이며 여행 중 발생한 손해를 보장하지 않습니다.':'여행 백서 · 2026-12-11 개정 · 가격·운항·입국 규정은 예약 전 다시 확인하세요. 이 문서는 정보 제공용이며 여행 중 발생한 손해를 보장하지 않습니다.'))+contactHTML()+'</footer>';
 }
 function buildToc(){
   var secs=$$('main section[data-t]');
