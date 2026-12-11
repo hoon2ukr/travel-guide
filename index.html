@@ -1944,8 +1944,10 @@ function renderHome(){
    '<div class="fsel"><label>비행시간<select id="fh"><option value="99">전체</option><option value="4">4시간 이내</option><option value="7">7시간 이내</option><option value="10">10시간 이내</option></select></label><label class="ck"><input type="checkbox" id="fdir">직항만</label><label class="ck"><input type="checkbox" id="ffav">찜한 곳만</label><label>정렬<select id="fsort"><option value="rec">추천순</option><option value="fly">비행 짧은 순</option><option value="cost">예산 낮은 순</option><option value="name">이름순</option></select></label></div></div></div>'+
    '<div class="dgrid" id="dgrid"></div><div class="dmore-w"><button type="button" class="dmore" id="dmore" hidden data-notr="1"></button></div></section>';
   h+=p1HomeHTML();
-  h+='<div class="lazy-sec" id="lz-cmp" data-lz="cmp" style="min-height:900px"></div><div class="lazy-sec" id="lz-heat" data-lz="heat" style="min-height:2400px"></div>'+
-   resourcesSection()+'<footer>여행 백서 · 2026-11-29 · 가격·운항·입국 규정은 예약 전 다시 확인하세요. 이 문서는 정보 제공용이며 여행 중 발생한 손해를 보장하지 않습니다. 지도 © Natural Earth, 지도 타일 © OpenStreetMap 기여자.'+contactHTML()+'</footer>';
+  h+='<div class="lazy-sec" id="lz-cmp" data-lz="cmp" style="min-height:900px"></div>'+
+   resourcesSection()+
+   '<div class="lazy-sec" id="lz-heat" data-lz="heat" style="min-height:2400px"></div>'+
+   '<footer>여행 백서 · 2026-11-29 · 가격·운항·입국 규정은 예약 전 다시 확인하세요. 이 문서는 정보 제공용이며 여행 중 발생한 손해를 보장하지 않습니다. 지도 © Natural Earth, 지도 타일 © OpenStreetMap 기여자.'+contactHTML()+'</footer>';
   return h;
 }
 function stampCty(c){var s=String(LANG==='ko'?c.country:T(c.country)||c.country||'').replace(/[^A-Za-z㐀-鿿가-힣]/g,'');return LANG==='en'?s.slice(0,3).toUpperCase():s.slice(0,2)}
