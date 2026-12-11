@@ -1154,6 +1154,41 @@ input[type=checkbox]{width:16px;height:16px}
 @media (min-width:1280px){.topl{display:inline-flex}}
 .top-in{position:relative}
 .pnav .pn-note{padding:6px 12px 2px;font-size:12px;color:var(--muted)}
+/* ===== Phase 2: 상세 페이지 계산기 · 예약 · 비슷한 여행지 ===== */
+.pcalc{margin:18px 0;padding:16px 18px;background:var(--panel);border:1.5px solid var(--edge,var(--line));border-radius:12px}
+.pcalc h3{margin:0 0 4px}
+.pcalc .pc-row{display:grid;gap:14px;margin-top:12px}
+@media (min-width:760px){.pcalc .pc-row{grid-template-columns:1fr 1fr}}
+.pcalc label.pc-l{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.pcalc input[type=range]{width:100%;accent-color:var(--brand);min-height:32px}
+.pcalc .pc-days{font-family:var(--display);font-size:22px;font-weight:900;margin-left:8px;color:var(--ink)}
+.pcalc .pc-tiers{display:flex;flex-wrap:wrap;gap:8px}
+.pcalc .pc-tiers button{font:inherit;font-size:14px;padding:8px 14px;border:1.5px solid var(--edge,var(--line));border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer;min-height:40px}
+.pcalc .pc-tiers button[aria-pressed="true"]{background:#0F3B44;border-color:#0F3B44;color:#fff;font-weight:700}
+.pcalc .pc-tiers button[aria-pressed="true"]::before{content:"✓ "}
+@media (prefers-color-scheme:dark){.pcalc .pc-tiers button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#0A171D}}
+.pcalc .pc-out{margin-top:14px;padding:14px 16px;border-radius:10px;background:color-mix(in srgb,var(--brand) 8%,var(--panel))}
+.pcalc .pc-big{font-family:var(--display);font-size:28px;font-weight:900;margin:0}
+.pcalc .pc-cur{display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0 0;font-size:15px}
+.pcalc .pc-cur b{font-weight:700}
+.pcalc .pc-note{font-size:12.5px;color:var(--muted);margin:10px 0 0;line-height:1.55}
+.pbook{margin:22px 0;padding:16px 18px;border:1.5px solid var(--edge,var(--line));border-radius:12px;background:var(--panel)}
+.pbook h3{margin:0 0 4px}
+.pbook .pb-grid{display:grid;gap:10px;margin-top:10px}
+@media (min-width:760px){.pbook .pb-grid{grid-template-columns:1fr 1fr}}
+.pbook .pb-card{display:block;padding:12px 14px;border:1.5px solid var(--edge,var(--line));border-radius:10px;text-decoration:none;color:var(--ink);background:var(--bg)}
+.pbook .pb-card:hover,.pbook .pb-card:focus-visible{border-color:var(--brand)}
+.pbook .pb-card b{display:block;font-size:15px}
+.pbook .pb-card span{display:block;font-size:13.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+.pbook .pb-why{margin:3px 0 0;font-size:13.5px;color:var(--muted)}
+.similar{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.similar h3{font-family:var(--display);font-size:18px;margin:0 0 4px}
+.simgrid{display:grid;gap:12px;margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.simcard{padding:12px 14px;border:1.5px solid var(--edge,var(--line));border-radius:10px;background:var(--panel);display:grid;gap:6px}
+.simcard a.sn{font-family:var(--display);font-weight:700;font-size:16px;color:var(--ink);text-decoration:none}
+.simcard a.sn:hover{color:var(--brand)}
+.simcard p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.5}
+.simcard .mini{justify-self:start}
 </style>
 </head>
 <body data-c="home">
@@ -1775,6 +1810,87 @@ document.addEventListener('click',function(e){
   if(open)box.removeAttribute('hidden');else box.setAttribute('hidden','');
   b.setAttribute('aria-expanded',open?'true':'false');
   if(open)gaEv('help_open',{section:b.getAttribute('data-help')});
+},true);
+/* ===================== Phase 2: 상세 페이지 모듈 ===================== */
+/* 환율은 실시간이 아니라 고정 기준값이다. 날짜를 화면에 함께 적는다. */
+var FX={krw:1338,myr:4.12,date:'2026-11-27'};
+var PC={tier:1,days:4};
+function bmRow(id){return (BM&&BM[id])||{n:null}}
+function pcBars(c){return A(c.cost_bars)}
+/* 2인 예산 계산기: 산식 = 등급별 (min~max) ÷ 박수 × 선택한 일수. 박수를 모르면 슬라이더 없이 기록된 총액만 보여 준다. */
+function planCalcHTML(c){
+  var bars=pcBars(c);if(bars.length<3)return '';
+  var n=bmRow(c.id).n;
+  var nm=['가성비','일반','프리미엄'];
+  var tierBtns=bars.slice(0,3).map(function(b,i){return '<button type="button" data-pctier="'+i+'" aria-pressed="'+(PC.tier===i)+'" title="'+esc(b.label)+'">'+L3(nm[i],['Budget','Standard','Premium'][i],['经济','标准','高档'][i])+'</button>'}).join('');
+  var slider=n?'<div><label class="pc-l" for="pcdays">'+L3('여행 기간','Trip length','旅行天数')+'<span class="pc-days" id="pcdaysv">'+PC.days+'</span> '+L3('박','nights','晚')+'</label><input id="pcdays" type="range" min="3" max="10" step="1" value="'+PC.days+'" aria-valuetext="'+PC.days+'"></div>':'<div><p class="pc-l">'+L3('이 여행지는 비용 예시의 박수를 알 수 없어 기록된 총액 그대로 보여 드립니다.','The number of nights behind this destination\'s cost example is unknown, so the recorded total is shown as is.','该目的地费用示例所依据的晚数不明，因此直接显示已记录的总额。')+'</p></div>';
+  return '<section class="pcalc" id="plancalc" data-notr="1"><h3>'+L3('2인 예산 계산기','Budget calculator for 2','2人预算计算器')+helpBtn('pcalc')+'</h3>'+
+    helpBox('pcalc',L3('<b>어떻게 계산하나요?</b><ol><li>이 여행지 비용 표의 해당 등급 범위(2인, 항공 제외)를 비용 예시의 박수로 나눠 <b>하루 평균</b>을 만듭니다.</li><li>하루 평균에 고른 일수를 곱합니다.</li></ol><p><b>한계:</b> 선형 추정입니다. 공항 이동, 비자, 투어 같은 고정비는 일수와 비례하지 않아 일수를 많이 바꿀수록 실제와 어긋날 수 있습니다. 항공료는 포함하지 않습니다. 환율은 실시간이 아니라 고정 기준값입니다.</p>','<b>How is it calculated?</b><ol><li>The tier\'s range from this destination\'s cost table (2 people, flights excluded) is divided by the nights in the cost example to get a <b>daily average</b>.</li><li>The daily average is multiplied by the nights you pick.</li></ol><p><b>Limits:</b> a linear estimate. Fixed costs such as airport transfers, visas and tours do not scale with nights, so the more you change the length the further it may drift from reality. Flights are not included. Exchange rates are fixed reference values, not live.</p>','<b>如何计算？</b><ol><li>将该目的地费用表中对应档次的区间（2人，不含机票）除以费用示例的晚数，得到<b>日均费用</b>。</li><li>再乘以你选择的晚数。</li></ol><p><b>局限：</b>这是线性估算。机场接送、签证、行程等固定费用不会随天数成比例变化，调整天数越多，与实际偏差可能越大。不含机票。汇率为固定参考值，并非实时。</p>'))+
+    '<p class="pc-l" style="font-weight:400">'+L3('스타일과 기간을 고르면 이 여행지의 비용 자료로 2인 총액을 추정합니다.','Pick a style and length to estimate the total for 2 from this destination\'s own cost data.','选择风格和天数，即可根据该目的地自己的费用资料估算2人总额。')+'</p>'+
+    '<div class="pc-row"><div><span class="pc-l">'+L3('스타일','Style','风格')+'</span><div class="pc-tiers" role="group" aria-label="'+L3('스타일','Style','风格')+'">'+tierBtns+'</div></div>'+slider+'</div>'+
+    '<div class="pc-out" id="pcout" aria-live="polite"></div></section>';
+}
+function planCalcRender(c){
+  var out=$('#pcout');if(!out)return;
+  var bars=pcBars(c),b=bars[PC.tier];if(!b){out.innerHTML='';return}
+  var n=bmRow(c.id).n,days=n?PC.days:null;
+  var lo=n?b.min/n*days:b.min,hi=n?b.max/n*days:b.max;
+  lo=Math.round(lo);hi=Math.round(hi);
+  var fmt=function(v){return Math.round(v).toLocaleString('en-US')};
+  out.innerHTML='<p class="pc-big">$'+fmt(lo)+' ~ $'+fmt(hi)+'</p><p class="pc-cur"><span>≈ <b>'+fmt(lo*FX.krw)+'</b>~<b>'+fmt(hi*FX.krw)+'</b> '+L3('원','KRW','韩元')+'</span><span>≈ <b>'+fmt(lo*FX.myr)+'</b>~<b>'+fmt(hi*FX.myr)+'</b> MYR</span></p>'+
+   '<p class="pc-note">'+L3((n?(days+'박 · '):'')+'2인 · 항공 제외 · 추정치. 환율은 실시간이 아니라 '+FX.date+' 기준 1달러=₩'+FX.krw.toLocaleString('en-US')+', RM'+FX.myr+'입니다.',(n?(days+' nights · '):'')+'2 people · flights excluded · estimate. Rates are fixed values from '+FX.date+' (USD 1 = KRW '+FX.krw.toLocaleString('en-US')+', MYR '+FX.myr+'), not live.',(n?(days+'晚 · '):'')+'2人 · 不含机票 · 估算。汇率为固定值，取自'+FX.date+'（1美元='+FX.krw.toLocaleString('en-US')+'韩元，'+FX.myr+'林吉特），并非实时。')+(n?' '+L3('선형 추정입니다. 공항 이동·비자·투어 같은 고정비는 일수와 비례하지 않습니다.','This is a linear estimate. Fixed costs such as transfers, visas and tours do not scale with nights.','这是线性估算。接送、签证、行程等固定费用不会随晚数成比例变化。'):'')+'</p>';
+  applyLang(out);
+}
+function wirePlanCalc(c){
+  var box=$('#plancalc');if(!box)return;
+  $$('[data-pctier]',box).forEach(function(b){b.addEventListener('click',function(){PC.tier=parseInt(b.getAttribute('data-pctier'),10);$$('[data-pctier]',box).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});planCalcRender(c);gaEv('planner_completed',{type:'chapter_calculator',destination_id:c.id,tier:PC.tier,days:PC.days})})});
+  var r=$('#pcdays');if(r){var t=null;r.addEventListener('input',function(){PC.days=parseInt(r.value,10);$('#pcdaysv').textContent=PC.days;r.setAttribute('aria-valuetext',PC.days);planCalcRender(c);clearTimeout(t);t=setTimeout(function(){gaEv('planner_completed',{type:'chapter_calculator',destination_id:c.id,tier:PC.tier,days:PC.days})},900)})}
+  planCalcRender(c);
+}
+/* 예약 전환: 해당 도시의 자료에서 만든 한두 줄 + 승인된 제휴(Klook·Amazon)만 */
+function bookWhy(c,k){
+  try{
+    if(k==='klook'){
+      var t=c.tours;if(t&&A(t.rows).length){var r=t.rows[0];if(r&&r[0])return L3(esc(T(c.ko))+' 투어 표의 첫 항목은 "'+esc(String(r[0]).slice(0,40))+'"입니다. 표의 요금과 시간은 예약 화면에서 날짜별로 다시 확인합니다.',esc(T(c.ko))+': the first item in this destination\'s tour table is "'+esc(T(String(r[0])).slice(0,40))+'". Check price and time for your date on the booking page.',esc(T(c.ko))+'：该目的地行程表的第一项是“'+esc(T(String(r[0])).slice(0,40))+'”。价格与时间请在预订页面按日期核对。')}
+      return L3('현지 투어·입장권은 날짜와 시간대에 따라 요금이 달라, 예약 화면에서 확인하는 편이 정확합니다.','Local tours and tickets vary by date and time slot, so the booking page is the accurate source.','当地行程和门票的价格因日期和时段而异，以预订页面为准。');
+    }
+    var sp=c.sim_power;if(sp&&A(sp.items).length){var it=sp.items.filter(function(x){return /전압|플러그|V\b|Hz/.test(x)})[0];if(it)return L3('이 여행지는 '+esc(String(it).replace(/\*\*/g,'').slice(0,60))+'. 어댑터는 출발 전에 미리 준비합니다.','Power here: '+esc(T(String(it)).replace(/\*\*/g,'').slice(0,70))+'. Get an adapter before you leave.','此处电源：'+esc(T(String(it)).replace(/\*\*/g,'').slice(0,60))+'。出发前先准备转换插头。')}
+    return L3('멀티 어댑터, 보조배터리, 캐리어는 출발 전에 준비해 두면 현지에서 시간을 아낍니다.','A multi-adapter, power bank and luggage are easier to sort out before departure.','转换插头、充电宝和行李箱出发前备好，到当地能省时间。');
+  }catch(e){return ''}
+}
+function bookingHTML(c){
+  try{
+    if(!(AFF&&AFF.anyLive&&AFF.anyLive()))return '';
+    var ks=['klook','amazon'].filter(function(k){return AFF.isLive(k)});if(!ks.length)return '';
+    return '<section class="pbook" id="pbook" data-notr="1"><h3>'+L3('예약·준비하기','Book & prepare','预订与准备')+'</h3><p class="pb-why">'+L3('이 여행지 자료를 바탕으로 한 안내입니다.','Notes based on this destination\'s data.','基于该目的地资料的说明。')+'</p><div class="pb-grid">'+ks.map(function(k){var o=AFFOFFER[k],l=affLink(k,o.url);return '<a class="pb-card" href="'+esc(l.href)+'" target="_blank" rel="'+l.rel+'" data-bk="'+k+'" data-bkdest="'+c.id+'"><b>'+esc(L3(o.t[0],o.t[1],o.t[2]))+'</b><span>'+bookWhy(c,k)+'</span></a>'}).join('')+'</div><p class="note" style="margin:10px 0 0">'+L3('제휴 링크입니다. 이용자가 내는 금액은 같고 운영자가 수수료를 받을 수 있습니다.','Affiliate links. You pay the same and the operator may earn a commission.','联盟链接。你支付的金额不变，运营者可能获得佣金。')+' <a href="affiliate-disclosure/'+(LANG==='ko'?'':'?lang='+LANG)+'">'+L3('제휴 고지','Disclosure','披露')+'</a></p></section>';
+  }catch(e){return ''}
+}
+/* 비슷한 여행지: 같은 권역·스타일·예산대·비행시간이 가까운 곳 2~3곳 */
+function similarDests(cv){
+  var v0=vw(cv),best=[];
+  COVER.forEach(function(x){
+    if(x.id===cv.id)return;
+    var v=vw(x);if(v.missing)return;
+    var sc=0;
+    var cats=A(cv.cats).filter(function(k){return A(x.cats).indexOf(k)>=0}).length;sc+=cats*14;
+    if(x.region===cv.region)sc+=10;
+    var mid0=(cv.budgetMin+cv.budgetMax)/2,mid=(x.budgetMin+x.budgetMax)/2;sc+=Math.max(0,24-Math.abs(mid-mid0)/Math.max(mid0,1)*40);
+    sc+=Math.max(0,16-Math.abs((v.flyH||0)-(v0.flyH||0))*3);
+    if(x.country===cv.country)sc-=8;
+    best.push({c:x,s:sc});
+  });
+  best.sort(function(a,b){return b.s-a.s});
+  return best.slice(0,3).map(function(o){return o.c});
+}
+function similarHTML(cv){
+  var l=similarDests(cv);if(!l.length)return '';
+  return '<section class="similar" id="similar" aria-label="'+L3('비슷한 여행지','Similar destinations','相似目的地')+'"><h3>'+L3('비슷한 여행지와 비교해 보기','Compare with similar destinations','与相似目的地对比')+'</h3><p class="note" style="margin:0">'+L3('같은 스타일, 비슷한 예산대와 비행시간을 기준으로 골랐습니다.','Picked by shared style, similar budget range and flight time.','按相同风格、相近预算和飞行时间挑选。')+'</p><div class="simgrid">'+l.map(function(x){var v=vw(x);return '<div class="simcard"><a class="sn" href="'+urlFor(x.id)+'" data-go="'+x.id+'">'+esc(T(x.ko))+'</a><p>'+esc(T(x.country))+' · '+esc(badgeOf(v))+'</p><p><b>'+money(x.budgetMin)+'~'+money(x.budgetMax)+'</b> · '+A(x.cats).slice(0,2).map(function(k){return esc(T(k))}).join('·')+'</p><button type="button" class="mini" data-cmp="'+x.id+'" aria-pressed="'+(CMPSEL.indexOf(x.id)>=0)+'">'+L3('이 곳과 비교','Compare with this one','与此处对比')+'</button></div>'}).join('')+'</div></section>';
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('[data-bk]');
+  if(b)gaEv('booking_click',{partner:b.getAttribute('data-bk'),destination_id:b.getAttribute('data-bkdest')||'',placement:'chapter'});
+  var sm=e.target.closest&&e.target.closest('.simcard [data-cmp]');
+  if(sm)setTimeout(function(){if(CMPSEL.indexOf(sm.getAttribute('data-cmp'))>=0&&CMPSEL.indexOf(CUR)<0&&CUR!=='home'){/* 현재 여행지를 같이 담아 바로 2곳 비교가 되게 한다 */if(CMPSEL.length<3){CMPSEL.push(CUR);saveCmp()}}},0);
 },true);
 /* ---------- 비교 담기(최대 3곳) ---------- */
 var CMPK='trip-compare-2026',CMPSEL=[];
@@ -2673,6 +2789,7 @@ function sCost(c){
   if(c.cost_example){var e=c.cost_example;cards.push('<div class="card"><h3 class="ch">'+esc(e.h)+'</h3>'+(e.p?'<p>'+rich(e.p)+'</p>':'')+(A(e.kv).length?'<dl class="kv">'+e.kv.map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+rich(r[1])+'</dd>'}).join('')+'</dl>':'')+(e.note?'<p class="note">'+rich(e.note)+'</p>':'')+'</div>')}
   if(cards.length)h+='<div class="grid g2">'+cards.join('')+'</div>';
   if(A(c.cost_bars).length){
+    h+=planCalcHTML(c);
     var max=Math.max.apply(null,c.cost_bars.map(function(b){return b.max}));max=Math.ceil(max*1.1/100)*100;
     h+='<h3>2인 4박 총비용 감 (항공 제외)</h3><div class="cost">'+c.cost_bars.map(function(b){
       var l=b.min/max*100,w=(b.max-b.min)/max*100;
@@ -2688,6 +2805,7 @@ function sTours(c){
   var t=c.tours,h=(t.lead?'<p class="lead">'+rich(t.lead)+'</p>':'')+table(t.cols,t.rows)+(t.note?'<p class="note">'+rich(t.note)+'</p>':'');
   if(c.extra_table&&A(c.extra_table.rows).length)h+='<h3>'+esc(c.extra_table.h||'')+'</h3>'+table(c.extra_table.cols,c.extra_table.rows)+(c.extra_table.note?'<p class="note">'+rich(c.extra_table.note)+'</p>':'');
   if(c.tours_callout)h+=callout('info',c.tours_callout.t,ul(c.tours_callout.items));
+  h+=bookingHTML(c);
   return sec('s7',7,t.h||'투어·액티비티',h);
 }
 function sFood(c){
@@ -2828,7 +2946,7 @@ function renderChapter(id){
   var secs=fns.slice(0,2).map(function(f){return f(c)}).join('');
   CH_REST={id:id,fns:fns.slice(2)};
   var kb=ORIGIN==='KUL'?'<p class="kulban"><b>쿠알라룸푸르 출발 보기</b> 항공·입국·이동 정보만 바꿨습니다. 핵심 요약, 비용, 일정의 문장 일부는 인천 출발 기준으로 쓰여 있습니다.</p>':'';
-  return '<article class="chapter">'+head(c,cv)+affDestCTA(cv)+kb+'<nav class="mtoc" id="mtoc" aria-label="이 챕터의 목차"></nav>'+secs+'<div id="ch-rest" style="min-height:2400px"></div>'+
+  return '<article class="chapter">'+head(c,cv)+affDestCTA(cv)+kb+'<nav class="mtoc" id="mtoc" aria-label="이 챕터의 목차"></nav>'+secs+'<div id="ch-rest" style="min-height:2400px"></div>'+similarHTML(cv)+
    (sameC.length?'<section class="related" aria-label="같은 나라의 다른 여행지"><h3>'+esc(T(cv.country))+L3(' 다른 여행지',' — more destinations',' 的其他目的地')+'</h3><div class="rel-row">'+sameC.map(function(x){return '<a class="rel" href="'+urlFor(x.id)+'" data-go="'+x.id+'"><i style="background:'+x.accent+'"></i><span>'+esc(x.ko)+'</span></a>'}).join('')+'</div></section>':'')+
    '<div class="nextup"><a class="nx" href="'+urlFor(prev.id)+'" data-go="'+prev.id+'"><small>'+esc(cv.region)+L3(' 이전',' · previous',' · 上一个')+'</small><b>'+esc(prev.ko)+'</b></a><a class="nx" href="'+urlFor('home')+'" data-go="home"><small>'+L3('전체 목록','All destinations','全部目的地')+'</small><b>'+L3('홈으로','Back to home','返回首页')+'</b></a><a class="nx" href="'+urlFor(next.id)+'" data-go="'+next.id+'"><small>'+esc(cv.region)+L3(' 다음',' · next',' · 下一个')+'</small><b>'+esc(next.ko)+'</b></a></div>'+
    '</article><footer>'+esc(T(c.ko))+' '+esc(T(c.rev?'여행 백서 · '+c.rev+' 개정 · 가격·운항·입국 규정은 예약 전 다시 확인하세요. 이 문서는 정보 제공용이며 여행 중 발생한 손해를 보장하지 않습니다.':'여행 백서 · 2026-12-11 개정 · 가격·운항·입국 규정은 예약 전 다시 확인하세요. 이 문서는 정보 제공용이며 여행 중 발생한 손해를 보장하지 않습니다.'))+contactHTML()+'</footer>';
@@ -2915,6 +3033,8 @@ function go(id,noPush,keep){
       function afterAll(){
         if(CUR!==id)return;
         fillAreas(c);fillHotels(c);fillCheck(c);wireFood();initMap(c);buildToc();
+        loadBM(function(){if(CUR!==id)return;var hostc=$('#plancalc');if(hostc&&!hostc.getAttribute('data-wired')){hostc.setAttribute('data-wired','1');var fresh=planCalcHTML(c);if(fresh){var tmp=document.createElement('div');tmp.innerHTML=fresh;hostc.parentNode.replaceChild(tmp.firstChild,hostc)}wirePlanCalc(c);applyLang($('#plancalc'))}});
+        gaEv('destination_view',{destination_id:id,destination_name:c.en||c.ko,departure:ORIGIN});
         applyLang(document.body);
       }
       nextOne();
