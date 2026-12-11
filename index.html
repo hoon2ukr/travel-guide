@@ -1115,6 +1115,45 @@ input[type=checkbox]{width:16px;height:16px}
 .affcard span{font-size:13px;color:var(--muted);line-height:1.5}
 .affcta{margin:16px 0 0;padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--ac);border-radius:10px;background:var(--panel)}
 .affcta .affcta-t{margin:0;font-family:var(--display);font-weight:700;font-size:16px}
+/* ===== Phase 2: 목적 중심 상단 메뉴 ===== */
+.pnav{display:flex;align-items:center;gap:2px;flex:none;margin:0 4px}
+.pnav>.pn-item{position:relative}
+.pnav .pn-btn,.pnav .pn-link{font:inherit;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:0;background:none;color:var(--ink);cursor:pointer;text-decoration:none;white-space:nowrap;min-height:40px}
+.pnav .pn-btn:hover,.pnav .pn-link:hover,.pnav .pn-btn:focus-visible,.pnav .pn-link:focus-visible,.pnav .pn-btn[aria-expanded="true"]{background:color-mix(in srgb,var(--brand) 12%,var(--panel));color:var(--brand)}
+.pnav .pn-btn:focus-visible,.pnav .pn-link:focus-visible{outline:3px solid var(--brand);outline-offset:1px}
+.pnav .pn-btn svg{width:10px;height:7px}
+.pdrop{position:absolute;left:0;top:calc(100% + 6px);min-width:250px;background:var(--panel);border:1.5px solid var(--edge,var(--line));border-radius:12px;box-shadow:0 18px 38px rgba(10,30,40,.18);padding:8px;z-index:70}
+.pdrop[hidden]{display:none}
+.pdrop a,.pdrop button.pd-a{display:block;width:100%;text-align:left;font:inherit;font-size:14px;padding:9px 12px;border:0;border-radius:8px;background:none;color:var(--ink);cursor:pointer;text-decoration:none}
+.pdrop a:hover,.pdrop a:focus-visible,.pdrop button.pd-a:hover,.pdrop button.pd-a:focus-visible{background:color-mix(in srgb,var(--brand) 12%,var(--panel));color:var(--brand)}
+.pdrop small{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+.pdrop hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
+.pdrop .pd-ext::after{content:" ↗";font-size:12px;color:var(--muted)}
+.pnav-m{display:none}
+@media (max-width:1279px){
+  .pnav{display:none}
+  .pnav-m{display:inline-block;flex:none}
+}
+.menuwrap{display:none}
+.pmob{position:absolute;left:0;right:0;top:100%;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:0 22px 40px rgba(10,30,40,.16);z-index:70;max-height:calc(100vh - 60px);overflow:auto;padding:6px 12px 14px}
+.pmob[hidden]{display:none}
+.pmob details{border-bottom:1px solid var(--line)}
+.pmob summary{font-weight:700;font-size:15px;padding:14px 4px;cursor:pointer;list-style:none;min-height:44px;display:flex;align-items:center;justify-content:space-between}
+.pmob summary::-webkit-details-marker{display:none}
+.pmob summary::after{content:"+";font-size:20px;color:var(--brand)}
+.pmob details[open] summary::after{content:"−"}
+.pmob .pm-list a,.pmob .pm-list button{display:block;width:100%;text-align:left;font:inherit;font-size:14.5px;padding:11px 8px;border:0;background:none;color:var(--ink);text-decoration:none;border-radius:8px;min-height:44px}
+.pmob .pm-list a:hover,.pmob .pm-list button:hover{background:color-mix(in srgb,var(--brand) 10%,var(--panel))}
+.pmob .pm-solo{display:block;font-weight:700;font-size:15px;padding:14px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;min-height:44px;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;font-family:inherit}
+.pmob .pm-lang{display:flex;gap:8px;padding:14px 4px 4px}
+.pmob .pm-lang button{flex:1;text-align:center;border:1.5px solid var(--edge,var(--line));border-radius:8px;font-weight:700}
+.pmob .pm-lang button[aria-pressed="true"]{background:#0F3B44;color:#fff;border-color:#0F3B44}
+@media (prefers-color-scheme:dark){.pmob .pm-lang button[aria-pressed="true"]{background:var(--brand);color:#0A171D;border-color:var(--brand)}}
+@media (min-width:1280px){.pmob{display:none!important}}
+@media (max-width:1279px){.topl{display:none}}
+@media (min-width:1280px){.topl{display:inline-flex}}
+.top-in{position:relative}
+.pnav .pn-note{padding:6px 12px 2px;font-size:12px;color:var(--muted)}
 </style>
 </head>
 <body data-c="home">
@@ -1558,18 +1597,103 @@ function wireMega(){
     b.addEventListener('mouseenter',function(){if(window.matchMedia&&matchMedia('(hover:hover)').matches)pick()});
   });
 }
+/* ===================== Phase 2: 목적 중심 상단 메뉴 ===================== */
+/* 홈 > 탐색 > 여행 계획 > 여행 딜 > 여행 자료 > 언어. 메뉴 글자는 언어에 따라 바뀐다. */
+var PN_OPEN=null;
+function pnHref(id){return (CUR==='home'?'':'#')+'#'+id}
+function pnJumpHTML(id,ko,en,zh,sub){return '<button type="button" class="pd-a" data-pnjump="'+id+'">'+L3(ko,en,zh)+(sub?'<small>'+L3(sub[0],sub[1],sub[2])+'</small>':'')+'</button>'}
+function pnExt(url,ko,en,zh,ga,sub){return '<a class="pd-ext" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" data-ga="'+ga+'">'+L3(ko,en,zh)+(sub?'<small>'+L3(sub[0],sub[1],sub[2])+'</small>':'')+'</a>'}
+function pnAffLink(k,ko,en,zh,sub){
+  var o=AFFOFFER[k];if(!o||!(AFF&&AFF.isLive&&AFF.isLive(k)))return '';
+  var l=affLink(k,o.url);
+  return '<a class="pd-ext" href="'+esc(l.href)+'" target="_blank" rel="'+l.rel+'" data-pnaff="'+k+'">'+L3(ko,en,zh)+(sub?'<small>'+L3(sub[0],sub[1],sub[2])+'</small>':'')+'</a>';
+}
+function pnChannels(){
+  var ch=(SITE&&SITE.ch)||[],out='';
+  ch.forEach(function(c){if(!c||!c.url)return;var lab=c.label||'';var t=LANG==='en'&&c.en?c.en:(LANG==='zh'&&c.zh?c.zh:lab);out+='<a class="pd-ext" href="'+esc(c.url)+'" target="_blank" rel="noopener noreferrer" data-ga="channel">'+esc(t)+'</a>'});
+  return out;
+}
+function pnMenus(){
+  var legalRes='travel-resources/'+(LANG==='ko'?'':'?lang='+LANG);
+  var deals=pnAffLink('klook','투어·액티비티 (Klook)','Tours & activities (Klook)','行程与活动 (Klook)',['현지 투어, 입장권, 공항 픽업','Local tours, tickets, airport transfers','当地行程、门票、机场接送'])+
+            pnAffLink('amazon','여행 필수품 (Amazon)','Travel essentials (Amazon)','旅行必备品 (Amazon)',['어댑터, 보조배터리, 캐리어','Adapters, power banks, luggage','转换插头、充电宝、行李箱']);
+  return [
+   {k:'home',ko:'홈',en:'Home',zh:'首页',solo:'home'},
+   {k:'explore',ko:'탐색',en:'Explore',zh:'探索',html:
+     pnJumpHTML('finder','지역·국가별로 찾기','Browse by region & country','按地区·国家浏览',['89곳을 지역과 스타일로 거르기','Filter 89 places by region and style','按地区和风格筛选89处'])+
+     pnJumpHTML('finder-pop','인기 여행지','Popular destinations','热门目的地')+
+     pnJumpHTML('finder-month','이번 달 추천','Best this month','本月推荐')+
+     pnJumpHTML('gcard','지도(지구본)에서 찾기','Find on the globe','在地球仪上查找')},
+   {k:'plan',ko:'여행 계획',en:'Plan Your Trip',zh:'规划行程',html:
+     pnJumpHTML('recommend','출발지별 추천·비교','Recommendations by departure','按出发地推荐与对比',['인천·쿠알라룸푸르 출발 기준','From Incheon or Kuala Lumpur','以仁川或吉隆坡出发'])+
+     pnJumpHTML('budget','2인 예산 계산기','Budget for 2','2人预算计算',['여행지 대략 비용 + 내 항공료','Approximate cost + your flights','目的地大致费用+机票'])+
+     pnJumpHTML('saved','찜한 여행지','Saved places','收藏的目的地')},
+   {k:'deals',ko:'여행 딜',en:'Travel Deals',zh:'旅行优惠',html:deals?(deals+'<hr><p class="pn-note">'+L3('제휴 링크입니다. 이용자가 내는 금액은 같습니다.','Affiliate links. You pay the same price.','联盟链接，你支付的价格不变。')+' <a href="affiliate-disclosure/'+(LANG==='ko'?'':'?lang='+LANG)+'">'+L3('제휴 고지','Disclosure','披露')+'</a></p>'):''},
+   {k:'res',ko:'여행 자료',en:'Travel Resources',zh:'旅行资料',html:
+     '<a href="'+legalRes+'" data-ga="own_resource">'+L3('디지털 가이드 13종','13 digital guides','13种数字指南')+'<small>'+L3('Gumroad에서 판매하는 운영자 상품','The operator\'s own products on Gumroad','运营者在Gumroad销售的自有商品')+'</small></a><hr>'+pnChannels()}
+  ].filter(function(m){return m.solo||m.html});
+}
+function pnavHTML(){
+  var ms=pnMenus();
+  return '<nav class="pnav" aria-label="'+L3('주요 메뉴','Main menu','主菜单')+'">'+ms.map(function(m){
+    var lab=L3(m.ko,m.en,m.zh);
+    if(m.solo)return '<span class="pn-item"><button type="button" class="pn-link" data-go="home">'+lab+'</button></span>';
+    return '<span class="pn-item"><button type="button" class="pn-btn" data-pn="'+m.k+'" aria-expanded="false" aria-haspopup="true" aria-controls="pd-'+m.k+'">'+lab+' <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><div class="pdrop" id="pd-'+m.k+'" hidden>'+m.html+'</div></span>';
+  }).join('')+'<span class="pn-item"><span class="pn-link" style="cursor:default" aria-hidden="true"></span></span></nav>';
+}
+function pmobHTML(){
+  var ms=pnMenus();
+  var lang=['ko','en','zh'].map(function(l){return '<button type="button" data-lang="'+l+'" aria-pressed="'+(LANG===l)+'">'+({ko:'한국어',en:'English',zh:'中文'})[l]+'</button>'}).join('');
+  return '<div class="pmob" id="pmob" hidden>'+ms.map(function(m){
+    var lab=L3(m.ko,m.en,m.zh);
+    if(m.solo)return '<button type="button" class="pm-solo" data-go="home">'+lab+'</button>';
+    return '<details><summary>'+lab+'</summary><div class="pm-list">'+m.html+'</div></details>';
+  }).join('')+'<div class="pm-lang" role="group" aria-label="'+L3('언어','Language','语言')+'">'+lang+'</div></div>';
+}
+function pnClose(){$$('.pdrop').forEach(function(d){d.hidden=true});$$('.pn-btn').forEach(function(b){b.setAttribute('aria-expanded','false')});var pm=$('#pmob');if(pm)pm.hidden=true;var mb=$('#pnm');if(mb)mb.setAttribute('aria-expanded','false')}
+function pnJump(id){
+  pnClose();
+  var go1=function(){
+    var t=null;
+    if(id==='finder-pop'){F.sort='rec';var s=$('#fsort');if(s)s.value='rec';t=$('#finder')}
+    else if(id==='finder-month'){F.month=new Date().getMonth()+1;F.sort='rec';var s2=$('#fsort');if(s2)s2.value='rec';$$('#fmonths button').forEach(function(x){x.setAttribute('aria-pressed',parseInt(x.getAttribute('data-m'),10)===F.month?'true':'false')});if(typeof drawCards==='function')drawCards();t=$('#finder')}
+    else t=document.getElementById(id);
+    if(t)t.scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'start'});
+    gaEv('nav_click',{target:id,language:LANG});
+  };
+  if(CUR!=='home'){go('home');setTimeout(go1,350)}else go1();
+}
+function wirePnav(){
+  $$('.pn-btn').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.stopPropagation();
+      var d=document.getElementById('pd-'+b.getAttribute('data-pn'));var open=d.hidden;
+      pnClose();if(open){d.hidden=false;b.setAttribute('aria-expanded','true')}
+    });
+  });
+  var pnm=$('#pnm'),pm=$('#pmob');
+  if(pnm&&pm)pnm.addEventListener('click',function(e){e.stopPropagation();var o=pm.hidden;pnClose();pm.hidden=!o;pnm.setAttribute('aria-expanded',o?'true':'false')});
+}
+document.addEventListener('click',function(e){
+  var j=e.target.closest&&e.target.closest('[data-pnjump]');
+  if(j){e.preventDefault();pnJump(j.getAttribute('data-pnjump'));return}
+  var a=e.target.closest&&e.target.closest('[data-pnaff]');
+  if(a){gaEv('booking_click',{partner:a.getAttribute('data-pnaff'),destination_id:(CUR&&CUR!=='home')?CUR:'',placement:'nav'});setTimeout(pnClose,0);return}
+  if(!(e.target.closest&&(e.target.closest('.pdrop')||e.target.closest('.pn-btn')||e.target.closest('.pmob')||e.target.closest('#pnm'))))pnClose();
+},true);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var open=$$('.pn-btn').filter(function(b){return b.getAttribute('aria-expanded')==='true'})[0];pnClose();if(open)open.focus()}});
 function renderTop(active){
   var cv=active==='home'?null:cvById(active);
   var menu=megaHTML();
   $('#top').innerHTML='<a class="skip" href="#view" data-skip="1">'+L3('본문 바로가기','Skip to content','跳到正文')+'</a><nav class="top-in" aria-label="'+L3('사이트 메뉴','Site menu','网站菜单')+'"><button class="brand" type="button" data-go="home" aria-label="홈으로">'+brandSVG()+'<span>여행 백서</span></button>'+
-   '<span class="topori">'+originSeg('small')+'</span><div class="menuwrap"><button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="mpanel">여행지 <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>'+menu+'</div>'+
+   '<span class="topori">'+originSeg('small')+'</span>'+pnavHTML()+'<span class="pnav-m"><button class="mbtn" id="pnm" type="button" aria-expanded="false" aria-controls="pmob" aria-label="'+L3('메뉴 열기','Open menu','打开菜单')+'">'+L3('메뉴','Menu','菜单')+' <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></span><div class="menuwrap"><button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="mpanel">여행지 <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>'+menu+'</div>'+
    '<span class="madeby">Made by 세훈 for 영숙</span>'+
    (cv?'<div class="srch"><input id="gsearch" type="search" placeholder="여행지 검색 (예: 발리, 직항, 겨울)" aria-label="여행지 검색" autocomplete="off"><ul class="sres" id="sres" role="listbox" hidden></ul></div>':'<span class="sp"></span>')+
-   (cv?'<span class="crumb"><a href="'+urlFor('home')+'" data-go="home">홈</a><i>/</i><span>'+esc(cv.region)+'</span><i>/</i><b>'+esc(cv.ko)+'</b></span>':'')+'<span class="topl">'+langSeg()+'</span></nav>';
+   (cv?'<span class="crumb"><a href="'+urlFor('home')+'" data-go="home">홈</a><i>/</i><span>'+esc(cv.region)+'</span><i>/</i><b>'+esc(cv.ko)+'</b></span>':'')+'<span class="topl">'+langSeg()+'</span>'+pmobHTML()+'</nav>';
   var mb=$('#mbtn'),mp=$('#mpanel');
   mb.addEventListener('click',function(e){e.stopPropagation();var o=mp.hidden;mp.hidden=!o;mb.setAttribute('aria-expanded',o?'true':'false')});
   mp.addEventListener('click',function(e){if(e.target.closest('a'))mp.hidden=true,mb.setAttribute('aria-expanded','false')});
-  wireMega();
+  wireMega();wirePnav();
   if(cv)wireSearch($('#gsearch'),$('#sres'));
 }
 document.addEventListener('click',function(e){var mp=$('#mpanel');if(mp&&!mp.hidden&&!e.target.closest('.menuwrap')){mp.hidden=true;var mb=$('#mbtn');if(mb)mb.setAttribute('aria-expanded','false')}});
