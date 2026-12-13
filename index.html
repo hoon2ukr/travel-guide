@@ -1267,7 +1267,7 @@ function legalNav(cls){
   return '<nav class="'+cls+'" data-notr="1" aria-label="'+L3('사이트 정보','Site information','网站信息')+'">'+LEGAL.map(function(x){return '<a href="'+legalHref(x[0])+'">'+L3(x[1],x[2],x[3])+'</a>'}).join('')+'</nav>';
 }
 /* 홈 맨 아래 Travel Resources(Gumroad 자체 상품). 공개 URL이 없는 상품만 버튼 없이 Coming Soon */
-var KOED='<article class="rcard" style="border-color:#0b7285"><span class="rbadge" style="background:#0b7285;color:#fff">한국어판</span><h3>말레이시아 이민 마스터 가이드 (한국어판)</h3><p>KL 이주 첫 90일부터 비자 자본금, 지역별 월세, 3.5개월 보증금, 학교·병원·생활비까지 61쪽을 한국어로 정리했습니다.</p><p class="rprice">가격: <b>₩19,900</b></p><a class="rbtn" href="https://litt.ly/honestreviewnote?utm_source=travel_guide&amp;utm_medium=web&amp;utm_campaign=resources_ko" target="_blank" rel="noopener noreferrer">리틀리에서 구매하기</a></article>';
+var KOED='<article class="rcard" style="border-color:#0b7285"><span class="rbadge" style="background:#0b7285;color:#fff">한국어판</span><h3>말레이시아 이민 마스터 가이드 (한국어판)</h3><p>KL 이주 첫 90일부터 비자 자본금, 지역별 월세, 3.5개월 보증금, 학교·병원·생활비까지 43쪽을 한국어로 정리했습니다.</p><p class="rprice">가격: <b>₩19,900</b></p><a class="rbtn" href="https://litt.ly/honestreviewnote?utm_source=travel_guide&amp;utm_medium=web&amp;utm_campaign=resources_ko" target="_blank" rel="noopener noreferrer">리틀리에서 구매하기</a></article>';
 function resourcesSection(){
   try{
     if(!(AFF&&AFF.products))return '';
@@ -1744,7 +1744,7 @@ function renderTop(active){
   var menu=megaHTML();
   $('#top').innerHTML='<a class="skip" href="#view" data-skip="1">'+L3('본문 바로가기','Skip to content','跳到正文')+'</a><nav class="top-in" aria-label="'+L3('사이트 메뉴','Site menu','网站菜单')+'"><button class="brand" type="button" data-go="home" aria-label="홈으로">'+brandSVG()+'<span>여행 백서</span></button>'+
    '<span class="topori">'+originSeg('small')+'</span>'+pnavHTML()+'<span class="pnav-m"><button class="mbtn" id="pnm" type="button" aria-expanded="false" aria-controls="pmob" aria-label="'+L3('메뉴 열기','Open menu','打开菜单')+'">'+L3('메뉴','Menu','菜单')+' <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></span><div class="menuwrap"><button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="mpanel">여행지 <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>'+menu+'</div>'+
-   '<span class="madeby">Made by 세훈 for 영숙</span>'+
+   '<span class="madeby">Honest Review Note</span>'+
    (cv?'<div class="srch"><input id="gsearch" type="search" placeholder="여행지 검색 (예: 발리, 직항, 겨울)" aria-label="여행지 검색" autocomplete="off"><ul class="sres" id="sres" role="listbox" hidden></ul></div>':'<span class="sp"></span>')+
    (cv?'<span class="crumb"><a href="'+urlFor('home')+'" data-go="home">홈</a><i>/</i><span>'+esc(cv.region)+'</span><i>/</i><b>'+esc(cv.ko)+'</b></span>':'')+'<span class="topl">'+langSeg()+'</span>'+pmobHTML()+'</nav>';
   var mb=$('#mbtn'),mp=$('#mpanel');
@@ -1884,7 +1884,8 @@ function bookingHTML(c){
   try{
     if(!(AFF&&AFF.anyLive&&AFF.anyLive()))return '';
     var ks=['klook','amazon'].filter(function(k){return AFF.isLive(k)});if(!ks.length)return '';
-    return '<section class="pbook" id="pbook" data-notr="1"><h3>'+L3('예약·준비하기','Book & prepare','预订与准备')+'</h3><p class="pb-why">'+L3('이 여행지 자료를 바탕으로 한 안내입니다.','Notes based on this destination\'s data.','基于该目的地资料的说明。')+'</p><div class="pb-grid">'+ks.map(function(k){var o=AFFOFFER[k],l=affLink(k,o.url);return '<a class="pb-card" href="'+esc(l.href)+'" target="_blank" rel="'+l.rel+'" data-bk="'+k+'" data-bkdest="'+c.id+'"><b>'+esc(L3(o.t[0],o.t[1],o.t[2]))+'</b><span>'+bookWhy(c,k)+'</span></a>'}).join('')+'</div><p class="note" style="margin:10px 0 0">'+L3('제휴 링크입니다. 이용자가 내는 금액은 같고 운영자가 수수료를 받을 수 있습니다.','Affiliate links. You pay the same and the operator may earn a commission.','联盟链接。你支付的金额不变，运营者可能获得佣金。')+' <a href="affiliate-disclosure/'+(LANG==='ko'?'':'?lang='+LANG)+'">'+L3('제휴 고지','Disclosure','披露')+'</a></p></section>';
+    var dp=DESTPROD[c.id]||[];
+    return '<section class="pbook" id="pbook" data-notr="1"><h3>'+L3('예약·준비하기','Book & prepare','预订与准备')+'</h3><p class="pb-why">'+L3('이 여행지 자료를 바탕으로 한 안내입니다.','Notes based on this destination\'s data.','基于该目的地资料的说明。')+'</p><div class="pb-grid">'+ks.map(function(k){var o=AFFOFFER[k],u=(k==='klook')?klookDeepUrl(c.en||c.ko):o.url,l=affLink(k,u);return '<a class="pb-card" href="'+esc(l.href)+'" target="_blank" rel="'+l.rel+'" data-bk="'+k+'" data-bkdest="'+c.id+'"><b>'+esc(L3(o.t[0],o.t[1],o.t[2]))+'</b><span>'+bookWhy(c,k)+'</span></a>'}).join('')+dp.map(function(p){return '<a class="pb-card" href="'+esc(p.u)+'" target="_blank" rel="noopener noreferrer" data-bk="own" data-bkdest="'+c.id+'"><b>'+esc(p.t)+'</b><span>'+esc(L3(p.d[0],p.d[1],p.d[2]))+'</span></a>'}).join('')+'</div><p class="note" style="margin:10px 0 0">'+L3('제휴 링크입니다. 이용자가 내는 금액은 같고 운영자가 수수료를 받을 수 있습니다.','Affiliate links. You pay the same and the operator may earn a commission.','联盟链接。你支付的金额不变，运营者可能获得佣金。')+(dp.length?L3(' 운영자가 직접 만든 자료 링크는 제휴가 아닙니다.',' Links to the operator\'s own guides are not affiliate links.',' 运营者自有指南的链接不是联盟链接。'):'')+' <a href="affiliate-disclosure/'+(LANG==='ko'?'':'?lang='+LANG)+'">'+L3('제휴 고지','Disclosure','披露')+'</a></p></section>';
   }catch(e){return ''}
 }
 /* 비슷한 여행지: 같은 권역·스타일·예산대·비행시간이 가까운 곳 2~3곳 */
@@ -2126,8 +2127,31 @@ function savedRender(){
 }
 /* ---------- 제휴 슬롯: 제휴가 하나라도 켜졌을 때만 렌더링, 꺼져 있으면 아무것도 만들지 않는다 ---------- */
 /* 제휴 사업자별 CTA 문구. 여기 없는 사업자는 이름만으로 일반 링크를 만든다. */
+/* Klook: 여행지 이름으로 검색 결과를 연다. 루트(/)는 차단되지만 /search/result/ 는 열린다(2026-12-14 확인).
+   aid 같은 제휴 파라미터는 affLink 가 붙인다. */
+function klookDeepUrl(q){
+  var s=String(q==null?'':q).trim();
+  return 'https://www.klook.com/search/result/'+(s?'?query='+encodeURIComponent(s):'');
+}
+/* 여행지별 운영자 자료(제휴 아님). 해당 여행지에만 카드가 붙고, 홈·자료실은 자기 상품 목록을 딸로 쓴다. */
+var DESTPROD={
+  kl:[
+    {t:'Kuala Lumpur Arrival Kit 2027',u:'https://hooniverse67.gumroad.com/l/kuala-lumpur-arrival-kit-2027?utm_source=travel_guide&utm_medium=web&utm_campaign=dest_kl',
+     d:['KL에 도착한 뒤 첫 90일 안내 · 43쪽 · $4.90','The first 90 days after landing in KL · 43 pages · US$4.90','抵达吉隆坡后头90天指南 · 43页 · US$4.90']},
+    {t:'Kuala Lumpur: A Field Guide to the City 2026',u:'https://hooniverse67.gumroad.com/l/kuala-lumpur-field-guide-2026?utm_source=travel_guide&utm_medium=web&utm_campaign=dest_kl',
+     d:['KL 시내 가이드 · 49쪽 · $6.90','A field guide to the city · 49 pages · US$6.90','吉隆坡市区指南 · 49页 · US$6.90']},
+    {t:'말레이시아 이민 마스터 가이드 (한국어판)',u:'https://litt.ly/honestreviewnote?utm_source=travel_guide&utm_medium=web&utm_campaign=dest_kl',
+     d:['한국어판 · 43쪽 · ₩19,900','Korean edition · 43 pages · ₩19,900','韩语版 · 43页 · ₩19,900']}
+  ],
+  maldives:[
+    {t:'Maldives Couple Travel Guide 2027',u:'https://hooniverse67.gumroad.com/l/maldives-couple-guide?utm_source=travel_guide&utm_medium=web&utm_campaign=dest_maldives',
+     d:['2인 기준 몰디브 가이드 · 46쪽 · $4.90','A Maldives guide for two · 46 pages · US$4.90','2人用马尔代夫指南 · 46页 · US$4.90']},
+    {t:'Maldives on a Budget: Maafushi 5-Night Calculator',u:'https://hooniverse67.gumroad.com/l/maafushi-budget-calculator-2026?utm_source=travel_guide&utm_medium=web&utm_campaign=dest_maldives',
+     d:['마푸시 5박 예산 엑셀 · $4.90','Maafushi 5-night budget workbook · US$4.90','马富希5晚预算Excel · US$4.90']}
+  ]
+};
 var AFFOFFER={
-  klook:{url:'https://www.klook.com/',
+  klook:{url:'https://www.klook.com/search/result/',
     t:['클룩에서 투어·티켓 보기','Tours and tickets on Klook','在Klook预订行程与门票'],
     d:['현지 투어, 입장권, 공항 픽업을 한 화면에서 예약합니다.','Book local tours, attraction tickets and airport transfers in one place.','在同一页面预订当地行程、门票与机场接送。']},
   amazon:{url:'https://www.amazon.com/s?k=travel+essentials',
@@ -2222,7 +2246,7 @@ function countryGroups(){var g={},o=[];COVER.forEach(function(c){var k=c.country
 /* 지구본 아래 국가 목록: 대륙(지역)별로 묶는다 */
 /* 문의처: site.config.js 의 메일을 빌드가 SITE.mail 로 넣는다 */
 function chanHTML(){var ch=(typeof SITE!=='undefined'&&SITE.ch)||[];if(!ch.length)return '';return '<p class="chlinks">'+L3('상세 후기·영상·노트 보기','Reviews, videos and notes','详细评价·视频·笔记')+': '+ch.map(function(x){return '<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer" data-notr="1">'+esc(x[LANG]||x.label)+'</a>'}).join(' · ')+'</p>'}
-function contactHTML(){var m=(typeof SITE!=='undefined'&&SITE.mail)||'';return legalNav('legalnav')+'<p class="madeft">Made by 세훈 for 영숙</p>'+chanHTML()+(m?'<p class="contact">'+L3('웹사이트 관련 문의','Website inquiries','网站相关咨询')+': <a href="mailto:'+esc(m)+'">'+esc(m)+'</a></p>':'')}
+function contactHTML(){var m=(typeof SITE!=='undefined'&&SITE.mail)||'';return legalNav('legalnav')+'<p class="madeft">Honest Review Note</p>'+chanHTML()+(m?'<p class="contact">'+L3('웹사이트 관련 문의','Website inquiries','网站相关咨询')+': <a href="mailto:'+esc(m)+'">'+esc(m)+'</a></p>':'')}
 function legendHTML(cg){
   return REGIONS.map(function(r){
     var l=cg.filter(function(g){return g.list[0].region===r});if(!l.length)return '';
@@ -2248,18 +2272,16 @@ function heatSectionHTML(){
   return h;
 }
 /* ===== 여권 이름 커스텀: 발급인·소지인 (2026-12-09) ===== */
-var PP_KEY='trip-passport-2026';
 var PP={from:'',to:''};
-var PP_DEF={ko:{from:'Honest Review Note',to:'Sehoon & Sonagi'},en:{from:'Honest Review Note',to:'Sehoon & Sonagi'},zh:{from:'Honest Review Note',to:'Sehoon & Sonagi'}};
-var PP_TITLE_DEF={ko:'Sehoon & Sonagi',en:'Sehoon & Sonagi',zh:'Sehoon & Sonagi'};
+var PP_DEF={ko:{from:'Honest Review Note',to:'여행자'},en:{from:'Honest Review Note',to:'Travellers'},zh:{from:'Honest Review Note',to:'旅行者'}};
+var PP_TITLE_DEF={ko:'여행자',en:'Travellers',zh:'旅行者'};
 function ppLang(){return PP_DEF[LANG]?LANG:'ko'}
 function ppClean(s){return String(s==null?'':s).replace(/[&<>"']/g,'').replace(/\s+/g,' ').trim().slice(0,20)}
-function ppSave(){try{localStorage.setItem(PP_KEY,JSON.stringify({from:PP.from,to:PP.to}))}catch(e){}}
+/* 개인화는 주소에 ?from=/?to= 가 들어온 경우에만. 값을 브라우저에 남기면 다음 방문의 기본 홈까지 개인화되므로 저장하지 않는다. */
 function ppLoad(){
   var f='',t='';
   try{var u=new URLSearchParams(location.search);f=ppClean(u.get('from'));t=ppClean(u.get('to'))}catch(e){}
-  if(f||t){PP.from=f;PP.to=t;ppSave();return}
-  try{var s=JSON.parse(localStorage.getItem(PP_KEY)||'{}');PP.from=ppClean(s.from);PP.to=ppClean(s.to)}catch(e){PP.from='';PP.to=''}
+  PP.from=f;PP.to=t;
 }
 function ppName(k){return PP[k]||PP_DEF[ppLang()][k]}
 function ppTitleName(){return PP.to||PP_TITLE_DEF[ppLang()]}
@@ -2282,10 +2304,10 @@ function ppBadgeHTML(k){
     '<svg class="pni" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 19.5h3.6L18.4 9.2a2 2 0 0 0-2.8-2.8L5.3 16.7l-.8 2.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button></span>';
 }
 function ppDedication(){
-  var f=ppName('from'),t=ppName('to'),own=!!PP.from;
-  if(LANG==='en')return 'A travel guide from '+f+(own?' to ':' for ')+t;
-  if(LANG==='zh')return f+'送给'+t+'的旅行指南';
-  return own? f+' 님이 '+t+' 님에게 보내는 여행 백서' : f+'가 '+t+'에게 보내는 2026 여행 백서';
+  var f=ppName('from'),t=ppName('to'),own=!!PP.from||!!PP.to;
+  if(LANG==='en')return own?('A travel guide from '+f+' to '+t):('A world travel guide from '+f);
+  if(LANG==='zh')return own?(f+'送给'+t+'的旅行指南'):('由'+f+'制作的世界旅行指南');
+  return own? (f+' 님이 '+t+' 님에게 보내는 여행 백서') : (f+'가 만든 세계 여행 백서');
 }
 function ppShareIcon(){
   return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1L10.8 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14 11a5 5 0 0 0-7.1 0l-2 2a5 5 0 0 0 7.1 7.1L13.2 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
@@ -2325,7 +2347,7 @@ function ppEdit(k){
     if(save){
       var v=ppClean(inp.value),defs=[PP_DEF[ppLang()][k],PP_TITLE_DEF[ppLang()],PP_DEF.ko[k],PP_TITLE_DEF.ko];
       var nv=(v===''||defs.indexOf(v)>=0)?'':v;
-      if(nv!==PP[k]){PP[k]=nv;ppSave();ppSyncURL();gaEv('customize_passport',{field:k,custom:PP[k]?'yes':'no'})}
+      if(nv!==PP[k]){PP[k]=nv;ppSyncURL();gaEv('customize_passport',{field:k,custom:PP[k]?'yes':'no'})}
     }
     ppRender();
   }
@@ -3073,7 +3095,7 @@ function go(id,noPush,keep){
   document.body.classList.toggle('has-toc',id!=='home');
   stopGlobe();
   killMap();
-  if(id==='home'){if(!keep)CMP={region:'all',country:'all',q:'',sort:'rec'};v.innerHTML=renderHome();document.title=L3('세계 여행 백서 2026 · 한국 출발 89곳 여행지 비교·비자·비용','World Travel Guide 2026 · 89 Destinations from Korea','2026世界旅行指南 · 韩国出发89个目的地');$('#tocol').innerHTML='';window.onscroll=null;renderTop(id);wireFinder();p1Wire();initGlobe()}
+  if(id==='home'){if(!keep)CMP={region:'all',country:'all',q:'',sort:'rec'};v.innerHTML=renderHome();document.title=L3('세계 여행 백서 2026 · 한국 출발 89곳 여행지 비교·비자·비용','World Travel Guide 2027 · 89 Destinations from Korea and Kuala Lumpur','2026世界旅行指南 · 韩国出发89个目的地');$('#tocol').innerHTML='';window.onscroll=null;renderTop(id);wireFinder();p1Wire();initGlobe()}
   else{
     v.innerHTML=renderChapter(id);
     var cv=COVER.filter(function(c){return c.id===id})[0];document.title=L3(cv.ko+' 여행 백서 · 세계 여행 백서 2026',T(cv.ko)+' Travel Guide · World Travel Guide 2026',T(cv.ko)+'旅行指南 · 2026世界旅行指南');
@@ -3142,7 +3164,7 @@ function syncMeta(id){
     var canon=SITE.multi?url:(cv?base+'destinations/'+id+'/':base)+(LANG==='ko'?'':'?lang='+LANG);
     set('link[rel=canonical]','href',canon);
     set('meta[property="og:url"]','content',canon);
-    if(id==='home'){var HD={"ko":"한국 출발 여행자를 위한 2026 세계 여행 백서. 지구본에서 나라를 눌러 고르고, 89곳·42개국의 직항·비행시간, 비자, 숙소, 비용, 안전, 월별 날씨를 인천·쿠알라룸푸르 출발 기준으로 비교하고 챕터별로 읽어 보세요.","en":"A 2026 world travel guide for travellers departing from Korea. Pick a country on the globe and compare 89 destinations in 42 countries: nonstop flights and flight times, visas, hotels, costs, safety and monthly weather, from Incheon or Kuala Lumpur.","zh":"面向韩国出发旅客的2026世界旅行指南。在地球仪上点选国家，按仁川或吉隆坡出发，对比89个目的地（42个国家）的直飞航班与飞行时间、签证、住宿、费用、安全和月度天气。"};var hd=HD[LANG]||HD.ko;
+    if(id==='home'){var HD={"ko":"한국 출발 여행자를 위한 2026 세계 여행 백서. 지구본에서 나라를 눌러 고르고, 89곳·42개국의 직항·비행시간, 비자, 숙소, 비용, 안전, 월별 날씨를 인천·쿠알라룸푸르 출발 기준으로 비교하고 챕터별로 읽어 보세요.","en":"A 2027 world travel guide for travellers departing from Korea or Kuala Lumpur. Pick a country on the globe and compare 89 destinations in 42 countries: nonstop flights and flight times, visas, hotels, costs, safety and monthly weather.","zh":"面向韩国出发旅客的2026世界旅行指南。在地球仪上点选国家，按仁川或吉隆坡出发，对比89个目的地（42个国家）的直飞航班与飞行时间、签证、住宿、费用、安全和月度天气。"};var hd=HD[LANG]||HD.ko;
       set('meta[name=description]','content',hd);set('meta[property="og:description"]','content',hd);set('meta[name="twitter:description"]','content',hd);
       set('meta[property="og:locale"]','content',{ko:'ko_KR',en:'en_US',zh:'zh_CN'}[LANG])}
     set('meta[property="og:title"]','content',title);
