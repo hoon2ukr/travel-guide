@@ -1267,13 +1267,14 @@ function legalNav(cls){
   return '<nav class="'+cls+'" data-notr="1" aria-label="'+L3('사이트 정보','Site information','网站信息')+'">'+LEGAL.map(function(x){return '<a href="'+legalHref(x[0])+'">'+L3(x[1],x[2],x[3])+'</a>'}).join('')+'</nav>';
 }
 /* 홈 맨 아래 Travel Resources(Gumroad 자체 상품). 공개 URL이 없는 상품만 버튼 없이 Coming Soon */
+var KOED='<article class="rcard" style="border-color:#0b7285"><span class="rbadge" style="background:#0b7285;color:#fff">한국어판</span><h3>말레이시아 이민 마스터 가이드 (한국어판)</h3><p>KL 이주 첫 90일부터 비자 자본금, 지역별 월세, 3.5개월 보증금, 학교·병원·생활비까지 61쪽을 한국어로 정리했습니다.</p><p class="rprice">가격: <b>₩19,900</b></p><a class="rbtn" href="https://litt.ly/honestreviewnote?utm_source=travel_guide&amp;utm_medium=web&amp;utm_campaign=resources_ko" target="_blank" rel="noopener noreferrer">리틀리에서 구매하기</a></article>';
 function resourcesSection(){
   try{
     if(!(AFF&&AFF.products))return '';
     var lg=LANG;
     var list=AFF.products();
     var anySoon=list.some(function(p){return p.state!=='available'});
-    var cards=list.map(function(p){
+    var cards=(LANG==='ko'?KOED:'')+list.map(function(p){
       var soon=p.state!=='available';
       return '<article class="rcard"><span class="rbadge'+(soon?' soon':'')+'">'+(soon?'Coming Soon':L3('판매 중','Available','销售中'))+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(AFF.t(p.desc,lg))+'</p><p class="rprice">'+(soon?L3('예정가','Planned price','预定价格'):L3('가격','Price','价格'))+': <b>'+esc(p.priceLabel)+'</b></p>'+
        (soon?'<span class="rbtn off" aria-disabled="true">Coming Soon</span>':'<a class="rbtn" href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">'+L3('Gumroad에서 구매하기','Buy on Gumroad','在Gumroad购买')+'</a>')+'</article>';
@@ -2249,8 +2250,8 @@ function heatSectionHTML(){
 /* ===== 여권 이름 커스텀: 발급인·소지인 (2026-12-09) ===== */
 var PP_KEY='trip-passport-2026';
 var PP={from:'',to:''};
-var PP_DEF={ko:{from:'세훈',to:'영숙'},en:{from:'SEHOON',to:'YEONGSUK'},zh:{from:'世勋',to:'英淑'}};
-var PP_TITLE_DEF={ko:'영숙',en:'Yeongsuk',zh:'英淑'};
+var PP_DEF={ko:{from:'Honest Review Note',to:'Sehoon & Sonagi'},en:{from:'Honest Review Note',to:'Sehoon & Sonagi'},zh:{from:'Honest Review Note',to:'Sehoon & Sonagi'}};
+var PP_TITLE_DEF={ko:'Sehoon & Sonagi',en:'Sehoon & Sonagi',zh:'Sehoon & Sonagi'};
 function ppLang(){return PP_DEF[LANG]?LANG:'ko'}
 function ppClean(s){return String(s==null?'':s).replace(/[&<>"']/g,'').replace(/\s+/g,' ').trim().slice(0,20)}
 function ppSave(){try{localStorage.setItem(PP_KEY,JSON.stringify({from:PP.from,to:PP.to}))}catch(e){}}
@@ -2281,10 +2282,10 @@ function ppBadgeHTML(k){
     '<svg class="pni" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 19.5h3.6L18.4 9.2a2 2 0 0 0-2.8-2.8L5.3 16.7l-.8 2.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button></span>';
 }
 function ppDedication(){
-  var f=ppName('from'),t=ppName('to');
-  if(LANG==='en')return 'A travel guide from '+f+' to '+t;
+  var f=ppName('from'),t=ppName('to'),own=!!PP.from;
+  if(LANG==='en')return 'A travel guide from '+f+(own?' to ':' for ')+t;
   if(LANG==='zh')return f+'送给'+t+'的旅行指南';
-  return f+' 님이 '+t+' 님에게 보내는 여행 백서';
+  return own? f+' 님이 '+t+' 님에게 보내는 여행 백서' : f+'가 '+t+'에게 보내는 2026 여행 백서';
 }
 function ppShareIcon(){
   return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1L10.8 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14 11a5 5 0 0 0-7.1 0l-2 2a5 5 0 0 0 7.1 7.1L13.2 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
