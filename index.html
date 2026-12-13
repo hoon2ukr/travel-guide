@@ -3098,7 +3098,7 @@ function go(id,noPush,keep){
   if(id==='home'){if(!keep)CMP={region:'all',country:'all',q:'',sort:'rec'};v.innerHTML=renderHome();document.title=L3('세계 여행 백서 2026 · 한국 출발 89곳 여행지 비교·비자·비용','World Travel Guide 2027 · 89 Destinations from Korea and Kuala Lumpur','2026世界旅行指南 · 韩国出发89个目的地');$('#tocol').innerHTML='';window.onscroll=null;renderTop(id);wireFinder();p1Wire();initGlobe()}
   else{
     v.innerHTML=renderChapter(id);
-    var cv=COVER.filter(function(c){return c.id===id})[0];document.title=L3(cv.ko+' 여행 백서 · 세계 여행 백서 2026',T(cv.ko)+' Travel Guide · World Travel Guide 2026',T(cv.ko)+'旅行指南 · 2026世界旅行指南');
+    var cv=COVER.filter(function(c){return c.id===id})[0];document.title=L3(cv.ko+' 여행 백서 · 세계 여행 백서 2026',T(cv.ko)+' Travel Guide · World Travel Guide 2027',T(cv.ko)+'旅行指南 · 2026世界旅行指南');
     var c=DATA.filter(function(d){return d.id===id})[0];
     renderTop(id);
     var rest=CH_REST;CH_REST=null;
