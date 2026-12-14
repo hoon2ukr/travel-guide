@@ -1267,7 +1267,7 @@ function legalNav(cls){
   return '<nav class="'+cls+'" data-notr="1" aria-label="'+L3('사이트 정보','Site information','网站信息')+'">'+LEGAL.map(function(x){return '<a href="'+legalHref(x[0])+'">'+L3(x[1],x[2],x[3])+'</a>'}).join('')+'</nav>';
 }
 /* 홈 맨 아래 Travel Resources(Gumroad 자체 상품). 공개 URL이 없는 상품만 버튼 없이 Coming Soon */
-var KOED='<article class="rcard" style="border-color:#0b7285"><span class="rbadge" style="background:#0b7285;color:#fff">한국어판</span><h3>말레이시아 이민 마스터 가이드 (한국어판)</h3><p>KL 이주 첫 90일부터 비자 자본금, 지역별 월세, 3.5개월 보증금, 학교·병원·생활비까지 43쪽을 한국어로 정리했습니다.</p><p class="rprice">가격: <b>₩19,900</b></p><a class="rbtn" href="https://litt.ly/honestreviewnote?utm_source=travel_guide&amp;utm_medium=web&amp;utm_campaign=resources_ko" target="_blank" rel="noopener noreferrer">리틀리에서 구매하기</a></article>';
+var KOED='<article class="rcard" style="border-color:#0b7285"><span class="rbadge" style="background:#0b7285;color:#fff">한국어판</span><h3>말레이시아 이민 마스터 가이드 (한국어판)</h3><p>KL 이주 첫 90일부터 비자 자본금, 지역별 월세, 3.5개월 보증금, 학교·병원·생활비까지 59쪽으로 정리한 2026년 12월 전면개정판(v5)입니다. 한 번 구매하면 이후 개정판을 무료로 업데이트해 드립니다.</p><p class="rprice">가격: <b>₩19,900</b></p><a class="rbtn" href="https://litt.ly/honestreviewnote/sale/QAsvB7C?utm_source=travel_guide&amp;utm_medium=web&amp;utm_campaign=resources_ko" target="_blank" rel="noopener noreferrer">리틀리에서 구매하기</a></article>';
 function resourcesSection(){
   try{
     if(!(AFF&&AFF.products))return '';
@@ -2140,8 +2140,8 @@ var DESTPROD={
      d:['KL에 도착한 뒤 첫 90일 안내 · 43쪽 · $4.90','The first 90 days after landing in KL · 43 pages · US$4.90','抵达吉隆坡后头90天指南 · 43页 · US$4.90']},
     {t:'Kuala Lumpur: A Field Guide to the City 2026',u:'https://hooniverse67.gumroad.com/l/kuala-lumpur-field-guide-2026?utm_source=travel_guide&utm_medium=web&utm_campaign=dest_kl',
      d:['KL 시내 가이드 · 49쪽 · $6.90','A field guide to the city · 49 pages · US$6.90','吉隆坡市区指南 · 49页 · US$6.90']},
-    {t:'말레이시아 이민 마스터 가이드 (한국어판)',u:'https://litt.ly/honestreviewnote?utm_source=travel_guide&utm_medium=web&utm_campaign=dest_kl',
-     d:['한국어판 · 43쪽 · ₩19,900','Korean edition · 43 pages · ₩19,900','韩语版 · 43页 · ₩19,900']}
+    {t:'말레이시아 이민 마스터 가이드 (한국어판, 59쪽·v5)',u:'https://litt.ly/honestreviewnote/sale/QAsvB7C?utm_source=travel_guide&utm_medium=web&utm_campaign=dest_kl',
+     d:['한국어판 59쪽 · 전면개정 v5 · ₩19,900','Korean edition, 59 pages · revised v5 · ₩19,900','韩语版59页 · 修订版v5 · ₩19,900']}
   ],
   maldives:[
     {t:'Maldives Couple Travel Guide 2027',u:'https://hooniverse67.gumroad.com/l/maldives-couple-guide?utm_source=travel_guide&utm_medium=web&utm_campaign=dest_maldives',
@@ -2414,7 +2414,7 @@ function renderHome(){
   h+='<div class="lazy-sec" id="lz-cmp" data-lz="cmp" style="min-height:900px"></div>'+
    resourcesSection()+
    '<div class="lazy-sec" id="lz-heat" data-lz="heat" style="min-height:2400px"></div>'+
-   '<footer>여행 백서 · 2026-12-11 · 가격·운항·입국 규정은 예약 전 다시 확인하세요. 이 문서는 정보 제공용이며 여행 중 발생한 손해를 보장하지 않습니다. 지도 © Natural Earth, 지도 타일 © OpenStreetMap 기여자.'+lvHTML()+contactHTML()+'</footer>';
+   '<footer>여행 백서 · 2026-12-14 · 가격·운항·입국 규정은 예약 전 다시 확인하세요. 이 문서는 정보 제공용이며 여행 중 발생한 손해를 보장하지 않습니다. 지도 © Natural Earth, 지도 타일 © OpenStreetMap 기여자.'+lvHTML()+contactHTML()+'</footer>';
   return h;
 }
 var STAMPC={"대만":["대만","TWN","台湾"],"일본":["일본","JPN","日本"],"중국":["중국","CHN","中国"],"몽골":["몽골","MNG","蒙古"],"인도네시아":["인니","IDN","印尼"],"베트남":["베트남","VNM","越南"],"태국":["태국","THA","泰国"],"필리핀":["필리","PHL","菲律"],"싱가포르":["싱가","SGP","新加"],"말레이시아":["말련","MYS","马来"],"몰디브":["몰디","MDV","马尔"],"스리랑카":["스리","LKA","斯里"],"인도":["인도","IND","印度"],"호주":["호주","AUS","澳洲"],"이탈리아":["이탈","ITA","意大"],"스페인":["스페","ESP","西班"],"스위스":["스위스","CHE","瑞士"],"영국":["영국","GBR","英国"],"프랑스":["프랑","FRA","法国"],"터키":["터키","TUR","土耳"],"아랍에미리트":["UAE","UAE","阿联"],"이집트":["이집","EGY","埃及"],"홍콩":["홍콩","HKG","香港"],"미국":["미국","USA","美国"],"한국":["한국","KOR","韩国"],"캄보디아":["캄보","KHM","柬埔"],"라오스":["라오","LAO","老挝"],"뉴질랜드":["뉴질","NZL","新西"],"체코":["체코","CZE","捷克"],"헝가리":["헝가","HUN","匈牙"],"포르투갈":["포르","PRT","葡萄"],"그리스":["그리스","GRC","希腊"],"네덜란드":["네덜","NLD","荷兰"],"독일":["독일","DEU","德国"],"괌·사이판(미국령)":["괌·사이판","GUM·SPN","关岛·塞班"],"캐나다":["캐나","CAN","加拿"],"멕시코":["멕시","MEX","墨西"],"모로코":["모로","MAR","摩洛"],"요르단":["요르","JOR","约旦"],"우즈베키스탄":["우즈","UZB","乌兹"],"카자흐스탄":["카자","KAZ","哈萨"],"네팔":["네팔","NPL","尼泊"]};
@@ -3033,7 +3033,7 @@ function renderChapter(id){
   return '<article class="chapter">'+head(c,cv)+affDestCTA(cv)+kb+'<nav class="mtoc" id="mtoc" aria-label="이 챕터의 목차"></nav>'+secs+'<div id="ch-rest" style="min-height:2400px"></div>'+similarHTML(cv)+
    (sameC.length?'<section class="related" aria-label="같은 나라의 다른 여행지"><h3>'+esc(T(cv.country))+L3(' 다른 여행지',' — more destinations',' 的其他目的地')+'</h3><div class="rel-row">'+sameC.map(function(x){return '<a class="rel" href="'+urlFor(x.id)+'" data-go="'+x.id+'"><i style="background:'+x.accent+'"></i><span>'+esc(x.ko)+'</span></a>'}).join('')+'</div></section>':'')+
    '<div class="nextup"><a class="nx" href="'+urlFor(prev.id)+'" data-go="'+prev.id+'"><small>'+esc(cv.region)+L3(' 이전',' · previous',' · 上一个')+'</small><b>'+esc(prev.ko)+'</b></a><a class="nx" href="'+urlFor('home')+'" data-go="home"><small>'+L3('전체 목록','All destinations','全部目的地')+'</small><b>'+L3('홈으로','Back to home','返回首页')+'</b></a><a class="nx" href="'+urlFor(next.id)+'" data-go="'+next.id+'"><small>'+esc(cv.region)+L3(' 다음',' · next',' · 下一个')+'</small><b>'+esc(next.ko)+'</b></a></div>'+
-   '</article><footer>'+esc(T(c.ko))+' '+esc(T(c.rev?'여행 백서 · '+c.rev+' 개정 · 가격·운항·입국 규정은 예약 전 다시 확인하세요. 이 문서는 정보 제공용이며 여행 중 발생한 손해를 보장하지 않습니다.':'여행 백서 · 2026-12-11 개정 · 가격·운항·입국 규정은 예약 전 다시 확인하세요. 이 문서는 정보 제공용이며 여행 중 발생한 손해를 보장하지 않습니다.'))+contactHTML()+'</footer>';
+   '</article><footer>'+esc(T(c.ko))+' '+esc(T(c.rev?'여행 백서 · '+c.rev+' 개정 · 가격·운항·입국 규정은 예약 전 다시 확인하세요. 이 문서는 정보 제공용이며 여행 중 발생한 손해를 보장하지 않습니다.':'여행 백서 · 2026-12-14 개정 · 가격·운항·입국 규정은 예약 전 다시 확인하세요. 이 문서는 정보 제공용이며 여행 중 발생한 손해를 보장하지 않습니다.'))+contactHTML()+'</footer>';
 }
 function buildToc(){
   var secs=$$('main section[data-t]');

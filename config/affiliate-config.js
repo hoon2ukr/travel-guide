@@ -192,9 +192,9 @@
         title: 'Malaysia Relocation Master Guide 2026',
         price: 14.0, priceLabel: '$14.00', url: 'https://hooniverse67.gumroad.com/l/malaysia-relocation-master-guide-2026',
         desc: {
-          ko: '말레이시아 이주 61쪽. MM2H·PVIP·취업비자 조건과 비용, KL 다섯 지구 월세, 임대·매매, 학교·병원, 실제 생활비를 2026년 수치로.',
-          en: 'A 61-page relocation guide: MM2H, PVIP and work passes with 2026 costs, five KL districts by rent, renting and buying, schools, hospitals.',
-          zh: '61页的马来西亚移居指南：MM2H、PVIP与工作签证的2026年条件与费用、五个街区租金、学校、医院与生活费用。'
+          ko: '말레이시아 이주 63쪽(2026년 12월 전면개정판 v5). MM2H·PVIP·취업비자 조건과 비용, KL 다섯 지구 월세, 임대·매매, 학교·병원, 실제 생활비를 2026년 수치로. 한 번 사면 이후 개정판은 무료.',
+          en: 'A 63-page relocation guide, revised in December 2026 (v5): MM2H, PVIP and work passes with 2026 costs, five KL districts by rent, renting and buying, schools, hospitals. Later editions are free.',
+          zh: '63页的马来西亚移居指南，2026年12月全面修订（v5）：MM2H、PVIP与工作签证的2026年条件与费用、五个街区租金、学校、医院与生活费用。后续修订版免费。'
         }
       },
       {
@@ -202,9 +202,9 @@
         title: 'Malaysia Relocation + KL Field Guide Bundle',
         price: 24.0, priceLabel: '$24.00', url: 'https://hooniverse67.gumroad.com/l/malaysia-relocation-kl-field-guide-bundle',
         desc: {
-          ko: '이주 가이드 61쪽과 KL 시내 가이드 49쪽, 마푸시 계산기를 한 번에. 따로 사는 것보다 쌉니다(정가 $25.80).',
-          en: 'The 61-page relocation guide, the 49-page KL field guide and the Maafushi calculator in one download (list US$25.80).',
-          zh: '61页移居指南、49页吉隆坡市区指南与马富希计算器一次下载（原价US$25.80）。'
+          ko: '이주 가이드 63쪽과 KL 시내 가이드 49쪽, 마푸시 계산기를 한 번에. 따로 사는 것보다 쌉니다(정가 $25.80).',
+          en: 'The 63-page relocation guide, the 49-page KL field guide and the Maafushi calculator in one download (list US$25.80).',
+          zh: '63页移居指南、49页吉隆坡市区指南与马富希计算器一次下载（原价US$25.80）。'
         }
       },
       {
