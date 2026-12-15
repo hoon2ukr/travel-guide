@@ -1205,7 +1205,8 @@ input[type=checkbox]{width:16px;height:16px}
 .issuer .pn:hover .pni,.issuer .pn:focus-visible .pni{opacity:1}
 @media (max-width:640px){.quick{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent)}}
 /* ===== 홈 상단 판매 동선 (2026-12-15): 운영자 한 줄 + CTA 2개 ===== */
-.opstrip{margin:22px 0 0;padding:16px 18px;border:1.5px solid var(--edge);border-radius:14px;background:color-mix(in srgb,var(--panel) 88%,var(--bg));display:grid;gap:14px}
+.hero .opstrip{grid-column:1/-1;margin:0}
+.opstrip{padding:16px 18px;border:1.5px solid var(--edge);border-radius:14px;background:color-mix(in srgb,var(--panel) 88%,var(--bg));display:grid;gap:14px}
 @media (min-width:860px){.opstrip{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:26px;padding:18px 22px}}
 .op-kick{margin:0 0 7px;font:700 10.5px/1.1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--stampink)}
 .op-line{margin:0;font-family:var(--display);font-weight:700;font-size:16.5px;line-height:1.55;color:var(--ink);letter-spacing:-.01em;max-width:56ch}
@@ -1220,6 +1221,7 @@ input[type=checkbox]{width:16px;height:16px}
 .opbtn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 @media (prefers-color-scheme:dark){.opbtn.free:hover,.opbtn.free:focus-visible{background:color-mix(in srgb,var(--sel) 78%,#fff);color:#0A171D}}
 @media (max-width:640px){.op-cta{grid-template-columns:1fr}.op-line{font-size:15.5px}.opstrip{padding:14px 15px}}
+@media (max-width:959px){.hero .opstrip{order:5}.hero .hero-r{order:6}.hero .herosearch{order:7}.hero .quick{order:8}}
 </style>
 </head>
 <body data-c="home">
@@ -2434,8 +2436,7 @@ function renderHome(){
    '</div><div class="hero-r"><div class="globe-card" id="gcard"><canvas id="gcv" role="img" aria-label="여행 백서가 있는 나라가 색으로 표시된 지구본. 나라를 누르면 여행 정보가 열립니다."></canvas><div class="g-tip" id="gtip" hidden></div>'+
    '<div class="g-bar"><div class="seg" role="group" aria-label="지도 보기"><button type="button" data-gmode="globe" aria-pressed="true">지구본</button><button type="button" data-gmode="flat" aria-pressed="false">평면 지도</button></div><button type="button" class="gb" id="gauto" aria-pressed="true">자동 회전</button><button type="button" class="gb" id="grand">아무 데나 가기</button></div>'+
    '<div class="g-pop" id="gpop" hidden></div></div><div class="entry-stamp" id="estamp" aria-hidden="true"><b>'+ORG().code+'</b><span>DEPARTURE</span></div>'+
-   '<div class="g-legend" id="glegend" role="group" aria-label="여행 백서가 있는 나라">'+legendHTML(cg)+'</div></div></section>';
-  h+=opStripHTML();
+   '<div class="g-legend" id="glegend" role="group" aria-label="여행 백서가 있는 나라">'+legendHTML(cg)+'</div></div>'+opStripHTML()+'</section>';
   h+='<section class="finder" id="finder"><div class="fhead"><h2>가고 싶은 곳을 골라 보세요'+helpBtn('fnd')+'</h2>'+helpBox('fnd',L3('<b>이렇게 쓰세요</b><ol><li>위쪽에서 <b>떠나는 달</b>, <b>지역</b>, <b>스타일</b>을 고르면 카드가 조건에 맞게 걸러집니다. 달에 따라 카드의 \'최적기·가능\' 표시도 바뀝니다.</li><li><b>비행시간</b>, <b>직항만</b>, <b>찜한 곳만</b>, <b>정렬</b>로 더 좁힐 수 있습니다.</li><li>카드의 <b>하트</b>는 찜, <b>비교 담기</b>는 2~3곳을 나란히 비교, 카드를 누르면 상세 페이지가 열립니다.</li><li>비교 담기를 2곳 이상 하면 이 아래에 <b>비교표</b>가 나타납니다.</li></ol>','<b>How to use</b><ol><li>Pick a <b>month</b>, <b>region</b> and <b>style</b> above to filter the cards. The card\'s season tag changes with the month.</li><li>Narrow further with <b>flight time</b>, <b>nonstop only</b>, <b>saved only</b> and <b>sort</b>.</li><li>The <b>heart</b> saves a card, <b>Compare</b> adds it to a side-by-side table, and tapping the card opens its page.</li><li>Once 2 or more are added to Compare, a <b>comparison table</b> appears right below.</li></ol>','<b>使用方法</b><ol><li>在上方选择<b>月份</b>、<b>区域</b>和<b>风格</b>来筛选卡片，卡片的季节标签会随月份变化。</li><li>还可按<b>飞行时间</b>、<b>仅直飞</b>、<b>仅看收藏</b>和<b>排序</b>进一步缩小范围。</li><li><b>心形</b>用于收藏，<b>加入对比</b>用于并排比较，点击卡片打开详情页。</li><li>加入对比2处及以上后，下方会出现<b>对比表</b>。</li></ol>'))+'<p class="lead" id="fcount"></p></div>'+
    '<div class="fbar"><div class="months" id="fmonths" role="group" aria-label="떠나는 달">'+[1,2,3,4,5,6,7,8,9,10,11,12].map(function(m){return '<button type="button" data-m="'+m+'" aria-pressed="'+(m===F.month)+'">'+MONS(m)+'</button>'}).join('')+'</div>'+
    '<div class="frow"><div class="chips" id="fregion" role="group" aria-label="지역"><button type="button" data-v="all" aria-pressed="true">전체 지역</button>'+REGIONS.map(function(r){return '<button type="button" data-v="'+esc(r)+'" aria-pressed="false">'+esc(r)+'</button>'}).join('')+'</div></div>'+
