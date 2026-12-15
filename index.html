@@ -1204,6 +1204,22 @@ input[type=checkbox]{width:16px;height:16px}
 .issuer .pni{width:14px;height:14px;opacity:.8}
 .issuer .pn:hover .pni,.issuer .pn:focus-visible .pni{opacity:1}
 @media (max-width:640px){.quick{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent)}}
+/* ===== 홈 상단 판매 동선 (2026-12-15): 운영자 한 줄 + CTA 2개 ===== */
+.opstrip{margin:22px 0 0;padding:16px 18px;border:1.5px solid var(--edge);border-radius:14px;background:color-mix(in srgb,var(--panel) 88%,var(--bg));display:grid;gap:14px}
+@media (min-width:860px){.opstrip{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:26px;padding:18px 22px}}
+.op-kick{margin:0 0 7px;font:700 10.5px/1.1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--stampink)}
+.op-line{margin:0;font-family:var(--display);font-weight:700;font-size:16.5px;line-height:1.55;color:var(--ink);letter-spacing:-.01em;max-width:56ch}
+.op-line small{display:block;margin-top:5px;font-family:var(--sans);font-weight:500;font-size:12.5px;line-height:1.55;color:var(--muted);letter-spacing:0}
+.op-cta{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.opbtn{display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:48px;padding:9px 16px;border-radius:9px;border:1.5px solid transparent;text-decoration:none;font-weight:700;font-size:14px;line-height:1.3;letter-spacing:-.01em;transition:background .16s,border-color .16s,color .16s}
+.opbtn small{font-weight:600;font-size:11px;line-height:1.35;opacity:.82;letter-spacing:.01em}
+.opbtn.free{background:var(--sel);border-color:var(--sel);color:var(--on-sel)}
+.opbtn.free:hover,.opbtn.free:focus-visible{background:color-mix(in srgb,var(--sel) 86%,#000);border-color:color-mix(in srgb,var(--sel) 86%,#000)}
+.opbtn.paid{background:var(--panel);border-color:var(--edge);color:var(--ink)}
+.opbtn.paid:hover,.opbtn.paid:focus-visible{border-color:var(--brand);color:var(--brand)}
+.opbtn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+@media (prefers-color-scheme:dark){.opbtn.free:hover,.opbtn.free:focus-visible{background:color-mix(in srgb,var(--sel) 78%,#fff);color:#0A171D}}
+@media (max-width:640px){.op-cta{grid-template-columns:1fr}.op-line{font-size:15.5px}.opstrip{padding:14px 15px}}
 </style>
 </head>
 <body data-c="home">
@@ -1220,6 +1236,7 @@ input[type=checkbox]{width:16px;height:16px}
 <h2>유럽 (Europe) · 15곳</h2><ul><li><a href="destinations/milan/">밀라노 여행 백서</a> · 이탈리아 — 두오모와 최후의 만찬, 12월은 크리스마스 마켓</li><li><a href="destinations/rome/">로마 여행 백서</a> · 이탈리아 — 콜로세움과 바티칸, 12월은 트리와 야경의 로마</li><li><a href="destinations/barcelona/">바르셀로나 여행 백서</a> · 스페인 — 가우디와 타파스, 12월에도 맑은 지중해 도시</li><li><a href="destinations/jungfrau/">융푸라우 여행 백서</a> · 스위스 — 눈 덮인 알프스와 톱 오브 유럽, 겨울 산악 열차 여행</li><li><a href="destinations/london/">런던 여행 백서</a> · 영국 — 무료 박물관·웨스트엔드·크리스마스 조명의 도시</li><li><a href="destinations/paris/">파리 여행 백서</a> · 프랑스 — 12월은 마켓과 조명의 겨울 도시</li><li><a href="destinations/prague/">프라하 여행 백서</a> · 체코 — 구시가와 카를교, 12월은 크리스마스 마켓</li><li><a href="destinations/budapest/">부다페스트 여행 백서</a> · 헝가리 — 다뉴브 야경과 온천, 12월은 크리스마스 마켓</li><li><a href="destinations/madrid/">마드리드·톨레도 여행 백서</a> · 스페인 — 미술관과 광장, 기차로 닿는 중세 도시 톨레도</li><li><a href="destinations/lisbon/">리스본·포르투 여행 백서</a> · 포르투갈 — 언덕과 트램, 타일 골목의 리스본에 포르투를 더하다</li><li><a href="destinations/florence/">피렌체 여행 백서</a> · 이탈리아 — 두오모와 우피치, 12월은 조명과 한산함</li><li><a href="destinations/venice/">베네치아 여행 백서</a> · 이탈리아 — 산마르코와 곤돌라, 12월은 안개와 아쿠아 알타</li><li><a href="destinations/athens/">아테네·산토리니 여행 백서</a> · 그리스 — 12월 아테네는 한산한 유적과 조명, 산토리니는 겨울잠</li><li><a href="destinations/amsterdam/">암스테르담 여행 백서</a> · 네덜란드 — 운하에 불 켜지는 12월 도시</li><li><a href="destinations/munich/">뮌헨·노이슈반슈타인 여행 백서</a> · 독일 — 마켓과 성의 12월 바이에른</li></ul>
 <h2>북미·태평양 (North America & Pacific) · 9곳</h2><ul><li><a href="destinations/hawaii/">하와이 여행 백서</a> · 미국 — 와이키키와 노스쇼어의 겨울 바다</li><li><a href="destinations/newyork/">뉴욕 여행 백서</a> · 미국 — 12월은 트리와 브로드웨이의 도시</li><li><a href="destinations/lasvegas/">라스베이거스·그랜드캐니언 여행 백서</a> · 미국 — 스트립 쇼와 그랜드캐니언 사우스림, 12월은 서늘한 사막</li><li><a href="destinations/la/">로스앤젤레스 여행 백서</a> · 미국 — 산타모니카 해변부터 할리우드·디즈니랜드까지</li><li><a href="destinations/sf/">샌프란시스코 여행 백서</a> · 미국 — 금문교·케이블카·나파 밸리 근교</li><li><a href="destinations/guam/">괌 여행 백서</a> · 괌·사이판(미국령) — 투몬 해변과 쇼핑을 한 번에</li><li><a href="destinations/saipan/">사이판 여행 백서</a> · 괌·사이판(미국령) — 마나가하 섬과 그로토 다이빙</li><li><a href="destinations/vancouver/">밴쿠버·밴프 여행 백서</a> · 캐나다 — 비 오는 항구도시와 눈 덮인 로키</li><li><a href="destinations/cancun/">칸쿤 여행 백서</a> · 멕시코 — 12월 건기의 에메랄드빛 바다</li></ul>
 <h2>중동·아프리카 (Middle East & Africa) · 6곳</h2><ul><li><a href="destinations/istanbul/">이스탄불 여행 백서</a> · 터키 — 하기아 소피아와 바자르, 보스포루스 페리까지 도보와 트램으로 도는 도시</li><li><a href="destinations/dubai/">두바이 여행 백서</a> · 아랍에미리트 — 초고층·사막·쇼핑, 12월이 제철인 도시</li><li><a href="destinations/cairo/">카이로 여행 백서</a> · 이집트 — 기자 피라미드, 그랜드 이집트 박물관, 칸 엘 칼릴리까지 한 도시에</li><li><a href="destinations/cappadocia/">카파도키아·안탈리아 여행 백서</a> · 터키 — 눈 덮인 기암과 동굴 호텔의 카파도키아, 비 오는 지중해 안탈리아</li><li><a href="destinations/marrakech/">마라케시 여행 백서</a> · 모로코 — 제마 엘프나 광장, 리아드 숙소, 사하라 2박 투어까지 한 번에</li><li><a href="destinations/petra/">페트라·와디럼 여행 백서</a> · 요르단 — 페트라, 와디럼 사막 캠프, 사해, 암만을 4~5일에 엮는 일정</li></ul>
+<p><b>무료 체크리스트</b>: <a href="https://hooniverse67.gumroad.com/l/malaysia-relocation-free-checklist-2026-kr?utm_source=travel_guide&amp;utm_medium=web&amp;utm_campaign=home_strip_free" rel="noopener noreferrer">말레이시아 이민 무료 체크리스트 2026 (4쪽 PDF)</a> · <b>대표 상품</b>: <a href="https://hooniverse67.gumroad.com/l/maldives-couple-guide?utm_source=travel_guide&amp;utm_medium=web&amp;utm_campaign=home_strip_product" rel="noopener noreferrer">Maldives Couple Travel Guide 2027 (US$4.90)</a> · <a href="travel-resources/">여행 자료 14종</a></p>
 <p><span data-en="Read the detailed reviews, videos and notes:" data-zh="查看详细后记、视频和笔记：">상세 후기·영상·노트 보기:</span> <a href="https://honestreviewnote.blogspot.com?utm_source=travel_guide&utm_medium=web&utm_campaign=travel_guide_home" target="_blank" rel="noopener noreferrer">Honest Review Note</a> · <a href="https://m.blog.naver.com/huginara?utm_source=travel_guide&utm_medium=web&utm_campaign=travel_guide_home" target="_blank" rel="noopener noreferrer"><span data-en="Korean Blog" data-zh="韩国博客">네이버 블로그(후기나라)</span></a> · <a href="https://youtube.com/@honestreviewnote?utm_source=travel_guide&utm_medium=web&utm_campaign=travel_guide_home" target="_blank" rel="noopener noreferrer">YouTube</a></p>
 <p>웹사이트 관련 문의: <a href="mailto:hoon2u@naver.com">hoon2u@naver.com</a></p><nav aria-label="사이트 정보"><a href="about/">소개 (About)</a> · <a href="contact/">문의 (Contact)</a> · <a href="privacy-policy/">개인정보처리방침 (Privacy Policy)</a> · <a href="affiliate-disclosure/">제휴 고지 (Affiliate Disclosure)</a> · <a href="travel-resources/">여행 자료 (Travel Resources)</a></nav></div></main>
 </div>
@@ -1268,6 +1285,21 @@ function legalNav(cls){
 }
 /* 홈 맨 아래 Travel Resources(Gumroad 자체 상품). 공개 URL이 없는 상품만 버튼 없이 Coming Soon */
 var KOED='<article class="rcard" style="border-color:#0b7285"><span class="rbadge" style="background:#0b7285;color:#fff">한국어판</span><h3>말레이시아 이민 마스터 가이드 (한국어판)</h3><p>KL 이주 첫 90일부터 비자 자본금, 지역별 월세, 3.5개월 보증금, 학교·병원·생활비까지 59쪽으로 정리한 2026년 12월 전면개정판(v5)입니다. 한 번 구매하면 이후 개정판을 무료로 업데이트해 드립니다.</p><p class="rprice">가격: <b>₩19,900</b></p><a class="rbtn" href="https://litt.ly/honestreviewnote/sale/QAsvB7C?utm_source=travel_guide&amp;utm_medium=web&amp;utm_campaign=resources_ko" target="_blank" rel="noopener noreferrer">리틀리에서 구매하기</a></article>';
+/* 홈 상단 판매 동선: 운영자 한 줄 + CTA 2개(무료 체크리스트·대표 상품). 무료 자료만 언어별로 주소가 다르다. */
+function opStripHTML(){
+  var free=LANG==='ko'
+    ?'https://hooniverse67.gumroad.com/l/malaysia-relocation-free-checklist-2026-kr?utm_source=travel_guide&utm_medium=web&utm_campaign=home_strip_free'
+    :'https://hooniverse67.gumroad.com/l/malaysia-relocation-free-checklist-2026?utm_source=travel_guide&utm_medium=web&utm_campaign=home_strip_free';
+  var paid='https://hooniverse67.gumroad.com/l/maldives-couple-guide?utm_source=travel_guide&utm_medium=web&utm_campaign=home_strip_product';
+  return '<section class="opstrip" id="start" data-notr="1">'+
+    '<div class="op-l"><p class="op-kick">HONEST REVIEW NOTE \u00B7 KUALA LUMPUR</p><p class="op-line">'+
+    L3('쿠알라룸푸르에 사는 부부가 직접 다녀온 일정·비용·체크리스트를 숫자 그대로 기록합니다.','Schedules, costs and checklists from trips a couple who live in Kuala Lumpur took themselves, written down as they were.','由住在吉隆坡的夫妻记录我们亲自走过的行程、费用与清单，数字照实写下。')+
+    '<small>'+L3('몰디브·쿠알라룸푸르는 두 사람이 직접 겪은 기록이고, 나머지 여행지는 공개 자료를 대조해 정리합니다.','Maldives and Kuala Lumpur come from our own trips; the other destinations are compiled against public sources.','马尔代夫与吉隆坡是我们亲身的记录，其余目的地依据公开资料核对整理。')+'</small></p></div>'+
+    '<div class="op-cta">'+
+      '<a class="opbtn free" href="'+free+'" target="_blank" rel="noopener noreferrer" data-ga="home_cta_free"><b>'+L3('무료 체크리스트 받기','Get the free checklist','领取免费清单')+'</b><small>'+L3('KL 이주·정착 4쪽 PDF · 결제 없음','4-page Malaysia relocation checklist · no payment','马来西亚移居清单 4页 · 无需付款')+'</small></a>'+
+      '<a class="opbtn paid" href="'+paid+'" target="_blank" rel="noopener noreferrer" data-ga="home_cta_product"><b>'+L3('대표 상품 보기','See the featured guide','查看主打指南')+'</b><small>'+L3('몰디브 부부 여행 가이드 2027 · US$4.90','Maldives Couple Travel Guide 2027 · US$4.90','马尔代夫夫妻旅行指南 2027 · US$4.90')+'</small></a>'+
+    '</div></section>';
+}
 function resourcesSection(){
   try{
     if(!(AFF&&AFF.products))return '';
@@ -2403,6 +2435,7 @@ function renderHome(){
    '<div class="g-bar"><div class="seg" role="group" aria-label="지도 보기"><button type="button" data-gmode="globe" aria-pressed="true">지구본</button><button type="button" data-gmode="flat" aria-pressed="false">평면 지도</button></div><button type="button" class="gb" id="gauto" aria-pressed="true">자동 회전</button><button type="button" class="gb" id="grand">아무 데나 가기</button></div>'+
    '<div class="g-pop" id="gpop" hidden></div></div><div class="entry-stamp" id="estamp" aria-hidden="true"><b>'+ORG().code+'</b><span>DEPARTURE</span></div>'+
    '<div class="g-legend" id="glegend" role="group" aria-label="여행 백서가 있는 나라">'+legendHTML(cg)+'</div></div></section>';
+  h+=opStripHTML();
   h+='<section class="finder" id="finder"><div class="fhead"><h2>가고 싶은 곳을 골라 보세요'+helpBtn('fnd')+'</h2>'+helpBox('fnd',L3('<b>이렇게 쓰세요</b><ol><li>위쪽에서 <b>떠나는 달</b>, <b>지역</b>, <b>스타일</b>을 고르면 카드가 조건에 맞게 걸러집니다. 달에 따라 카드의 \'최적기·가능\' 표시도 바뀝니다.</li><li><b>비행시간</b>, <b>직항만</b>, <b>찜한 곳만</b>, <b>정렬</b>로 더 좁힐 수 있습니다.</li><li>카드의 <b>하트</b>는 찜, <b>비교 담기</b>는 2~3곳을 나란히 비교, 카드를 누르면 상세 페이지가 열립니다.</li><li>비교 담기를 2곳 이상 하면 이 아래에 <b>비교표</b>가 나타납니다.</li></ol>','<b>How to use</b><ol><li>Pick a <b>month</b>, <b>region</b> and <b>style</b> above to filter the cards. The card\'s season tag changes with the month.</li><li>Narrow further with <b>flight time</b>, <b>nonstop only</b>, <b>saved only</b> and <b>sort</b>.</li><li>The <b>heart</b> saves a card, <b>Compare</b> adds it to a side-by-side table, and tapping the card opens its page.</li><li>Once 2 or more are added to Compare, a <b>comparison table</b> appears right below.</li></ol>','<b>使用方法</b><ol><li>在上方选择<b>月份</b>、<b>区域</b>和<b>风格</b>来筛选卡片，卡片的季节标签会随月份变化。</li><li>还可按<b>飞行时间</b>、<b>仅直飞</b>、<b>仅看收藏</b>和<b>排序</b>进一步缩小范围。</li><li><b>心形</b>用于收藏，<b>加入对比</b>用于并排比较，点击卡片打开详情页。</li><li>加入对比2处及以上后，下方会出现<b>对比表</b>。</li></ol>'))+'<p class="lead" id="fcount"></p></div>'+
    '<div class="fbar"><div class="months" id="fmonths" role="group" aria-label="떠나는 달">'+[1,2,3,4,5,6,7,8,9,10,11,12].map(function(m){return '<button type="button" data-m="'+m+'" aria-pressed="'+(m===F.month)+'">'+MONS(m)+'</button>'}).join('')+'</div>'+
    '<div class="frow"><div class="chips" id="fregion" role="group" aria-label="지역"><button type="button" data-v="all" aria-pressed="true">전체 지역</button>'+REGIONS.map(function(r){return '<button type="button" data-v="'+esc(r)+'" aria-pressed="false">'+esc(r)+'</button>'}).join('')+'</div></div>'+
