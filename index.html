@@ -1115,6 +1115,13 @@ input[type=checkbox]{width:16px;height:16px}
 .affcard span{font-size:13px;color:var(--muted);line-height:1.5}
 .affcta{margin:16px 0 0;padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--ac);border-radius:10px;background:var(--panel)}
 .affcta .affcta-t{margin:0;font-family:var(--display);font-weight:700;font-size:16px}
+/* 제휴: 표 안 작은 링크(투어 행)·비용 섹션 자료 링크 */
+.affmini{display:inline-block;margin-left:6px;font-size:12.5px;font-weight:700;color:var(--ac);text-decoration:none;border-bottom:1px solid currentColor;white-space:nowrap}
+.affmini:hover{opacity:.8}
+td.x{white-space:nowrap;vertical-align:top}
+.affmin{margin:10px 0 0;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--ac);border-radius:10px;background:var(--panel);font-size:14px}
+.affmin a{font-weight:700;color:var(--ac);text-decoration:none;border-bottom:1px solid currentColor}
+.affmin small{display:block;margin-top:4px;font-size:12.5px;color:var(--muted)}
 /* ===== Phase 2: 목적 중심 상단 메뉴 ===== */
 .pnav{display:flex;align-items:center;gap:2px;flex:none;margin:0 4px}
 .pnav>.pn-item{position:relative}
@@ -1277,7 +1284,13 @@ function affLink(key,url){
 function affNote(){
   try{
     if(!(AFF&&AFF.anyLive&&AFF.anyLive()))return '';
-    return '<p class="note affnote"><b>'+L3('제휴 링크 안내','Affiliate link notice','联盟链接说明')+'</b> '+L3('이 표의 일부 예약 링크는 제휴 링크입니다. 링크로 예약하면 추가 비용 없이 운영자가 수수료를 받을 수 있으며, 표의 순서와 설명에는 영향을 주지 않습니다.','Some booking links in this table are affiliate links. If you book through one, the operator may earn a commission at no extra cost to you; it does not affect the order or descriptions in the table.','此表中的部分预订链接为联盟链接。通过链接预订时，运营者可能获得佣金，您无需额外付费；这不会影响表中的顺序和说明。')+' <a href="affiliate-disclosure/'+LQ()+'">'+L3('제휴 고지','Affiliate Disclosure','联盟披露')+'</a></p>';
+    var disc=' <a href="affiliate-disclosure/'+LQ()+'">'+L3('제휴 고지','Affiliate Disclosure','联盟披露')+'</a>';
+    /* 숙소 표의 Booking.com 링크가 실제로 제휴로 바뀌었을 때만 제휴 안내를 한다(문구가 사실과 반대이던 문제) */
+    var hotelLive=['booking','agoda','trip'].filter(function(k){return AFF.isLive(k)});
+    if(hotelLive.length){
+      return '<p class="note affnote"><b>'+L3('제휴 링크 안내','Affiliate link notice','联盟链接说明')+'</b> '+L3('이 표의 일부 예약 링크는 제휴 링크입니다. 링크로 예약하면 추가 비용 없이 운영자가 수수료를 받을 수 있으며, 표의 순서와 설명에는 영향을 주지 않습니다.','Some booking links in this table are affiliate links. If you book through one, the operator may earn a commission at no extra cost to you; it does not affect the order or descriptions in the table.','此表中的部分预订链接为联盟链接。通过链接预订时，运营者可能获得佣金，您无需额外付费；这不会影响表中的顺序和说明。')+disc+'</p>';
+    }
+    return '<p class="note affnote"><b>'+L3('예약 링크 안내','Booking link notice','预订链接说明')+'</b> '+L3('이 표의 Booking.com 링크는 아직 일반 검색 링크입니다. 클릭해도 운영자에게 수수료가 가지 않으며, 같은 숙소를 같은 날짜로 검색합니다.','The Booking.com links in this table are still plain search links: no commission is paid to the operator. They search the same hotel for the same dates.','此表中的Booking.com链接目前仍是普通搜索链接，不会向运营者支付佣金，并按相同日期搜索同一家住宿。')+disc+'</p>';
   }catch(e){return ''}
 }
 var LEGAL=[['about','소개','About','关于'],['photo-credits','사진 출처','Photo credits','图片来源'],['contact','문의','Contact','联系'],['privacy-policy','개인정보처리방침','Privacy Policy','隐私政策'],['affiliate-disclosure','제휴 고지','Affiliate Disclosure','联盟披露'],['travel-resources','여행 자료','Travel Resources','旅行资料']];
@@ -1311,7 +1324,7 @@ function resourcesSection(){
     var cards=(LANG==='ko'?KOED:'')+list.map(function(p){
       var soon=p.state!=='available';
       return '<article class="rcard"><span class="rbadge'+(soon?' soon':'')+'">'+(soon?'Coming Soon':L3('판매 중','Available','销售中'))+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(AFF.t(p.desc,lg))+'</p><p class="rprice">'+(soon?L3('예정가','Planned price','预定价格'):L3('가격','Price','价格'))+': <b>'+esc(p.priceLabel)+'</b></p>'+
-       (soon?'<span class="rbtn off" aria-disabled="true">Coming Soon</span>':'<a class="rbtn" href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">'+L3('Gumroad에서 구매하기','Buy on Gumroad','在Gumroad购买')+'</a>')+'</article>';
+       (soon?'<span class="rbtn off" aria-disabled="true">Coming Soon</span>':'<a class="rbtn" href="'+esc(p.url+(p.url.indexOf('?')<0?'?':'&')+'utm_source=travel_guide&utm_medium=web&utm_campaign=guide_home')+'" target="_blank" rel="noopener noreferrer" data-ga="product_'+esc(p.id)+'">'+L3('Gumroad에서 구매하기','Buy on Gumroad','在Gumroad购买')+'</a>')+'</article>';
     }).join('');
     var head=anySoon?L3('여행 자료 (일부 준비 중)','Travel Resources','旅行资料'):L3('여행 자료','Travel Resources','旅行资料');
     var lead=anySoon?
@@ -1351,9 +1364,10 @@ var CONF={ok:['직접 조회','ok'],stay:['직접 숙박','ok'],src:['자료 인
 function confTag(k){var c=CONF[k]||CONF.src;return '<span class="tag '+c[1]+'">'+T(c[0])+'</span>'}
 function table(cols,rows,o){
   o=o||{};cols=A(cols);rows=A(rows);if(!rows.length)return '';
-  var mw=Math.min(Math.max(cols.length*130,520),1000);
-  var h='<div class="tw"><table'+(o.id?' id="'+o.id+'"':'')+(o.cls?' class="'+o.cls+'"':'')+' style="min-width:'+mw+'px"><thead><tr>'+cols.map(function(c){return '<th>'+esc(c)+'</th>'}).join('')+'</tr></thead><tbody>';
-  rows.forEach(function(r){h+='<tr>'+A(r).map(function(c,i){return i===0&&!o.noth?'<th>'+rich(c)+'</th>':'<td>'+rich(c)+'</td>'}).join('')+'</tr>'});
+  var extra=typeof o.extra==='function';
+  var mw=Math.min(Math.max((cols.length+(extra?1:0))*130,520),1100);
+  var h='<div class="tw"><table'+(o.id?' id="'+o.id+'"':'')+(o.cls?' class="'+o.cls+'"':'')+' style="min-width:'+mw+'px"><thead><tr>'+cols.map(function(c){return '<th>'+esc(c)+'</th>'}).join('')+(extra?'<th>'+esc(o.extraCol||'')+'</th>':'')+'</tr></thead><tbody>';
+  rows.forEach(function(r,i){h+='<tr>'+A(r).map(function(c,j){return j===0&&!o.noth?'<th>'+rich(c)+'</th>':'<td>'+rich(c)+'</td>'}).join('')+(extra?'<td class="x">'+o.extra(r,i)+'</td>':'')+'</tr>'});
   return h+'</tbody></table></div>';
 }
 function callout(kind,title,body){return '<div class="callout'+(kind==='warn'?' warn':'')+'">'+(title?'<p><b class="t">'+esc(title)+'</b></p>':'')+body+'</div>'}
@@ -1920,9 +1934,27 @@ function bookingHTML(c){
   try{
     if(!(AFF&&AFF.anyLive&&AFF.anyLive()))return '';
     var ks=['klook','amazon'].filter(function(k){return AFF.isLive(k)});if(!ks.length)return '';
-    var dp=DESTPROD[c.id]||[];
-    return '<section class="pbook" id="pbook" data-notr="1"><h3>'+L3('예약·준비하기','Book & prepare','预订与准备')+'</h3><p class="pb-why">'+L3('이 여행지 자료를 바탕으로 한 안내입니다.','Notes based on this destination\'s data.','基于该目的地资料的说明。')+'</p><div class="pb-grid">'+ks.map(function(k){var o=AFFOFFER[k],u=(k==='klook')?klookDeepUrl(c.en||c.ko):o.url,l=affLink(k,u);return '<a class="pb-card" href="'+esc(l.href)+'" target="_blank" rel="'+l.rel+'" data-bk="'+k+'" data-bkdest="'+c.id+'"><b>'+esc(L3(o.t[0],o.t[1],o.t[2]))+'</b><span>'+bookWhy(c,k)+'</span></a>'}).join('')+dp.map(function(p){return '<a class="pb-card" href="'+esc(p.u)+'" target="_blank" rel="noopener noreferrer" data-bk="own" data-bkdest="'+c.id+'"><b>'+esc(p.t)+'</b><span>'+esc(L3(p.d[0],p.d[1],p.d[2]))+'</span></a>'}).join('')+'</div><p class="note" style="margin:10px 0 0">'+L3('제휴 링크입니다. 이용자가 내는 금액은 같고 운영자가 수수료를 받을 수 있습니다.','Affiliate links. You pay the same and the operator may earn a commission.','联盟链接。你支付的金额不变，运营者可能获得佣金。')+(dp.length?L3(' 운영자가 직접 만든 자료 링크는 제휴가 아닙니다.',' Links to the operator\'s own guides are not affiliate links.',' 运营者自有指南的链接不是联盟链接。'):'')+' <a href="affiliate-disclosure/'+LQ()+'">'+L3('제휴 고지','Disclosure','披露')+'</a></p></section>';
+    var dp=destProducts(c);
+    return '<section class="pbook" id="pbook" data-notr="1"><h3>'+L3('예약·준비하기','Book & prepare','预订与准备')+'</h3><p class="pb-why">'+L3('이 여행지 자료를 바탕으로 한 안내입니다.','Notes based on this destination\'s data.','基于该目的地资料的说明。')+'</p><div class="pb-grid">'+ks.map(function(k){var o=AFFOFFER[k],u=offerUrl(k,c),l=affLink(k,u);return '<a class="pb-card" href="'+esc(l.href)+'" target="_blank" rel="'+l.rel+'" data-bk="'+k+'" data-bkdest="'+c.id+'"><b>'+esc(L3(o.t[0],o.t[1],o.t[2]))+'</b><span>'+bookWhy(c,k)+'</span></a>'}).join('')+dp.map(function(p){return '<a class="pb-card" href="'+esc(p.u)+'" target="_blank" rel="noopener noreferrer" data-bk="own" data-bkdest="'+c.id+'"><b>'+esc(p.t)+'</b><span>'+esc(L3(p.d[0],p.d[1],p.d[2]))+'</span></a>'}).join('')+'</div><p class="note" style="margin:10px 0 0">'+L3('제휴 링크입니다. 이용자가 내는 금액은 같고 운영자가 수수료를 받을 수 있습니다.','Affiliate links. You pay the same and the operator may earn a commission.','联盟链接。你支付的金额不变，运营者可能获得佣金。')+(dp.length?L3(' 운영자가 직접 만든 자료 링크는 제휴가 아닙니다.',' Links to the operator\'s own guides are not affiliate links.',' 运营者自有指南的链接不是联盟链接。'):'')+' <a href="affiliate-disclosure/'+LQ()+'">'+L3('제휴 고지','Disclosure','披露')+'</a></p></section>';
   }catch(e){return ''}
+}
+/* 도시 성격에 맞는 운영자 자료 규칙: KL·몰디브는 손으로 고른 목록, 한국 도시는 한국 여행 자료,
+   나머지 모든 도시는 예산 계산기. 관련 없는 상품은 붙이지 않는다(신뢰 원칙). */
+function destProducts(c){
+  try{
+    if(!(AFF&&AFF.products))return [];
+    if(DESTPROD[c.id])return DESTPROD[c.id];
+    var P={};AFF.products().forEach(function(p){if(p.state==='available')P[p.id]=p});
+    var out=[];
+    function add(id){
+      var p=P[id];if(!p)return;
+      var u=p.url+(p.url.indexOf('?')<0?'?':'&')+'utm_source=travel_guide&utm_medium=web&utm_campaign=guide_chapter';
+      out.push({t:p.title,u:u,d:[p.priceLabel+' · 운영자가 직접 만든 자료',p.priceLabel+' · the operator’s own guide',p.priceLabel+' · 运营者自制资料']});
+    }
+    if(c.country==='한국')add('korea-survival-2026');
+    add('couple-budget-2027');
+    return out;
+  }catch(e){return []}
 }
 /* 비슷한 여행지: 같은 권역·스타일·예산대·비행시간이 가까운 곳 2~3곳 */
 function similarDests(cv){
@@ -2169,6 +2201,33 @@ function klookDeepUrl(q){
   var s=String(q==null?'':q).trim();
   return 'https://www.klook.com/search/result/'+(s?'?query='+encodeURIComponent(s):'');
 }
+/* 이 페이지 언어와 상관없이 영어·중국어 사전을 직접 보는 도우미(도시 이름 표기용) */
+function TE(ko){if(!ko||typeof ko!=='string')return ko;var e=I18N[h53(ko)];return e===undefined?ko:e}
+function TZ(ko){if(!ko||typeof ko!=='string')return ko;var e=I18N_ZH[h53(ko)];return e===undefined?ko:e}
+/* 전원 표기에서 플러그 형식과 전압을 뽑는다: "230V / 50Hz, G형(3핀 사각)…" → {letters:'g',volt:230} */
+function plugInfo(c){
+  var p=String((c&&c.meta&&c.meta.plug)||''),out=[],m,re=/[A-L](?:[\s·,\/]?[A-L])*형/g;
+  while((m=re.exec(p))){var g=String(m[0]).replace(/형$/,'').match(/[A-L]/g)||[];g.forEach(function(x){if(out.indexOf(x)<0)out.push(x)})}
+  out.sort();var v=p.match(/(\d{2,3})\s*V/);
+  return {letters:out.join(' ').toLowerCase(),volt:v?parseInt(v[1],10):0};
+}
+/* 아마존 준비물 검색어: 그 나라 플러그 형식 + 보조배터리(110V 권역은 변압기) */
+function amazonPrep(c){
+  var i=plugInfo(c),up=i.letters?i.letters.toUpperCase():'',items=[];
+  items.push({q:i.letters?'travel adapter type '+i.letters:'universal travel adapter',
+    ko:'변환 플러그'+(up?'('+up+'형)':''),en:'Plug adapter'+(up?' (type '+up+')':''),zh:'转换插头'+(up?'（'+up+'型）':'')});
+  if(i.volt&&i.volt<150)items.push({q:'travel voltage converter 110v to 220v',ko:'변압기(110V→220V)',en:'Voltage converter (110→220V)',zh:'变压器（110V→220V）'});
+  else items.push({q:'travel power bank 10000mah',ko:'보조배터리 10,000mAh',en:'Power bank 10,000mAh',zh:'充电宝10,000mAh'});
+  return items;
+}
+function amazonUrl(c){var a=amazonPrep(c)[0];return 'https://www.amazon.com/s?k='+encodeURIComponent(a.q)}
+/* 사업자별 목적지 URL: 클룩은 도시·투어 검색, 아마존은 플러그 기반 품목 검색으로 의도를 들고 나간다 */
+function offerUrl(k,c){
+  var o=AFFOFFER[k]||{};
+  if(k==='klook')return klookDeepUrl(c&&(c.en||c.ko)?(c.en||c.ko)+' tours':'');
+  if(k==='amazon')return (c&&c.meta)?amazonUrl(c):(o.url||'');
+  return o.url||'';
+}
 /* 여행지별 운영자 자료(제휴 아님). 해당 여행지에만 카드가 붙고, 홈·자료실은 자기 상품 목록을 딸로 쓴다. */
 var DESTPROD={
   kl:[
@@ -2199,10 +2258,19 @@ var AFFOFFER={
   airalo:{url:'https://www.airalo.com/',t:['에어알로 eSIM 보기','eSIMs on Airalo','在Airalo查看eSIM'],d:['','']},
   holafly:{url:'https://esim.holafly.com/',t:['홀라플라이 eSIM 보기','eSIMs on Holafly','在Holafly查看eSIM'],d:['','']}
 };
-function affCardHTML(k){
+function affCardHTML(k,c){
   var o=AFFOFFER[k]||{url:(AFF.config.providers[k]||{}).plainUrl||'#',t:[k,k,k],d:['','','']};
-  var l=affLink(k,o.url);
-  return '<a class="affcard" href="'+esc(l.href)+'" data-ga="affiliate_'+k+'" target="_blank" rel="'+l.rel+'"><b>'+esc(L3(o.t[0],o.t[1],o.t[2]))+'</b>'+(o.d[0]?'<span>'+esc(L3(o.d[0],o.d[1],o.d[2]))+'</span>':'')+'</a>';
+  var l=affLink(k,offerUrl(k,c)||o.url),t=o.t,d=o.d;
+  if(c&&k==='klook'){
+    var cz=TZ(c.ko),cz2=(cz&&cz!==c.ko)?cz:(c.en||c.ko);
+    t=[(c.ko||'')+' 투어·입장권 보기',(c.en||c.ko||'')+' tours & tickets',cz2+'行程与门票'];
+    d=['현지 투어·입장권·공항 픽업을 이 도시 이름으로 검색합니다.','Local tours, tickets and airport transfers, searched for this city.','按该城市搜索当地行程、门票与机场接送。'];
+  }else if(c&&k==='amazon'&&c.meta){
+    var a=amazonPrep(c);
+    t=['출발 전 준비물 보기','Travel gear for this trip','出发前必备用品'];
+    d=[a.map(function(x){return x.ko}).join(' · ')+' 검색',a.map(function(x){return x.en}).join(' · '),a.map(function(x){return x.zh}).join(' · ')];
+  }
+  return '<a class="affcard" href="'+esc(l.href)+'" data-ga="affiliate_'+k+'" target="_blank" rel="'+l.rel+'"><b>'+esc(L3(t[0],t[1],t[2]))+'</b>'+(d[0]?'<span>'+esc(L3(d[0],d[1],d[2]))+'</span>':'')+'</a>';
 }
 function affSlotsHTML(){
   try{
@@ -2213,15 +2281,13 @@ function affSlotsHTML(){
   }catch(e){return ''}
 }
 /* 10대 핵심 목적지 챕터 상단의 예약·준비 CTA (Klook·Amazon) */
-var AFF_DEST={tokyo:1,osaka:1,bangkok:1,singapore:1,bali:1,maldives:1,vietnam:1,kl:1,seoul:1,paris:1};
+/* (구) 10대 도시 화이트리스트는 없앴다: 89개 챕터 전부가 같은 템플릿으로 CTA를 받는다 */
 function affDestCTA(c){
   try{
     if(!(AFF&&AFF.anyLive&&AFF.anyLive()))return '';
-    if(!AFF_DEST[c.id])return '';
-    var out=[];
-    ['klook','amazon'].forEach(function(k){if(AFF.isLive(k))out.push(affCardHTML(k))});
-    if(!out.length)return '';
-    return '<section class="affcta" data-notr="1"><p class="affcta-t">'+L3('이 여행지, 이렇게 준비합니다','Get ready for this trip','这样准备这趟旅行')+'</p><div class="affgrid">'+out.join('')+'</div><p class="note">'+L3('제휴 링크입니다. 이용자가 내는 금액은 같고 운영자가 수수료를 받을 수 있습니다.','Affiliate links: you pay the same and the operator may earn a commission.','联盟链接：您支付金额不变，运营者可能获得佣金。')+' <a href="affiliate-disclosure/'+LQ()+'">'+L3('제휴 고지','Affiliate disclosure','联盟披露')+'</a></p></section>';
+    var ks=Object.keys(AFF.config.providers).filter(function(k){return AFF.config.providers[k].kind==='affiliate'&&AFF.isLive(k)});
+    if(!ks.length)return '';
+    return '<section class="affcta" data-notr="1"><p class="affcta-t">'+L3('이 여행지, 이렇게 준비합니다','Get ready for this trip','这样准备这趟旅行')+'</p><div class="affgrid">'+ks.map(function(k){return affCardHTML(k,c)}).join('')+'</div><p class="note">'+L3('제휴 링크입니다. 이용자가 내는 금액은 같고 운영자가 수수료를 받을 수 있습니다.','Affiliate links: you pay the same and the operator may earn a commission.','联盟链接：您支付金额不变，运营者可能获得佣金。')+' <a href="affiliate-disclosure/'+LQ()+'">'+L3('제휴 고지','Affiliate disclosure','联盟披露')+'</a></p></section>';
   }catch(e){return ''}
 }
 /* ---------- 홈 조립 / 연결 ---------- */
@@ -2918,11 +2984,26 @@ function sCost(c){
   }
   if(A(c.cost_basis).length)h+='<details><summary>'+esc((c.notes&&c.notes.cost_basis_title)||'산출 근거와 한계')+'</summary>'+ul(c.cost_basis)+'</details>';
   if(A(c.hidden_costs).length)h+='<h3>숨은 비용 점검</h3>'+ul(c.hidden_costs,'plain');
+  if(AFF&&AFF.products){
+    var bp=null;AFF.products().forEach(function(p){if(p.id==='couple-budget-2027'&&p.state==='available')bp=p});
+    if(bp){var bu=bp.url+(bp.url.indexOf('?')<0?'?':'&')+'utm_source=travel_guide&utm_medium=web&utm_campaign=guide_chapter';
+      h+='<p class="affmin"><a href="'+esc(bu)+'" data-ga="product_couple_budget_2027" target="_blank" rel="noopener noreferrer">'+L3('숨은 비용까지 계산하기 — 2027 Couple Travel Budget Planner '+bp.priceLabel+' →','Budget it with the hidden costs — 2027 Couple Travel Budget Planner '+bp.priceLabel+' →','连隐藏费用一起算 — 2027 Couple Travel Budget Planner '+bp.priceLabel+' →')+'</a><small>'+L3('운영자가 직접 만든 엑셀·구글시트 계산기입니다. 제휴 링크가 아닙니다.','An Excel and Google Sheets calculator made by the operator. Not an affiliate link.','运营者自制的Excel与Google Sheets计算器，不是联盟链接。')+'</small></p>'}
+  }
   return h?sec('s6',6,'비용과 세금',lead('s6','객실료만 보면 예산이 틀어집니다. 세금과 이동, 식사를 더해서 보세요.')+h):'';
 }
 function sTours(c){
   if(!c.tours)return '';
-  var t=c.tours,h=(t.lead?'<p class="lead">'+rich(t.lead)+'</p>':'')+table(t.cols,t.rows)+(t.note?'<p class="note">'+rich(t.note)+'</p>':'');
+  var t=c.tours;
+  /* 표의 투어 행마다 클룩 검색 딥링크(723행). 가격 칸이 "자료 없음"인 행도 클릭 한 번으로 확인된다. */
+  var opt=null;
+  if(AFF&&AFF.isLive&&AFF.isLive('klook')){
+    opt={extraCol:L3('예약','Book','预订'),extra:function(r){
+      var nm=String(A(r)[0]||''),q=nm?T(nm):'';
+      var l=affLink('klook',klookDeepUrl(q||((c.en||c.ko||'')+' tours')));
+      return '<a class="affmini" href="'+esc(l.href)+'" data-ga="affiliate_klook_tour_row" target="_blank" rel="'+l.rel+'">'+L3('클룩에서 보기','See on Klook','在Klook查看')+' ↗</a>';
+    }};
+  }
+  var h=(t.lead?'<p class="lead">'+rich(t.lead)+'</p>':'')+table(t.cols,t.rows,opt)+(t.note?'<p class="note">'+rich(t.note)+'</p>':'');
   if(c.extra_table&&A(c.extra_table.rows).length)h+='<h3>'+esc(c.extra_table.h||'')+'</h3>'+table(c.extra_table.cols,c.extra_table.rows)+(c.extra_table.note?'<p class="note">'+rich(c.extra_table.note)+'</p>':'');
   if(c.tours_callout)h+=callout('info',c.tours_callout.t,ul(c.tours_callout.items));
   h+=bookingHTML(c);
@@ -2988,7 +3069,13 @@ function fillCheck(c){
   var KEY='trip-white-2026-'+c.id,saved={};
   try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
   c.checklist.forEach(function(t,i){
-    var li=document.createElement('li');li.innerHTML='<label><input type="checkbox"><span>'+esc(t)+'</span></label>';
+    var li=document.createElement('li');
+    var extra='';
+    if(AFF&&AFF.isLive){
+      if(AFF.isLive('amazon')&&/플러그|어댑터|변압/.test(t)){var la=affLink('amazon',amazonUrl(c));extra=' <a class="affmini" href="'+esc(la.href)+'" data-ga="affiliate_amazon_checklist" target="_blank" rel="'+la.rel+'">'+L3('준비물 보기 ↗','Gear ↗','查看用品 ↗')+'</a>'}
+      else if(AFF.isLive('klook')&&/eSIM|유심/i.test(t)){var lk2=affLink('klook',klookDeepUrl('eSIM '+((c.en||c.ko||''))));extra=' <a class="affmini" href="'+esc(lk2.href)+'" data-ga="affiliate_klook_checklist" target="_blank" rel="'+lk2.rel+'">'+L3('eSIM 보기 ↗','eSIM ↗','查看eSIM ↗')+'</a>'}
+    }
+    li.innerHTML='<label><input type="checkbox"><span>'+esc(t)+'</span></label>'+extra;
     var k=li.querySelector('input');if(saved[i])k.checked=true;
     k.addEventListener('change',function(){saved[i]=k.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}});
     ul.appendChild(li);
@@ -3066,10 +3153,10 @@ function renderChapter(id){
   var secs=fns.slice(0,2).map(function(f){return f(c)}).join('');
   CH_REST={id:id,fns:fns.slice(2)};
   var kb=ORIGIN==='KUL'?'<div class="callout kulban"><b>'+L3('쿠알라룸푸르 출발 보기','Kuala Lumpur departure view','吉隆坡出发视图')+'</b><ul><li>'+L3('바뀐 것: 상단 항공 요약, 직항·비행시간, 항공 경로 표, 입국 조건, 단순 출발·귀국 문구','Changed: flight summary, nonstop/flight time, route table, entry rules, plain departure/return wording','已更改：航班摘要、直飞/飞行时间、航线表、入境条件、简单的出发/返程措辞')+'</li><li>'+L3('그대로인 것: 항공사·편명·시각이 적힌 문장은 인천 출발 기준이며 [인천 기준] 표시가 붙습니다. 비용 항목은 아직 인천 출발 기준일 수 있습니다.','Unchanged: sentences with airlines, flight numbers or times are Incheon-based and carry an [ICN basis] tag. Cost items may still be Incheon-based.','保持不变：含航空公司、航班号或时刻的句子以仁川出发为准，并标有[以仁川为准]。费用项目可能仍以仁川出发为准。')+'</li></ul></div>':'';
-  return '<article class="chapter">'+head(c,cv)+affDestCTA(cv)+kb+'<nav class="mtoc" id="mtoc" aria-label="이 챕터의 목차"></nav>'+secs+'<div id="ch-rest" style="min-height:2400px"></div>'+similarHTML(cv)+
+  return '<article class="chapter">'+head(c,cv)+affDestCTA(c)+kb+'<nav class="mtoc" id="mtoc" aria-label="이 챕터의 목차"></nav>'+secs+'<div id="ch-rest" style="min-height:2400px"></div>'+similarHTML(cv)+
    (sameC.length?'<section class="related" aria-label="같은 나라의 다른 여행지"><h3>'+esc(T(cv.country))+L3(' 다른 여행지',' — more destinations',' 的其他目的地')+'</h3><div class="rel-row">'+sameC.map(function(x){return '<a class="rel" href="'+urlFor(x.id)+'" data-go="'+x.id+'"><i style="background:'+x.accent+'"></i><span>'+esc(x.ko)+'</span></a>'}).join('')+'</div></section>':'')+
    '<div class="nextup"><a class="nx" href="'+urlFor(prev.id)+'" data-go="'+prev.id+'"><small>'+esc(cv.region)+L3(' 이전',' · previous',' · 上一个')+'</small><b>'+esc(prev.ko)+'</b></a><a class="nx" href="'+urlFor('home')+'" data-go="home"><small>'+L3('전체 목록','All destinations','全部目的地')+'</small><b>'+L3('홈으로','Back to home','返回首页')+'</b></a><a class="nx" href="'+urlFor(next.id)+'" data-go="'+next.id+'"><small>'+esc(cv.region)+L3(' 다음',' · next',' · 下一个')+'</small><b>'+esc(next.ko)+'</b></a></div>'+
-   '</article><footer>'+esc(T(c.ko))+' '+esc(T(c.rev?'여행 백서 · '+c.rev+' 개정 · 가격·운항·입국 규정은 예약 전 다시 확인하세요. 이 문서는 정보 제공용이며 여행 중 발생한 손해를 보장하지 않습니다.':'여행 백서 · 2026-12-14 개정 · 가격·운항·입국 규정은 예약 전 다시 확인하세요. 이 문서는 정보 제공용이며 여행 중 발생한 손해를 보장하지 않습니다.'))+contactHTML()+'</footer>';
+   '</article><footer>'+esc(T(c.ko))+' '+esc(L3('여행 백서 · '+(c.rev||'2026-12-14')+' 개정 · 가격·운항·입국 규정은 예약 전 다시 확인하세요. 이 문서는 정보 제공용이며 여행 중 발생한 손해를 보장하지 않습니다.','Travel guide · revised '+(c.rev||'2026-12-14')+' · re-check prices, schedules and entry rules before booking. This document is for information only and does not guarantee against losses during a trip.','旅行指南 · '+(c.rev||'2026-12-14')+' 修订 · 机票、航班与入境规定请在预订前再次确认。本文件仅供信息参考，不保证旅行期间的损失。'))+contactHTML()+'</footer>';
 }
 function buildToc(){
   var secs=$$('main section[data-t]');
