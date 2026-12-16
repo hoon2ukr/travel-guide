@@ -2627,7 +2627,9 @@ function destIndexHTML(){
     var list=COVER.filter(function(c){return c.region===r});
     if(!list.length)return;
     h+='<div class="dix-g"><h3>'+esc(T(r))+' · '+esc(PLACES(list.length))+'</h3><ul>'+list.map(function(c){
-      return '<li><a href="destinations/'+c.id+'/'+q+'">'+esc(T(c.ko))+' ('+esc(T(c.country))+')</a></li>';
+      var nm=T(c.ko),ct=T(c.country);
+      if(ct&&ct.toLowerCase().indexOf(nm.toLowerCase())>=0)ct='';
+      return '<li><a href="destinations/'+c.id+'/'+q+'">'+esc(nm)+(ct?' ('+esc(ct)+')':'')+'</a></li>';
     }).join('')+'</ul></div>';
   });
   return h+'</nav>';
