@@ -156,11 +156,26 @@ def own_link(href, title, price, ga):
             % (esc(href), esc(ga), esc(title), esc(price), esc(price), esc(price)))
 
 
-def aff_note():
+def aff_note(short=False):
+    if short:
+        return ('<p class="aff-n"><span data-en="Affiliate links" data-zh="联盟链接">제휴 링크</span> · '
+                '<a href="../../affiliate-disclosure/" data-p="../../affiliate-disclosure/{q}">'
+                '<span data-en="Affiliate disclosure" data-zh="联盟披露">제휴 고지</span></a></p>')
     return ('<p class="aff-n"><span data-en="%s" data-zh="%s">%s</span> '
             '<a href="../../affiliate-disclosure/" data-p="../../affiliate-disclosure/{q}">'
             '<span data-en="Affiliate disclosure" data-zh="联盟披露">제휴 고지</span></a></p>'
             % (esc(AFF_NOTE[1]), esc(AFF_NOTE[2]), esc(AFF_NOTE[0])))
+
+
+AFF_CSS = (
+    ".aff{margin:16px 0 0;padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--ac);border-radius:10px;background:var(--panel)}\n"
+    ".aff-t{margin:0;font:700 16px/1.4 var(--display)}\n"
+    ".aff-l{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin:10px 0 0}\n"
+    ".aff-l a{display:block;padding:10px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink)}\n"
+    ".aff-l a b{display:block;font:700 15px/1.4 var(--display);color:var(--ac)}\n"
+    ".aff-l a small{display:block;color:var(--muted);font-size:12.5px}\n"
+    ".aff-n{font-size:12.5px;color:var(--muted);margin:8px 0 0}"
+)
 
 
 def block(name, inner):
@@ -199,7 +214,7 @@ def tours_block(c):
                             ("클룩에서 날짜·요금 보기", "See dates and prices on Klook", "在Klook查看日期与价格")))
     inner = ('<div class="aff" data-aff="tours"><p class="aff-t"><span data-en="Popular tours here" '
              'data-zh="当地热门行程">이 도시 인기 투어</span></p><div class="aff-l">' + "".join(out) +
-             "</div>" + aff_note() + "</div>")
+             "</div>" + aff_note(True) + "</div>")
     return block("tours", inner)
 
 
@@ -247,8 +262,14 @@ def strip_blocks(s):
     return s
 
 
+def ensure_css(s):
+    if ".aff-l{" in s:
+        return s
+    return s.replace("</style>", AFF_CSS + "\n</style>", 1)
+
+
 def convert(s, c):
-    s = strip_blocks(s)
+    s = ensure_css(strip_blocks(s))
     s = s.replace("</header>\n", "</header>\n" + top_block(c) + "\n", 1)
     i = s.find('<ul class="pts">')
     if i >= 0:
