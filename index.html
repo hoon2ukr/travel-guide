@@ -1172,6 +1172,26 @@ td.x{white-space:nowrap;vertical-align:top}
 @media (min-width:1280px){.pmob{display:none!important}}
 @media (max-width:1279px){.topl{display:none}}
 @media (min-width:1280px){.topl{display:inline-flex}}
+/* 좁은 화면: 상단바에 한·EN·中 을 바로 노출(메뉴 안까지 들어가지 않고 1탭 전환) */
+.topl2{display:none;flex:none;margin-left:auto}
+@media (max-width:1279px){.topl2{display:inline-flex}}
+.seg.lang.mini{padding:0}
+.seg.lang.mini button{font-size:11.5px;padding:6px 8px;min-width:30px;min-height:30px;text-align:center;line-height:1.35}
+@media (max-width:430px){
+  /* 430px 이하: 출발지는 공항 코드(ICN·KUL)로 줄여 언어 버튼 자리를 만든다(전체 이름은 aria-label) */
+  .topori .seg.origin.small{padding:0}
+  .topori .seg.origin.small button{padding:6px 8px}
+  .topori .seg.origin.small .l{display:none}
+  .topori .seg.origin.small .s{display:inline;font-size:12px;opacity:.9}
+  .seg.lang.mini button{padding:6px 6px;min-width:28px;font-size:11px}
+}
+/* 340px 이하: 아주 좁은 화면에서도 한 줄에 들어가게 간격·여백을 더 줄인다 */
+@media (max-width:340px){
+  .top-in{gap:4px;padding:8px 8px}
+  .topori .seg.origin.small button{padding:5px 6px}
+  .seg.lang.mini button{min-width:26px;min-height:28px;padding:5px 4px}
+  .pnav-m .mbtn{padding:7px 8px}
+}
 .top-in{position:relative}
 .pnav .pn-note{padding:6px 12px 2px;font-size:12px;color:var(--muted)}
 /* ===== Phase 2: 상세 페이지 계산기 · 예약 · 비슷한 여행지 ===== */
@@ -1511,9 +1531,11 @@ function setLang(l){
   if(dictNeeded(l)){document.documentElement.setAttribute('aria-busy','true');loadDict(l,function(){document.documentElement.removeAttribute('aria-busy');redraw()})}
   else redraw();
 }
-function langSeg(){
-  return '<div class="seg lang small" role="group" aria-label="'+L3('언어 선택','Language','语言')+'" data-notr="1">'+
-   [['ko','한국어'],['en','English'],['zh','中文']].map(function(x){return '<button type="button" data-lang="'+x[0]+'" lang="'+(x[0]==='zh'?'zh-CN':x[0])+'" aria-pressed="'+(LANG===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>';
+function langSeg(mode){
+  /* mode='mini': 모바일 상단바용 짧은 이름(한·EN·中). 접근성 이름은 aria-label 로 전체 이름을 남긴다. */
+  var mini=mode==='mini';
+  return '<div class="seg lang '+(mini?'mini':'small')+'" role="group" aria-label="'+L3('언어 선택','Language','语言')+'" data-notr="1">'+
+   [['ko','한국어','한'],['en','English','EN'],['zh','中文','中']].map(function(x){return '<button type="button" data-lang="'+x[0]+'" lang="'+(x[0]==='zh'?'zh-CN':x[0])+'" aria-label="'+x[1]+'" title="'+x[1]+'" aria-pressed="'+(LANG===x[0])+'">'+(mini?x[2]:x[1])+'</button>'}).join('')+'</div>';
 }
 document.addEventListener('click',function(e){
   var b=e.target.closest&&e.target.closest('[data-lang]');
@@ -1542,7 +1564,7 @@ function vw(c){
 function badgeOf(v){if(v.missing)return T('자료 없음');var lb=v.domestic?T('국내'):(v.direct?(v.conn?L3('직항+환승','Direct + transfer','直飞+转乘'):T('직항')):T('경유'));return lb+' '+fmtH(v.flyH)}
 function originSeg(cls){
   return '<div class="seg origin '+cls+'" role="group" aria-label="출발지 선택">'+
-   ['ICN','KUL'].map(function(k){var o=ORIGINS[k];return '<button type="button" data-origin="'+k+'" aria-pressed="'+(ORIGIN===k)+'"><span class="l">'+T(o.ko)+'</span><span class="s">'+o.code+'</span></button>'}).join('')+'</div>';
+   ['ICN','KUL'].map(function(k){var o=ORIGINS[k];return '<button type="button" data-origin="'+k+'" aria-label="'+T(o.ko)+'" aria-pressed="'+(ORIGIN===k)+'"><span class="l">'+T(o.ko)+'</span><span class="s">'+o.code+'</span></button>'}).join('')+'</div>';
 }
 function setOrigin(o){
   if(o===ORIGIN)return;var _po=ORIGIN;ORIGIN=o;gaEv('switch_origin',{origin:o,from_origin:_po,destination_id:CUR||'home'});
@@ -1811,6 +1833,7 @@ function renderTop(active){
   $('#top').innerHTML='<a class="skip" href="#view" data-skip="1">'+L3('본문 바로가기','Skip to content','跳到正文')+'</a><nav class="top-in" aria-label="'+L3('사이트 메뉴','Site menu','网站菜单')+'"><button class="brand" type="button" data-go="home" aria-label="홈으로">'+brandSVG()+'<span>여행 백서</span></button>'+
    '<span class="topori">'+originSeg('small')+'</span>'+pnavHTML()+'<span class="pnav-m"><button class="mbtn" id="pnm" type="button" aria-expanded="false" aria-controls="pmob" aria-label="'+L3('메뉴 열기','Open menu','打开菜单')+'">'+L3('메뉴','Menu','菜单')+' <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></span><div class="menuwrap"><button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="mpanel">여행지 <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>'+menu+'</div>'+
    '<span class="madeby">Honest Review Note</span>'+
+   '<span class="topl2">'+langSeg('mini')+'</span>'+
    (cv?'<div class="srch"><input id="gsearch" type="search" placeholder="여행지 검색 (예: 발리, 직항, 겨울)" aria-label="여행지 검색" autocomplete="off"><ul class="sres" id="sres" role="listbox" hidden></ul></div>':'<span class="sp"></span>')+
    (cv?'<span class="crumb"><a href="'+urlFor('home')+'" data-go="home">홈</a><i>/</i><span>'+esc(cv.region)+'</span><i>/</i><b>'+esc(cv.ko)+'</b></span>':'')+'<span class="topl">'+langSeg()+'</span>'+pmobHTML()+'</nav>';
   var mb=$('#mbtn'),mp=$('#mpanel');
