@@ -335,6 +335,10 @@ summary{cursor:pointer;font-weight:700}
 .lnk{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px}.lnk a{white-space:nowrap}
 #hotels td small,#hotels th small{display:block;color:var(--muted);font-weight:400;margin-top:2px}
 .cnt{font-size:13px;color:var(--muted);margin:6px 0}
+.klhotel{margin:8px 0 12px;padding:10px 13px;border:1px solid var(--line);border-left:4px solid var(--ac);border-radius:10px;background:var(--panel);font-size:14px}
+.klhotel a{font-weight:700;color:var(--ink);text-decoration:none}
+.klhotel a:hover,.klhotel a:focus-visible{text-decoration:underline}
+.klhotel small{display:block;margin-top:3px;color:var(--muted);font-size:12.5px}
 
 /* 체크리스트 */
 .check{list-style:none;padding:0;margin:0;display:grid;gap:6px}
@@ -1230,6 +1234,18 @@ td.x{white-space:nowrap;vertical-align:top}
 @media (max-width:640px){.op-cta{grid-template-columns:1fr}.op-line{font-size:15.5px}.opstrip{padding:14px 15px}}
 @media (max-width:959px){.hero .opstrip{order:5}.hero .hero-r{order:6}.hero .herosearch{order:7}.hero .quick{order:8}}
 </style>
+<!-- Stay22 (구 Let Me Allez) — 숙소 링크 자동 수익화 · AID hoon2ukr · Script 6b230bc057ba8efde88883b3 · 2026-12-17 설치 -->
+<script>
+(function (s, t, a, y, twenty, two) {
+s.Stay22 = s.Stay22 || {};
+s.Stay22.params = { lmaID: '6b230bc057ba8efde88883b3' };
+twenty = t.createElement(a);
+two = t.getElementsByTagName(a)[0];
+twenty.async = 1;
+twenty.src = y;
+two.parentNode.insertBefore(twenty, two);
+})(window, document, 'script', 'https://lma.stay22.com/letmeallez.js');
+</script>
 </head>
 <body data-c="home">
 <header class="top" id="top"></header>
@@ -1290,7 +1306,7 @@ function affNote(){
     if(hotelLive.length){
       return '<p class="note affnote"><b>'+L3('제휴 링크 안내','Affiliate link notice','联盟链接说明')+'</b> '+L3('이 표의 일부 예약 링크는 제휴 링크입니다. 링크로 예약하면 추가 비용 없이 운영자가 수수료를 받을 수 있으며, 표의 순서와 설명에는 영향을 주지 않습니다.','Some booking links in this table are affiliate links. If you book through one, the operator may earn a commission at no extra cost to you; it does not affect the order or descriptions in the table.','此表中的部分预订链接为联盟链接。通过链接预订时，运营者可能获得佣金，您无需额外付费；这不会影响表中的顺序和说明。')+disc+'</p>';
     }
-    return '<p class="note affnote"><b>'+L3('예약 링크 안내','Booking link notice','预订链接说明')+'</b> '+L3('이 표의 Booking.com 링크는 아직 일반 검색 링크입니다. 클릭해도 운영자에게 수수료가 가지 않으며, 같은 숙소를 같은 날짜로 검색합니다.','The Booking.com links in this table are still plain search links: no commission is paid to the operator. They search the same hotel for the same dates.','此表中的Booking.com链接目前仍是普通搜索链接，不会向运营者支付佣金，并按相同日期搜索同一家住宿。')+disc+'</p>';
+    return '<p class="note affnote"><b>'+L3('예약 링크 안내','Booking link notice','预订链接说明')+'</b> '+L3('이 표의 Booking.com 링크는 Stay22를 거쳐 수수료가 잡히고, 같은 숙소를 같은 날짜로 검색합니다. 이용자가 더 내는 금액은 없습니다.','The Booking.com links in this table earn through Stay22 and still search the same hotel for the same dates; you pay nothing extra.','此表中的Booking.com链接通过Stay22计算佣金，仍按相同日期搜索同一家住宿，您无需额外付费。')+disc+'</p>';
   }catch(e){return ''}
 }
 var LEGAL=[['about','소개','About','关于'],['photo-credits','사진 출처','Photo credits','图片来源'],['contact','문의','Contact','联系'],['privacy-policy','개인정보처리방침','Privacy Policy','隐私政策'],['affiliate-disclosure','제휴 고지','Affiliate Disclosure','联盟披露'],['travel-resources','여행 자료','Travel Resources','旅行资料']];
@@ -2200,7 +2216,115 @@ function savedRender(){
 function klookDeepUrl(q){
   var s=String(q==null?'':q).trim();
   return 'https://www.klook.com/search/result/'+(s?'?query='+encodeURIComponent(s):'');
+}/* 숙소 영역의 '클룩에서 숙소 보기' 링크. 도시별 클룩 호텔 목적지 페이지(2026-12-17, 클룩 사이트맵
+   sitemap-destination-hotel-plain_en-us.xml 기준 86곳)로 보낸다. aid 같은 제휴 파라미터는 affLink 가 붙인다.
+   클룩 호텔 목적지 페이지가 없는 3곳(보라카이·마나도·르당 섬)은 도시 이름 검색 결과로 보낸다. */
+/* KLHOTEL start */
+var KLHOTEL={
+almaty:'c4642-almaty',
+amsterdam:'c90-amsterdam',
+athens:'c154-athens',
+bali:'c8-bali',
+bangkok:'c4-bangkok',
+barcelona:'c108-barcelona',
+beijing:'c57-beijing',
+bohol:'c144-bohol',
+budapest:'c307-budapest',
+busan:'c46-busan',
+cairo:'c284-cairo',
+cameron:'c488-cameron-highlands',
+cancun:'c540-cancun',
+cappadocia:'c270-cappadocia',
+cebu:'c97-cebu',
+chengdu:'c61-chengdu',
+chiangmai:'c5-chiang-mai',
+dalat:'c207-da-lat',
+dubai:'c78-dubai',
+florence:'c115-florence',
+fukuoka:'c5209-fukuoka',
+gangneung:'c16157-gangneung',
+goldcoast:'c72-gold-coast',
+guam:'c286-guam',
+hanoi:'c34-hanoi',
+harbin:'c182-harbin',
+hawaii:'c703335-honolulu',
+hokkaido:'c133938-sapporo',
+hongkong:'c2-hong-kong',
+india:'c145-delhi',
+istanbul:'c186-istanbul',
+jakarta:'c45-jakarta',
+jeju:'c20544-jeju',
+johor:'c191-johor-bahru',
+jungfrau:'c352-interlaken',
+kaohsiung:'c22-kaohsiung',
+kathmandu:'c9-kathmandu',
+kl:'c49-kuala-lumpur',
+kohsamui:'c702414-koh-samui',
+komodo:'c522-labuan-bajo',
+kotakinabalu:'c364959-kota-kinabalu',
+la:'c124-los-angeles',
+langkawi:'c190-langkawi',
+lasvegas:'c136-las-vegas',
+lisbon:'c308-lisbon',
+lombok:'c14443-lombok',
+london:'c106-london',
+madrid:'c109-madrid',
+malacca:'c276-melaka',
+maldives:'c527-male',
+marrakech:'c289-marrakesh',
+melbourne:'c69-melbourne',
+milan:'c79468-milan',
+mongolia:'c4365-ulaanbaatar',
+munich:'c118-munich',
+newyork:'c93-new-york',
+nhatrang:'c208-nha-trang',
+okinawa:'c6484-okinawa',
+osaka:'c29-osaka',
+paris:'c107-paris',
+pattaya:'c17-pattaya',
+penang:'c65-penang',
+perth:'c88-perth',
+petra:'c503-petra',
+prague:'c333-prague',
+queenstown:'c83-queenstown',
+rome:'c92-rome',
+saipan:'c253-saipan',
+samarkand:'c706911-samarkand',
+sapa:'c290-sapa',
+semporna:'c365355-semporna',
+seoul:'c13-seoul',
+sf:'c129-san-francisco',
+shanghai:'c59-shanghai',
+siemreap:'c10-siem-reap',
+singapore:'c6-singapore',
+srilanka:'c202-colombo',
+sydney:'c68-sydney',
+taipei:'c19-taipei',
+thailand:'c7-phuket',
+tokyo:'c28-tokyo',
+vancouver:'c534-vancouver',
+vangvieng:'c181-vang-vieng',
+venice:'c117-venice',
+vietnam:'c33-ho-chi-minh-city',
+zhangjiajie:'c161-zhangjiajie'
+};
+/* KLHOTEL end */
+function klookHotelUrl(c){
+  var v=c&&KLHOTEL[c.id];
+  if(v)return 'https://www.klook.com/en-US/destination/'+v+'/3-hotel/';
+  return klookDeepUrl((c&&(c.en||c.ko)?(c.en||c.ko):'')+' hotels');
 }
+function klookHotelCard(c){
+  try{
+    if(!(AFF&&AFF.isLive&&AFF.isLive('klook')))return '';
+    var l=affLink('klook',klookHotelUrl(c));
+    var nm=c?(c.ko||''):'',en=(c&&(c.en||c.ko))||'',cz=(c&&TZ(c.ko)!==c.ko)?TZ(c.ko):en;
+    var t=L3('클룩에서 '+nm+' 숙소 보기','Hotels in '+en+' on Klook','在Klook查看'+cz+'住宿');
+    var s=L3('위 표는 Booking.com 숙소 검색으로 이어집니다. 클룩에서는 같은 도시의 호텔 가격을 한 화면에서 함께 볼 수 있습니다.','The table above links to Booking.com. On Klook you can browse hotels in the same city in one place.','表格链接到Booking.com；在Klook可一次查看同一城市的酒店。');
+    return '<p class="klhotel"><a href="'+esc(l.href)+'" data-ga="affiliate_klook_hotel" target="_blank" rel="'+l.rel+'">'+esc(t)+'</a><small>'+esc(s)+'</small></p>';
+  }catch(e){return ''}
+}
+
 /* 이 페이지 언어와 상관없이 영어·중국어 사전을 직접 보는 도우미(도시 이름 표기용) */
 function TE(ko){if(!ko||typeof ko!=='string')return ko;var e=I18N[h53(ko)];return e===undefined?ko:e}
 function TZ(ko){if(!ko||typeof ko!=='string')return ko;var e=I18N_ZH[h53(ko)];return e===undefined?ko:e}
@@ -2911,7 +3035,7 @@ function sHotels(c){
    '<label>유형<select id="ftype"><option value="all">전체</option>'+keys.map(function(k){return '<option value="'+esc(k)+'">'+esc(T[k])+'</option>'}).join('')+'</select></label>'+
    (hasM?'<label>이동 시간<select id="fmin"><option value="999">전체</option><option value="60">60분 이내</option><option value="45">45분 이내</option></select></label>':'')+
    '<label>검색<input type="search" id="fq" placeholder="숙소·지역 이름"></label></div>';
-  return sec('s4',4,'숙소',lead('s4','가격대별로 모았습니다. 날짜를 넣으면 예약 검색 링크가 바뀝니다.')+tb+'<p class="cnt" id="hcnt"></p>'+
+  return sec('s4',4,'숙소',lead('s4','가격대별로 모았습니다. 날짜를 넣으면 예약 검색 링크가 바뀝니다.')+tb+'<p class="cnt" id="hcnt"></p>'+klookHotelCard(c)+
    '<div class="tw"><table id="hotels" style="min-width:860px"><thead><tr><th>숙소</th><th>지역 / 이동</th><th>등급·가격 참고</th><th>특징</th><th>신뢰도</th><th>지도·예약</th></tr></thead><tbody></tbody></table></div>'+
    callout('warn',(c.hotels_callout&&c.hotels_callout.t)||'읽을 때 주의',c.hotels_callout?ul(c.hotels_callout.items):'<ul><li>예약 링크는 숙소명을 날짜와 함께 Booking.com에서 검색하는 주소입니다. 같은 이름의 다른 숙소가 나올 수 있으니 지도 위치와 사진으로 확인하세요.</li><li>등급 표기는 예약 사이트와 자료마다 다릅니다. 가격은 자료 시점이 제각각이며, 연말·연휴 성수기에는 크게 오릅니다.</li><li>"직접 조회" 표시가 없는 가격은 자료 인용입니다.</li></ul>')+affNote());
 }

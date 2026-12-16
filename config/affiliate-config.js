@@ -4,10 +4,14 @@
  * 이 파일 하나로 제휴 사업자 6곳(Agoda, Booking.com, Trip.com, Klook, Airalo, Holafly)과
  * 자체 디지털 상품 판매처(Gumroad)를 관리한다. 사이트 코드는 이 파일의 값만 읽는다.
  *
- * ── 현재 상태 (2026-12-11) ──────────────────────────────────────────────
+ * ── 현재 상태 (2026-12-17) ──────────────────────────────────────────────
  *  - Klook(enabled:true, aid 147123)과 Amazon(enabled:true, tag honestrev0303-20)만 켜져 있다.
  *    나머지 사업자(Booking·Agoda·Trip.com·Airalo·Holafly)는 꺼져 있어 일반 링크로 나간다
  *    (Trip.com은 심사 중, Involve Asia는 거절).
+ *  - 숙소(Booking.com)는 이 파일이 아니라 Stay22 스크립트가 맡는다: index.html <head>에 설치된
+ *    letmeallez.js(Lift)가 숙소 표의 Booking.com 링크를 Stay22 링크로 바꾼다(AID hoon2ukr).
+ *    클룩 링크는 Stay22가 건드리지 않아 aid 147123이 그대로 유지된다(Stay22 지원 OTA에 Klook 없음).
+ *    도시별 클룩 호텔 목적지 페이지는 config/klook-hotel-map.json 에 있다.
  *  - Gumroad(자체 상품 13종)는 providers.gumroad.enabled:true 이고 상품 url 이 공개 주소다.
  *
  * ── 제휴를 켜는 순서 (사업자별) ─────────────────────────────────────────
@@ -40,7 +44,7 @@
   var REL_SPONSORED = 'sponsored nofollow noopener noreferrer';
 
   var config = {
-    updated: '2026-12-11',
+    updated: '2026-12-17',
     disclosurePath: 'affiliate-disclosure/',
 
     providers: {

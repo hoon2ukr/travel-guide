@@ -132,6 +132,18 @@ def own_products(c):
     return [PRODUCTS[i] for i in ids if i in PRODUCTS and PRODUCTS[i]["url"]]
 
 
+# 클룩 호텔 목적지 페이지(도시별) — config/klook-hotel-map.json 은 클룩 사이트맵
+# sitemap-destination-hotel-plain_en-us.xml(2026-12-17)에서 뽑았다. 값이 없는 3곳은 검색 결과로 보낸다.
+KLHOTEL = json.load(open(ROOT + "/config/klook-hotel-map.json", encoding="utf-8"))
+
+
+def klook_hotel(c):
+    v = KLHOTEL.get(c["id"])
+    if v:
+        return "https://www.klook.com/en-US/destination/%s/3-hotel/?aid=%s" % (v, AID)
+    return klook((c.get("en") or c.get("ko") or "") + " hotels")
+
+
 AFF_NOTE = ("제휴 링크입니다. 이용자가 내는 금액은 같고 운영자가 수수료를 받을 수 있습니다.",
             "Affiliate links: you pay the same and the operator may earn a commission.",
             "联盟链接：您支付金额不变，运营者可能获得佣金。")
@@ -218,6 +230,24 @@ def tours_block(c):
     return block("tours", inner)
 
 
+def stays_block(c):
+    """숙소 영역: 클룩 호텔 목적지 페이지(도시별) 1장."""
+    cp, city_en = c["ko"], c["en"]
+    cz = tr_zh(cp)
+    inner = ('<div class="aff" data-aff="stays"><p class="aff-t"><span data-en="Where to stay" '
+             'data-zh="住宿">이 여행지 숙소</span></p><div class="aff-l">' +
+             aff_link(klook_hotel(c), cp + " 숙소 보기", "Hotels in " + city_en + " on Klook",
+                      cz + "住宿", "affiliate_klook_stays",
+                      ("클룩 호텔 검색 · 같은 화면에서 가격 비교",
+                       "Klook hotel search — prices on one page",
+                       "Klook酒店搜索 · 同页比较价格")) +
+             "</div>" + aff_note(True) +
+             '<p class="aff-n"><span data-en="The hotel tables in the full guide link to Booking.com. '
+             'Compare both before you book." data-zh="完整指南中的住宿表链接到Booking.com，预订前可两边比较。">'
+             '전체 가이드의 숙소 표는 Booking.com으로 이어집니다. 예약 전에 두 곳을 함께 비교해 보세요.</span></p></div>')
+    return block("stays", inner)
+
+
 def own_block(c):
     prods = own_products(c)
     if not prods:
@@ -253,7 +283,7 @@ def remove_div_block(s, i):
 
 
 def strip_blocks(s):
-    s = re.sub(r"\n?<!--aff:(?:top|tours|own)-->.*?<!--/aff-->", "", s, flags=re.S)
+    s = re.sub(r"\n?<!--aff:(?:top|tours|own|stays)-->.*?<!--/aff-->", "", s, flags=re.S)
     while True:
         i = s.find('<div class="aff">')
         if i < 0:
@@ -277,6 +307,11 @@ def convert(s, c):
         if tb:
             j = s.find("</ul>", i)
             s = s[:j + 5] + "\n" + tb + s[j + 5:]
+    sb = stays_block(c)
+    if sb:
+        i = s.find('<nav class="more"')
+        if i >= 0:
+            s = s[:i] + sb + "\n" + s[i:]
     ob = own_block(c)
     if ob:
         i = s.find('<nav class="more"')
