@@ -100,7 +100,7 @@ def build(s):
                '<a href="travel-resources/">Travel resources (14)</a></p>' % (free, paid))
     out.append('<p>Read the detailed reviews, videos and notes: '
                '<a href="https://honestreviewnote.blogspot.com%s" target="_blank" rel="noopener noreferrer">Honest Review Note</a> · '
-               '<a href="https://blog.naver.com/hoon2u%s" target="_blank" rel="noopener noreferrer">Korean Blog</a> · '
+               '<a href="https://blog.naver.com/huginara%s" target="_blank" rel="noopener noreferrer">Korean Blog</a> · '
                '<a href="https://youtube.com/@honestreviewnote%s" target="_blank" rel="noopener noreferrer">YouTube</a> · '
                '<a href="https://klbitesbeyond.blogspot.com%s" target="_blank" rel="noopener noreferrer">KL Bites &amp; Beyond</a></p>'
                % (ch, ch, ch, ch))
