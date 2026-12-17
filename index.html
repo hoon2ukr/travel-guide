@@ -1262,6 +1262,24 @@ td.x{white-space:nowrap;vertical-align:top}
 @media (prefers-color-scheme:dark){.opbtn.free:hover,.opbtn.free:focus-visible{background:color-mix(in srgb,var(--sel) 78%,#fff);color:#0A171D}}
 @media (max-width:640px){.op-cta{grid-template-columns:1fr}.op-line{font-size:15.5px}.opstrip{padding:14px 15px}}
 @media (max-width:959px){.hero .opstrip{order:5}.hero .hero-r{order:6}.hero .herosearch{order:7}.hero .quick{order:8}}
+/* ===== 모바일 UX 패치 (2026-12-17 모바일 재리뷰 §1.4·§1.5) ===== */
+@media (max-width:720px){
+  /* 검색·빠른칩을 지구본보다 먼저: 검색창을 첫 화면 안으로 */
+  .hero .herosearch{order:5}
+  .hero .quick{order:6}
+  .hero .hero-r{order:7}
+  .hero .opstrip{order:8}
+  /* 지구본 아래 지역 목록: 지역마다 한 줄 가로 스크롤 */
+  .lg-row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;
+    -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent);
+    mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent)}
+  .lg-row::-webkit-scrollbar{display:none}
+  .cchip{flex:0 0 auto;padding:9px 13px}
+  /* 팝업이 카드 높이의 52%면 9곳짜리 국가는 1건 반만 보인다 → 64% */
+  .g-pop{max-height:64%}
+}
+/* 언어 버튼 터치 영역 (28×30px → 40×36px) */
+.pn-lang button,header .lang button{min-width:40px;min-height:36px}
 </style>
 <!-- Stay22 (구 Let Me Allez) — 숙소 링크 자동 수익화 · AID hoon2ukr · Script 6b230bc057ba8efde88883b3 · 2026-12-17 설치 -->
 <script>
@@ -2787,7 +2805,7 @@ function homeAction(e){
   var f=e.target.closest&&e.target.closest('[data-fav]');
   if(f){e.preventDefault();e.stopPropagation();var id=f.getAttribute('data-fav');if(FAV[id])delete FAV[id];else FAV[id]=1;saveFav();f.setAttribute('aria-pressed',FAV[id]?'true':'false');if(typeof savedRender==='function')savedRender();return true}
   var l=e.target.closest&&e.target.closest('[data-loc]');
-  if(l){e.preventDefault();e.stopPropagation();var hero=$('.hero');if(hero)hero.scrollIntoView({behavior:REDUCE?'auto':'smooth'});globeSelectDest(l.getAttribute('data-loc'));return true}
+  if(l){e.preventDefault();e.stopPropagation();globeBringIntoView();globeSelectDest(l.getAttribute('data-loc'));return true}
   return false;
 }
 document.addEventListener('keydown',function(e){
@@ -2904,8 +2922,15 @@ function rotateTo(lon,lat){
   var d=to[0]-G.rot[0];while(d>180)d-=360;while(d<-180)d+=360;
   G.tween={from:G.rot.slice(),dl:d,to1:to[1],t0:performance.now(),ms:1000};
 }
+function globeBringIntoView(){
+  var gc=$('#gcard');if(!gc)return;
+  var r=gc.getBoundingClientRect(),vh=window.innerHeight||document.documentElement.clientHeight;
+  if(r.top<-4||r.bottom>vh-4)gc.scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'center'});
+}
 function globeSelectCountry(name){
   if(!G)return;var list=COVER.filter(function(c){return c.country===name||c.iso===name});if(!list.length)return;
+  if(list.length===1){go(list[0].id);return}
+  globeBringIntoView();
   G.sel={k:'cty',id:list[0].iso||list[0].id,list:list.map(function(c){return c.id})};G.pause=performance.now()+6000;
   var c=centroidOf(list);rotateTo(c[0],c[1]);openPop(list,list[0].country);G.dirty=true;
 }
