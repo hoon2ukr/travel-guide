@@ -1278,8 +1278,10 @@ td.x{white-space:nowrap;vertical-align:top}
   /* 팝업이 카드 높이의 52%면 9곳짜리 국가는 1건 반만 보인다 → 64% */
   .g-pop{max-height:64%}
 }
-/* 언어 버튼 터치 영역 (28×30px → 40×36px) */
-.pn-lang button,header .lang button{min-width:40px;min-height:36px}
+/* 언어 버튼 터치 영역: 상단바가 한 즐로 유지되는 선까지 키웁니다(28×30 → 30×38).
+   40×36으로 키우면 360px 이하에서 상단바가 두 즐로 접혀서 이 크기를 골랐습니다(2026-12-17 측정). */
+.seg.lang.mini button{min-width:30px;min-height:38px}
+.pmob .pm-lang button{min-height:40px}
 </style>
 <!-- Stay22 (구 Let Me Allez) — 숙소 링크 자동 수익화 · AID hoon2ukr · Script 6b230bc057ba8efde88883b3 · 2026-12-17 설치 -->
 <script>
