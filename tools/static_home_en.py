@@ -97,7 +97,7 @@ def build(s):
                'Malaysia relocation free checklist 2026 (4-page PDF)</a> · '
                '<b>Featured guide</b>: <a href="%s" rel="noopener noreferrer">'
                'Maldives Couple Travel Guide 2027 (US$4.90)</a> · '
-               '<a href="travel-resources/">Travel resources (14)</a></p>' % (free, paid))
+               '<a href="travel-resources/">Travel resources (18)</a></p>' % (free, paid))
     out.append('<p>Read the detailed reviews, videos and notes: '
                '<a href="https://honestreviewnote.blogspot.com%s" target="_blank" rel="noopener noreferrer">Honest Review Note</a> · '
                '<a href="https://blog.naver.com/huginara%s" target="_blank" rel="noopener noreferrer">Korean Blog</a> · '

@@ -131,7 +131,7 @@
 
 ## 여행 자료 · 디지털 상품 (Digital products)
 
-운영자(세훈)가 직접 만들고 Gumroad에서 판매하는 자료 13종과, 리틀리에서 원화로 파는 한국어판 이민 가이드 1종. 대부분 PDF + EPUB이고(커플 예산 플래너는 9탭 Excel 포함), 계산기·이주 가이드 상품은 아래에 형식을 적었습니다. 가격은 미국 달러. 표지·가격·구매 링크: https://hoon2ukr.github.io/travel-guide/travel-resources/
+운영자(세훈)가 직접 만들고 Gumroad에서 판매하는 자료 15종과, 리틀리에서 원화로 파는 한국어판 이민 가이드 1종·번들 2종. 대부분 PDF + EPUB이고(커플 예산 플래너는 9탭 Excel 포함), 계산기·이주 가이드 상품은 아래에 형식을 적었습니다. 가격은 미국 달러(Gumroad) 또는 원화(리틀리). 표지·가격·구매 링크: https://hoon2ukr.github.io/travel-guide/travel-resources/
 
 - Travel & AI Starter Bundle — 4 guides, 121 pages, US$7.90: https://hooniverse67.gumroad.com/l/travel-ai-starter-bundle
 - Maldives Couple Travel Guide 2027 — 46 pages, US$4.90: https://hooniverse67.gumroad.com/l/maldives-couple-guide
@@ -144,6 +144,10 @@
 - Kuala Lumpur: A Field Guide to the City 2026 — 49 pages, PDF, US$6.90: https://hooniverse67.gumroad.com/l/kuala-lumpur-field-guide-2026
 - Maldives on a Budget: Maafushi 5-Night Calculator — Excel, 5 sheets, US$4.90: https://hooniverse67.gumroad.com/l/maafushi-budget-calculator-2026
 - Malaysia Relocation Master Guide 2026 — 63 pages, December 2026 revised edition (v5), PDF, US$14.00; later editions are free for buyers: https://hooniverse67.gumroad.com/l/malaysia-relocation-master-guide-2026
+- Malaysia 2027 Budget & Relocation Template — Excel 5 sheets (217 live formulas, EN + KR workbooks) + 2-page PDF checklists, US$7.90: https://hooniverse67.gumroad.com/l/malaysia-2027-budget-checklist
+- Malaysia Relocation Master Guide + 2027 Budget & Relocation Template Bundle — 63-page PDF + Excel 5 sheets + checklists, US$19.90 (list US$21.90): https://hooniverse67.gumroad.com/l/malaysia-relocation-2027-template-bundle
 - 말레이시아 이민 마스터 가이드 한국어판 (Korean edition) — 59 pages, December 2026 revised edition (v5), PDF, ₩19,900 on Littly; later editions are free: https://litt.ly/honestreviewnote/sale/QAsvB7C
-- Malaysia Relocation + KL Field Guide Bundle — 63-page + 49-page PDFs + Excel, US$24.00 (list US$25.80): https://hooniverse67.gumroad.com/l/malaysia-relocation-kl-field-guide-bundle
+- 이민 가이드 + 2027 예산·정착 템플릿 번들 (Littly, Korean won) — 59-page Korean edition PDF + 2027 template (Excel 5 sheets, EN + KR, 2-page checklists), ₩27,900: https://litt.ly/honestreviewnote/sale/QAsvB7C
+- Malaysia Relocation + KL Field Guide Bundle — 63-page + 49-page PDFs + Excel, US$21.90 (list US$25.80): https://hooniverse67.gumroad.com/l/malaysia-relocation-kl-field-guide-bundle
+- 말레이시아 이민·KL 번들 (Littly, Korean won) — same three files as the Gumroad bundle above (63-page guide + 49-page KL guide + Maafushi calculator), ₩30,900: https://litt.ly/honestreviewnote/sale/QAsvB7C
 - The Two-City Starter Pack: KL Guide + Maafushi Calculator — PDF 49 pages + Excel, US$9.90: https://hooniverse67.gumroad.com/l/kl-maafushi-travel-bundle-2026

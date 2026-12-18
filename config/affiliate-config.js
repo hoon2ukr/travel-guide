@@ -4,7 +4,7 @@
  * 이 파일 하나로 제휴 사업자 6곳(Agoda, Booking.com, Trip.com, Klook, Airalo, Holafly)과
  * 자체 디지털 상품 판매처(Gumroad)를 관리한다. 사이트 코드는 이 파일의 값만 읽는다.
  *
- * ── 현재 상태 (2026-12-17) ──────────────────────────────────────────────
+ * ── 현재 상태 (2026-12-19) ──────────────────────────────────────────────
  *  - Klook(enabled:true, aid 147123)과 Amazon(enabled:true, tag honestrev0303-20)만 켜져 있다.
  *    나머지 사업자(Booking·Agoda·Trip.com·Airalo·Holafly)는 꺼져 있어 일반 링크로 나간다
  *    (Trip.com은 심사 중, Involve Asia는 거절).
@@ -12,7 +12,7 @@
  *    letmeallez.js(Lift)가 숙소 표의 Booking.com 링크를 Stay22 링크로 바꾼다(AID hoon2ukr).
  *    클룩 링크는 Stay22가 건드리지 않아 aid 147123이 그대로 유지된다(Stay22 지원 OTA에 Klook 없음).
  *    도시별 클룩 호텔 목적지 페이지는 config/klook-hotel-map.json 에 있다.
- *  - Gumroad(자체 상품 13종)는 providers.gumroad.enabled:true 이고 상품 url 이 공개 주소다.
+ *  - Gumroad(자체 상품 15종)는 providers.gumroad.enabled:true 이고 상품 url 이 공개 주소다.
  *
  * ── 제휴를 켜는 순서 (사업자별) ─────────────────────────────────────────
  *  1) 해당 제휴 프로그램에 가입하고 "승인" 메일/화면을 확인한다. 승인 전에는 켜지 않는다.
@@ -44,7 +44,7 @@
   var REL_SPONSORED = 'sponsored nofollow noopener noreferrer';
 
   var config = {
-    updated: '2026-12-17',
+    updated: '2026-12-19',
     disclosurePath: 'affiliate-disclosure/',
 
     providers: {
@@ -202,9 +202,29 @@
         }
       },
       {
+        id: 'malaysia-2027-budget-checklist',
+        title: 'Malaysia 2027 Budget & Relocation Template',
+        price: 7.9, priceLabel: '$7.90', url: 'https://hooniverse67.gumroad.com/l/malaysia-2027-budget-checklist',
+        desc: {
+          ko: 'KL 입주·보증금 계산기, 9가지 생활비 예산 추적, 7개 지역 콘도 비교, 50개 도착 체크리스트를 담은 엑셀 5시트(수식 217개). 한글·영문 워크북과 2쪽 출력용 체크리스트가 함께 들어갑니다.',
+          en: 'Five live-formula Excel sheets for Kuala Lumpur: a move-in and deposit calculator, a monthly budget tracker for nine profiles, seven neighbourhoods compared and a 50-item arrival checklist — EN + KR workbooks.',
+          zh: '面向吉隆坡的5个实时公式Excel工作表：入住与押金计算器、9种画像的月度预算追踪、7个街区公寓对比与50项抵达清单——含韩英双语工作簿。'
+        }
+      },
+      {
+        id: 'malaysia-relocation-2027-template-bundle',
+        title: 'Malaysia Relocation Master Guide + 2027 Budget & Relocation Template Bundle',
+        price: 19.9, priceLabel: '$19.90', url: 'https://hooniverse67.gumroad.com/l/malaysia-relocation-2027-template-bundle',
+        desc: {
+          ko: '이민 가이드 63쪽(v5)과 2027 예산·정착 템플릿(엑셀 5시트·체크리스트)을 한 번에. 따로 사면 $21.90인 것을 $19.90에 판매합니다.',
+          en: 'The 63-page relocation guide (v5) and the 2027 budget workbook — five Excel sheets, seven neighbourhoods and a 50-item checklist — in one download (list US$21.90).',
+          zh: '63页移居指南（v5）与2027预算·定居模板（5个工作表Excel、7个街区对比、50项清单）一次下载，单买US$21.90。'
+        }
+      },
+      {
         id: 'malaysia-relocation-kl-bundle',
         title: 'Malaysia Relocation + KL Field Guide Bundle',
-        price: 24.0, priceLabel: '$24.00', url: 'https://hooniverse67.gumroad.com/l/malaysia-relocation-kl-field-guide-bundle',
+        price: 21.9, priceLabel: '$21.90', url: 'https://hooniverse67.gumroad.com/l/malaysia-relocation-kl-field-guide-bundle',
         desc: {
           ko: '이주 가이드 63쪽과 KL 시내 가이드 49쪽, 마푸시 계산기를 한 번에. 따로 사는 것보다 쌉니다(정가 $25.80).',
           en: 'The 63-page relocation guide, the 49-page KL field guide and the Maafushi calculator in one download (list US$25.80).',
