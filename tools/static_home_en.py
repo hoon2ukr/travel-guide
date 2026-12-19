@@ -78,7 +78,7 @@ def build(s):
 
     out = ['<div class="seo-static" id="seo-static" lang="en">',
            '<h1>World Travel Guide 2027 Edition</h1>',
-           '<p>A 2027 world travel guide for travellers departing from Korea or Kuala Lumpur. '
+           '<p>A 2027 world travel guide for travellers departing from Korea, Kuala Lumpur, Los Angeles, New York or Frankfurt. '
            'Pick a country on the globe and compare 89 destinations in 42 countries: nonstop flights and '
            'flight times, visas, hotels, costs, safety and monthly weather, then read it chapter by chapter.</p>']
     for r in REGIONS:
@@ -117,7 +117,7 @@ def main():
     p = ROOT + "/index.html"
     s = open(p, encoding="utf-8").read()
     block = build(s)
-    m = re.search(r'<div class="seo-static" id="seo-static">.*?</div></main>', s, re.S)
+    m = re.search(r'<div class="seo-static" id="seo-static"[^>]*>.*?</div></main>', s, re.S)
     if not m:
         raise SystemExit("seo-static block not found")
     new = s[:m.start()] + block + '</main>' + s[m.end():]

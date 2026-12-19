@@ -109,6 +109,17 @@ def main():
         for fld in ("visa", "fly"):
             s = v.get(fld)
             if isinstance(s, str) and han(s) and h53(s.strip()) not in en: B["en"].append((k_, "KUL." + fld, s[:40]))
+    try:
+        M = inline_var(idx_lines, "ORGMORE")
+    except SystemExit:
+        M = {}
+    for o_, od in M.items():
+        for k_, v in od.items():
+            for pth, sv in strings(v):
+                if not han(sv) or len(sv.strip()) < 2: continue
+                kk = h53(sv.strip())
+                if kk not in en: B["en"].append((k_, "%s.%s" % (o_, pth[:24]), sv[:40]))
+                if kk not in zh: B["zh"].append((k_, "%s.%s" % (o_, pth[:24]), sv[:40]))
     R["B_untranslated_en"] = B["en"]; R["B_untranslated_zh"] = B["zh"]
 
     # ---- C. internal links / assets in every html page

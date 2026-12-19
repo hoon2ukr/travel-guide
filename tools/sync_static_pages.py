@@ -5,9 +5,9 @@
   python3 -I tools/sync_static_pages.py --apply    # 실제로 쓰기
 
 정적 페이지는 아래 값을 라이브 데이터에서 복사한 사본이다. 이 값들만 갱신하고 나머지 구조는 그대로 둔다.
-  - 한눈에 보기 <dl class="f"> 의 <dd> 9칸 중: 인천 출발(COVER.fly), 쿠알라룸푸르 출발(KUL.fly),
-    입국·비자(COVER.visa), 가기 좋은 때(COVER.best), 12월 날씨·요금(COVER.dec), 이런 여행자에게(COVER.fit),
-    예산(COVER.budgetMin~Max)
+  - 한눈에 보기 <dl class="f"> 의 <dd> 12칸 중: 인천 출발(COVER.fly), 쿠알라룸푸르 출발(KUL.fly),
+    로스앤젤레스·뉴욕·프랑크푸르트 출발(ORGMORE.LAX/NYC/FRA.fly), 입국·비자(COVER.visa),
+    가기 좋은 때(COVER.best), 12월 날씨·요금(COVER.dec), 이런 여행자에게(COVER.fit), 예산(COVER.budgetMin~Max)
   - 핵심 요약 <ul class="pts"> 4개 항목: data/<id>.json 의 key[0..3] 제목(b)과 본문(t)
 
 번역(data-en, data-zh)은 data/i18n.{en,zh}.json 과 index.html 의 인라인 사전에서만 가져온다.
@@ -55,7 +55,7 @@ def span(ko, en, zh):
 def main():
     apply = "--apply" in sys.argv
     L = open(ROOT + "/index.html", encoding="utf-8").read().split("\n")
-    C = {c["id"]: c for c in var(L, "COVER")}; K = var(L, "KUL")
+    C = {c["id"]: c for c in var(L, "COVER")}; K = var(L, "KUL"); M = var(L, "ORGMORE")
     en = dict(json.load(open(ROOT + "/data/i18n.en.json", encoding="utf-8")), **var(L, "I18N"))
     zh = dict(json.load(open(ROOT + "/data/i18n.zh.json", encoding="utf-8")), **var(L, "I18N_ZH"))
     changed, missing, untouched = [], [], 0
@@ -63,7 +63,11 @@ def main():
         p = "%s/destinations/%s/index.html" % (ROOT, i)
         s = open(p, encoding="utf-8").read(); orig = s
         d = json.load(open("%s/data/%s.json" % (ROOT, i), encoding="utf-8"))
-        want_dd = {1: c["fly"], 2: (K.get(i) or {}).get("fly", ""), 3: c["visa"], 5: c["best"], 6: c["dec"], 7: c["fit"]}
+        want_dd = {1: c["fly"], 2: (K.get(i) or {}).get("fly", ""),
+                   3: ((M.get("LAX") or {}).get(i) or {}).get("fly", ""),
+                   4: ((M.get("NYC") or {}).get(i) or {}).get("fly", ""),
+                   5: ((M.get("FRA") or {}).get(i) or {}).get("fly", ""),
+                   6: c["visa"], 8: c["best"], 9: c["dec"], 10: c["fit"]}
 
         def tr(ko):
             k = h53(ko.strip())
@@ -72,7 +76,7 @@ def main():
         # ---- <dl class="f"> dd cells
         dl_m = re.search(r'(<dl class="f">)(.*?)(</dl>)', s, re.S)
         dds = list(re.finditer(r"<dd>(.*?)</dd>", dl_m.group(2), re.S))
-        if len(dds) != 9: missing.append((i, "dd count %d" % len(dds))); continue
+        if len(dds) != 12: missing.append((i, "dd count %d" % len(dds))); continue
         inner = dl_m.group(2); new_inner = inner
         for idx in sorted(want_dd, reverse=True):
             ko = want_dd[idx]
