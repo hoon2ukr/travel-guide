@@ -36,7 +36,15 @@ var p={link_type:a.getAttribute('data-ga')||r.t,link_domain:r.x.hostname,link_ur
 var cid=d.body&&d.body.getAttribute('data-c');
 if(!cid){var m=location.pathname.match(/\/destinations\/([a-z0-9]+)\//);if(m)cid=m[1]}
 if(cid)p.destination_id=cid;
-w.gaTrack('outbound_click',p)}
+w.gaTrack('outbound_click',p);
+var dg=a.getAttribute('data-ga')||'',sp=/sponsored/.test(a.rel||'');
+if(r.t==='gumroad'){
+var lm=(r.x.pathname.match(/\/l\/([a-z0-9-]+)/i)||[])[1]||'',fr=/(^|-)free|blueprint/i.test(lm)||dg==='home_cta_free';
+var gp={product:lm||dg||'gumroad',placement:dg||'link',link_url:a.href.slice(0,100),transport_type:'beacon'};if(cid)gp.destination_id=cid;
+w.gaTrack(fr?'free_download_click':'product_click',gp)}
+if(sp||/^affiliate/.test(dg)||dg==='booking'){
+var pr=dg?dg.replace(/^affiliate_?/,'').split('_')[0]:(r.x.hostname.replace(/^www\./,'').split('.')[0]||'other');
+if(pr==='klook'||pr==='amazon'||pr==='booking'){var ap={partner:pr,placement:dg||'link',link_domain:r.x.hostname,link_url:a.href.slice(0,100),transport_type:'beacon'};if(cid)ap.destination_id=cid;w.gaTrack('affiliate_click',ap)}}}
 d.addEventListener('click',onc,true);d.addEventListener('auxclick',onc,true);
 d.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('.lang button[data-l]'):null;
 if(b)w.gaTrack('switch_language',{language:b.getAttribute('data-l'),site_language:b.getAttribute('data-l')})},true);
@@ -44,7 +52,7 @@ if(b)w.gaTrack('switch_language',{language:b.getAttribute('data-l'),site_languag
 </script>
 <!-- GA4 end -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>World Travel Guide 2027 Edition · 89 Destinations from Korea and Kuala Lumpur</title>
+<title>World Travel Guide 2027 Edition · 89 Destinations from 5 Departures</title>
 <meta name="description" content="A 2027 world travel guide for travellers departing from Korea, Kuala Lumpur, Los Angeles, New York or Frankfurt. Pick a country on the globe and compare 89 destinations in 42 countries: nonstop flights and flight times, visas, hotels, costs, safety and monthly weather." data-ko="한국 출발 여행자를 위한 2027년판 세계 여행 백서. 지구본에서 나라를 눌러 고르고, 89곳·42개국의 직항·비행시간, 비자, 숙소, 비용, 안전, 월별 날씨를 인천·쿠알라룸푸르·로스앤젤레스·뉴욕·프랑크푸르트 출발 기준으로 비교하고 챕터별로 읽어 보세요.">
 <meta name="author" content="Sehoon">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
@@ -54,13 +62,13 @@ if(b)w.gaTrack('switch_language',{language:b.getAttribute('data-l'),site_languag
 <link rel="icon" href="https://hoon2ukr.github.io/travel-guide/favicon.svg" type="image/svg+xml">
 <meta property="og:site_name" content="World Travel Guide 2027 Edition">
 <meta property="og:type" content="website">
-<meta property="og:title" content="World Travel Guide 2027 Edition · 89 Destinations from Korea and Kuala Lumpur">
+<meta property="og:title" content="World Travel Guide 2027 Edition · 89 Destinations from 5 Departures">
 <meta property="og:description" content="A 2027 world travel guide for travellers departing from Korea, Kuala Lumpur, Los Angeles, New York or Frankfurt. Pick a country on the globe and compare 89 destinations in 42 countries: nonstop flights and flight times, visas, hotels, costs, safety and monthly weather.">
 <meta property="og:url" content="https://hoon2ukr.github.io/travel-guide/">
 <meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:image" content="https://hoon2ukr.github.io/travel-guide/og-image.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="World Travel Guide 2027 Edition — 89 destinations to pick on the globe">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="World Travel Guide 2027 Edition · 89 Destinations from Korea and Kuala Lumpur">
+<meta name="twitter:title" content="World Travel Guide 2027 Edition · 89 Destinations from 5 Departures">
 <meta name="twitter:description" content="A 2027 world travel guide for travellers departing from Korea, Kuala Lumpur, Los Angeles, New York or Frankfurt. Pick a country on the globe and compare 89 destinations in 42 countries: nonstop flights and flight times, visas, hotels, costs, safety and monthly weather.">
 <meta name="twitter:image" content="https://hoon2ukr.github.io/travel-guide/og-image.png">
 <meta name="twitter:image:alt" content="World Travel Guide 2027 Edition — 89 destinations to pick on the globe">
@@ -917,9 +925,10 @@ h1,h2,h3{text-wrap:balance}
   .issuer{order:2;margin:-6px 0 0}
   .originrow{order:3}
   .hsub{order:4;margin:0}
-  .hero-r{order:5}
+  .herocta{order:5;margin:0}
   .herosearch{order:6}
   .quick{order:7;margin:0}
+  .hero-r{order:8}
 }
 @media (max-width:640px){
   .top-in{flex-wrap:wrap;row-gap:6px;padding:8px 12px}
@@ -1245,8 +1254,18 @@ td.x{white-space:nowrap;vertical-align:top}
 .issuer .pn:hover .pni,.issuer .pn:focus-visible .pni{opacity:1}
 @media (max-width:640px){.quick{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent)}}
 /* ===== 홈 상단 판매 동선 (2026-12-15): 운영자 한 줄 + CTA 2개 ===== */
-.hero .opstrip{grid-column:1/-1;margin:0}
+.opstrip{margin:10px 0 0}
 .opstrip{padding:16px 18px;border:1.5px solid var(--edge);border-radius:14px;background:color-mix(in srgb,var(--panel) 88%,var(--bg));display:grid;gap:14px}
+.herocta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.hcta{display:inline-flex;flex-direction:column;justify-content:center;gap:1px;min-height:46px;padding:7px 14px;border:1.5px solid var(--edge);border-radius:10px;background:var(--panel);color:var(--ink);text-decoration:none;font:inherit;font-size:13.5px;font-weight:700;line-height:1.25;letter-spacing:-.01em;cursor:pointer;text-align:left}
+.hcta small{font-weight:500;font-size:11px;color:var(--muted);letter-spacing:0}
+.hcta:hover,.hcta:focus-visible{border-color:var(--brand);color:var(--brand)}
+.hcta:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.hcta:first-child{background:var(--sel);border-color:var(--sel);color:var(--on-sel)}
+.hcta:first-child small{color:inherit;opacity:.85}
+.hcta:first-child:hover,.hcta:first-child:focus-visible{background:color-mix(in srgb,var(--sel) 86%,#000);border-color:color-mix(in srgb,var(--sel) 86%,#000);color:var(--on-sel)}
+@media (prefers-color-scheme:dark){.hcta:first-child:hover,.hcta:first-child:focus-visible{background:color-mix(in srgb,var(--sel) 78%,#fff);color:#0A171D}}
+.dedic{margin:6px 0 0;font-size:13px;line-height:1.7;color:var(--muted)}
 @media (min-width:860px){.opstrip{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:26px;padding:18px 22px}}
 .op-kick{margin:0 0 7px;font:700 10.5px/1.1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--stampink)}
 .op-line{margin:0;font-family:var(--display);font-weight:700;font-size:16.5px;line-height:1.55;color:var(--ink);letter-spacing:-.01em;max-width:56ch}
@@ -1260,15 +1279,19 @@ td.x{white-space:nowrap;vertical-align:top}
 .opbtn.paid:hover,.opbtn.paid:focus-visible{border-color:var(--brand);color:var(--brand)}
 .opbtn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 @media (prefers-color-scheme:dark){.opbtn.free:hover,.opbtn.free:focus-visible{background:color-mix(in srgb,var(--sel) 78%,#fff);color:#0A171D}}
-@media (max-width:640px){.op-cta{grid-template-columns:1fr}.op-line{font-size:15.5px}.opstrip{padding:14px 15px}}
-@media (max-width:959px){.hero .herosearch{order:5}.hero .quick{order:6}.hero .hero-r{order:7}.hero .opstrip{order:8}}
+@media (max-width:640px){.op-cta{grid-template-columns:1fr}.op-line{font-size:15.5px}.opstrip{padding:14px 15px}
+  .herocta{flex-wrap:nowrap;overflow-x:auto;gap:6px;width:calc(100% + 16px);margin-right:-16px;padding-right:16px;scrollbar-width:none}
+  .herocta::-webkit-scrollbar{display:none}
+  .hcta{flex:none;min-height:40px;padding:6px 12px;font-size:13px}
+  .hcta small{display:none}}
+@media (max-width:959px){.hero .herocta{order:5}.hero .herosearch{order:6}.hero .quick{order:7}.hero .hero-r{order:8}}
 /* ===== 모바일 UX 패치 (2026-12-17 모바일 재리뷰 §1.4·§1.5) ===== */
 @media (max-width:720px){
   /* 검색·빠른칩을 지구본보다 먼저: 검색창을 첫 화면 안으로 */
-  .hero .herosearch{order:5}
-  .hero .quick{order:6}
-  .hero .hero-r{order:7}
-  .hero .opstrip{order:8}
+  .hero .herocta{order:5}
+  .hero .herosearch{order:6}
+  .hero .quick{order:7}
+  .hero .hero-r{order:8}
   /* 지구본 아래 지역 목록: 지역마다 한 줄 가로 스크롤 */
   .lg-row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;
     -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent);
@@ -1385,9 +1408,9 @@ function opStripHTML(){
     :'https://hooniverse67.gumroad.com/l/malaysia-relocation-free-checklist-2026?utm_source=travel_guide&utm_medium=web&utm_campaign=home_strip_free';
   var paid='https://hooniverse67.gumroad.com/l/maldives-couple-guide?utm_source=travel_guide&utm_medium=web&utm_campaign=home_strip_product';
   return '<section class="opstrip" id="start" data-notr="1">'+
-    '<div class="op-l"><p class="op-kick">HONEST REVIEW NOTE \u00B7 KUALA LUMPUR</p><p class="op-line">'+
-    L3('쿠알라룸푸르에 사는 부부가 직접 다녀온 일정·비용·체크리스트를 숫자 그대로 기록합니다.','Schedules, costs and checklists from trips a couple who live in Kuala Lumpur took themselves, written down as they were.','由住在吉隆坡的夫妻记录我们亲自走过的行程、费用与清单，数字照实写下。')+
-    '<small>'+L3('몰디브·쿠알라룸푸르는 두 사람이 직접 겪은 기록이고, 나머지 여행지는 공개 자료를 대조해 정리합니다.','Maldives and Kuala Lumpur come from our own trips; the other destinations are compiled against public sources.','马尔代夫与吉隆坡是我们亲身的记录，其余目的地依据公开资料核对整理。')+'</small></p></div>'+
+    '<div class="op-l"><p class="op-kick">HONEST REVIEW NOTE \u00B7 TRAVEL GUIDES &amp; BOOKING TOOLS</p><p class="op-line">'+
+    L3('89개 도시의 항공·비자·숙소·비용을 5개 출발지 기준으로 비교하고, 직접 다녀온 목적지는 숫자 그대로 정리합니다.','Compare flights, visas, hotels and costs for 89 destinations from five departure cities — with first-hand numbers from the places we visited ourselves.','按5个出发地比较89个目的地的航班、签证、住宿与费用——亲自去过的地方，数字照实写下。')+
+    '<small>'+L3('무료 체크리스트와 직접 만든 PDF·엑셀 가이드, 제휴 예약 링크를 한곳에 모았습니다.','Free checklists, hand-made PDF and Excel guides and affiliate booking links, all in one place.','免费清单、自制PDF与Excel指南、联盟预订链接，一站汇集。')+'</small></p></div>'+
     '<div class="op-cta">'+
       '<a class="opbtn free" href="'+free+'" target="_blank" rel="noopener noreferrer" data-ga="home_cta_free"><b>'+L3('무료 체크리스트 받기','Get the free checklist','领取免费清单')+'</b><small>'+L3('KL 이주·정착 4쪽 PDF · 결제 없음','4-page Malaysia relocation checklist · no payment','马来西亚移居清单 4页 · 无需付款')+'</small></a>'+
       '<a class="opbtn paid" href="'+paid+'" target="_blank" rel="noopener noreferrer" data-ga="home_cta_product"><b>'+L3('대표 상품 보기','See the featured guide','查看主打指南')+'</b><small>'+L3('몰디브 부부 여행 가이드 2027 · US$4.90','Maldives Couple Travel Guide 2027 · US$4.90','马尔代夫夫妻旅行指南 2027 · US$4.90')+'</small></a>'+
@@ -2508,7 +2531,9 @@ function p1Wire(){
 /* 홈 어디서든 쓰는 클릭: 비교 담기, 찜 해제, 자료 링크 */
 document.addEventListener('click',function(e){
   var jp=e.target.closest&&e.target.closest('[data-jump]');
-  if(jp){e.preventDefault();var t=document.getElementById(jp.getAttribute('data-jump'));if(t){t.scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'start'})}return}
+  if(jp){e.preventDefault();var jd=jp.getAttribute('data-jump'),t=document.getElementById(jd);if(!t&&jd==='cmp'&&typeof lzBuild==='function'){lzBuild('cmp');t=document.getElementById('cmp')}if(jp.hasAttribute('data-hcta'))gaEv('hero_cta_click',{target:jp.getAttribute('data-hcta')});if(t){t.scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'start'});
+    /* 오프스크린 섹션(content-visibility)이 렌더되며 높이가 바뀌므로 부드러운 이동 뒤 위치를 다시 맞춘다 */
+    if(!REDUCE){clearTimeout(window.__jt1);clearTimeout(window.__jt2);var fix=function(){var r=t.getBoundingClientRect();if(Math.abs(r.top-256)>48)t.scrollIntoView({behavior:'auto',block:'start'})};window.__jt1=setTimeout(fix,650);window.__jt2=setTimeout(fix,1500)}}return}
   var cb=e.target.closest&&e.target.closest('[data-cmp]');
   if(cb){
     e.preventDefault();e.stopPropagation();
@@ -2547,7 +2572,7 @@ function countryGroups(){var g={},o=[];COVER.forEach(function(c){var k=c.country
 /* 지구본 아래 국가 목록: 대륙(지역)별로 묶는다 */
 /* 문의처: site.config.js 의 메일을 빌드가 SITE.mail 로 넣는다 */
 function chanHTML(){var ch=(typeof SITE!=='undefined'&&SITE.ch)||[];if(!ch.length)return '';return '<p class="chlinks">'+L3('상세 후기·영상·노트 보기','Reviews, videos and notes','详细评价·视频·笔记')+': '+ch.map(function(x){return '<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer" data-notr="1">'+esc(x[LANG]||x.label)+'</a>'}).join(' · ')+'</p>'}
-function contactHTML(){var m=(typeof SITE!=='undefined'&&SITE.mail)||'';return legalNav('legalnav')+'<p class="madeft">Honest Review Note</p>'+chanHTML()+(m?'<p class="contact">'+L3('웹사이트 관련 문의','Website inquiries','网站相关咨询')+': <a href="mailto:'+esc(m)+'">'+esc(m)+'</a></p>':'')}
+function contactHTML(){var m=(typeof SITE!=='undefined'&&SITE.mail)||'';return legalNav('legalnav')+'<p class="madeft">Honest Review Note</p>'+'<p class="dedic">'+L3('쿠알라룸푸르에서 세훈이 아내 영숙과 함께 만드는 여행 기록입니다.','Made in Kuala Lumpur by Sehoon with his wife Youngsook.','由住在吉隆坡的Sehoon与妻子Youngsook共同制作。')+'</p>'+chanHTML()+(m?'<p class="contact">'+L3('웹사이트 관련 문의','Website inquiries','网站相关咨询')+': <a href="mailto:'+esc(m)+'">'+esc(m)+'</a></p>':'')}
 function legendHTML(cg){
   return REGIONS.map(function(r){
     var l=cg.filter(function(g){return g.list[0].region===r});if(!l.length)return '';
@@ -2593,10 +2618,15 @@ function ppJosa(n){
   return ((c-0xAC00)%28)?'아':'야';
 }
 function ppTitleHTML(){
-  var n=esc(ppTitleName());
-  if(LANG==='en')return 'Where Next,<br>'+n+'?';
-  if(LANG==='zh')return n+'，<br>下一站去哪？';
-  return n+ppJosa(ppTitleName())+',<br>어디갈까?';
+  /* 기본(이름 미입력)은 글로벌 상업용 헤드라인, ?to= 또는 소지인 이름을 넣으면 선물용 인사말 */
+  if(PP.to){var n=esc(ppTitleName());
+    if(LANG==='en')return 'Where Next,<br>'+n+'?';
+    if(LANG==='zh')return n+'，<br>下一站去哪？';
+    return n+ppJosa(ppTitleName())+',<br>어디갈까?';
+  }
+  if(LANG==='en')return 'World Travel Guide 2027 Edition';
+  if(LANG==='zh')return '2027世界旅行指南';
+  return '세계 여행 백서 2027년판';
 }
 function ppBadgeHTML(k){
   var lab=k==='from'?L3('발급인','ISSUED BY','发行'):L3('소지인','HOLDER','持有人');
@@ -2629,7 +2659,7 @@ function ppIssuerHTML(){
 }
 function ppRender(){
   var h=document.querySelector('#view .hero h1');
-  if(h){h.classList.toggle('pp-long',ppTitleName().length>8);h.innerHTML=ppTitleHTML()}
+  if(h){h.classList.toggle('pp-long',!PP.to||ppTitleName().length>8);h.innerHTML=ppTitleHTML()}
   var p=document.getElementById('heroIssuer');
   if(p){p.innerHTML=ppBadgeHTML('from')+ppBadgeHTML('to');p.setAttribute('aria-label',ppDedication())}
 }
@@ -2729,12 +2759,17 @@ function renderHome(){
    ppIssuerHTML()+
    '<div class="originrow"><span class="ol">출발지</span>'+originSeg('big')+'</div>'+
    '<p class="hsub" id="hsub">'+esc(hsubText())+'</p>'+
+   '<div class="herocta" role="group" aria-label="'+L3('빠른 이동','Quick links','快速入口')+'">'+
+     '<button type="button" class="hcta" data-jump="cmp" data-hcta="compare"><b>'+L3('출발지별 비교표','Compare by departure','按出发地对比')+'</b><small>'+L3('89개 도시 한눈에','89 destinations at a glance','89个目的地一目了然')+'</small></button>'+
+     '<a class="hcta" href="travel-resources/'+LQ()+'" data-hcta="guides"><b>'+L3('가이드·템플릿','Guides & templates','指南与模板')+'</b><small>'+L3('15종 · US$0~$14','15 titles · US$0–14','15种 · US$0~14')+'</small></a>'+
+     '<button type="button" class="hcta" data-jump="affslots" data-hcta="booking"><b>'+L3('호텔·투어 예약','Hotels & tours','酒店与行程')+'</b><small>'+L3('클룩·아마존 제휴','Klook · Amazon affiliate','Klook · Amazon联盟')+'</small></button>'+
+   '</div>'+
    '<div class="herosearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="hsearch" type="search" placeholder="도시, 나라, 직항, 휴양 …" aria-label="여행지 검색" autocomplete="off"><ul class="sres" id="hres" role="listbox" hidden></ul></div>'+
    '<div class="quick" role="group" aria-label="빠른 선택"><button type="button" data-q="direct">직항만</button><button type="button" data-q="h4">비행 4시간 이내</button><button type="button" data-q="m">이번 달 가기 좋은 곳</button><button type="button" data-q="cat:휴양">휴양</button><button type="button" data-q="cat:도시">도시</button><button type="button" data-q="cat:자연">자연</button><button type="button" data-q="cat:문화">문화</button></div>'+
    '</div><div class="hero-r"><div class="globe-card" id="gcard"><canvas id="gcv" role="img" aria-label="여행 백서가 있는 나라가 색으로 표시된 지구본. 나라를 누르면 여행 정보가 열립니다."></canvas><div class="g-tip" id="gtip" hidden></div>'+
    '<div class="g-bar"><div class="seg" role="group" aria-label="지도 보기"><button type="button" data-gmode="globe" aria-pressed="true">지구본</button><button type="button" data-gmode="flat" aria-pressed="false">평면 지도</button></div><button type="button" class="gb" id="gauto" aria-pressed="true">자동 회전</button><button type="button" class="gb" id="grand">아무 데나 가기</button></div>'+
    '<div class="g-pop" id="gpop" hidden></div></div><div class="entry-stamp" id="estamp" aria-hidden="true"><b>'+ORG().code+'</b><span>DEPARTURE</span></div>'+
-   '<div class="g-legend" id="glegend" role="group" aria-label="여행 백서가 있는 나라">'+legendHTML(cg)+'</div></div>'+opStripHTML()+'</section>';
+   '<div class="g-legend" id="glegend" role="group" aria-label="여행 백서가 있는 나라">'+legendHTML(cg)+'</div></div></section>'+opStripHTML();
   h+='<section class="finder" id="finder"><div class="fhead"><h2>가고 싶은 곳을 골라 보세요'+helpBtn('fnd')+'</h2>'+helpBox('fnd',L3('<b>이렇게 쓰세요</b><ol><li>위쪽에서 <b>떠나는 달</b>, <b>지역</b>, <b>스타일</b>을 고르면 카드가 조건에 맞게 걸러집니다. 달에 따라 카드의 \'최적기·가능\' 표시도 바뀝니다.</li><li><b>비행시간</b>, <b>직항만</b>, <b>찜한 곳만</b>, <b>정렬</b>로 더 좁힐 수 있습니다.</li><li>카드의 <b>하트</b>는 찜, <b>비교 담기</b>는 2~3곳을 나란히 비교, 카드를 누르면 상세 페이지가 열립니다.</li><li>비교 담기를 2곳 이상 하면 이 아래에 <b>비교표</b>가 나타납니다.</li></ol>','<b>How to use</b><ol><li>Pick a <b>month</b>, <b>region</b> and <b>style</b> above to filter the cards. The card\'s season tag changes with the month.</li><li>Narrow further with <b>flight time</b>, <b>nonstop only</b>, <b>saved only</b> and <b>sort</b>.</li><li>The <b>heart</b> saves a card, <b>Compare</b> adds it to a side-by-side table, and tapping the card opens its page.</li><li>Once 2 or more are added to Compare, a <b>comparison table</b> appears right below.</li></ol>','<b>使用方法</b><ol><li>在上方选择<b>月份</b>、<b>区域</b>和<b>风格</b>来筛选卡片，卡片的季节标签会随月份变化。</li><li>还可按<b>飞行时间</b>、<b>仅直飞</b>、<b>仅看收藏</b>和<b>排序</b>进一步缩小范围。</li><li><b>心形</b>用于收藏，<b>加入对比</b>用于并排比较，点击卡片打开详情页。</li><li>加入对比2处及以上后，下方会出现<b>对比表</b>。</li></ol>'))+'<p class="lead" id="fcount"></p></div>'+
    '<div class="fbar"><div class="months" id="fmonths" role="group" aria-label="떠나는 달">'+[1,2,3,4,5,6,7,8,9,10,11,12].map(function(m){return '<button type="button" data-m="'+m+'" aria-pressed="'+(m===F.month)+'">'+MONS(m)+'</button>'}).join('')+'</div>'+
    '<div class="frow"><div class="chips" id="fregion" role="group" aria-label="지역"><button type="button" data-v="all" aria-pressed="true">전체 지역</button>'+REGIONS.map(function(r){return '<button type="button" data-v="'+esc(r)+'" aria-pressed="false">'+esc(r)+'</button>'}).join('')+'</div></div>'+
@@ -2747,7 +2782,7 @@ function renderHome(){
    resourcesSection()+
    '<div class="lazy-sec" id="lz-heat" data-lz="heat" style="min-height:2400px"></div>'+
    destIndexHTML()+
-   '<footer>'+L3('여행 백서 · 2026-12-14 · 가격·운항·입국 규정은 예약 전 다시 확인하세요. 이 문서는 정보 제공용이며 여행 중 발생한 손해를 보장하지 않습니다. 지도 © Natural Earth, 지도 타일 © OpenStreetMap 기여자.','Travel guide · 2026-12-14 · re-check prices, schedules and entry rules before booking. This document is for information only and does not guarantee against losses during a trip. Map © Natural Earth, map tiles © OpenStreetMap contributors.','旅行指南 · 2026-12-14 · 机票、航班与入境规定请在预订前再次确认。本文件仅供信息参考，不保证旅行期间的损失。地图 © Natural Earth，地图瓦片 © OpenStreetMap 贡献者。')+lvHTML()+contactHTML()+'</footer>';
+   '<footer>'+L3('여행 백서 · 2026-12-19 · 가격·운항·입국 규정은 예약 전 다시 확인하세요. 이 문서는 정보 제공용이며 여행 중 발생한 손해를 보장하지 않습니다. 지도 © Natural Earth, 지도 타일 © OpenStreetMap 기여자.','Travel guide · 2026-12-19 · re-check prices, schedules and entry rules before booking. This document is for information only and does not guarantee against losses during a trip. Map © Natural Earth, map tiles © OpenStreetMap contributors.','旅行指南 · 2026-12-19 · 机票、航班与入境规定请在预订前再次确认。本文件仅供信息参考，不保证旅行期间的损失。地图 © Natural Earth，地图瓦片 © OpenStreetMap 贡献者。')+lvHTML()+contactHTML()+'</footer>';
   return h;
 }
 var STAMPC={"대만":["대만","TWN","台湾"],"일본":["일본","JPN","日本"],"중국":["중국","CHN","中国"],"몽골":["몽골","MNG","蒙古"],"인도네시아":["인니","IDN","印尼"],"베트남":["베트남","VNM","越南"],"태국":["태국","THA","泰国"],"필리핀":["필리","PHL","菲律"],"싱가포르":["싱가","SGP","新加"],"말레이시아":["말련","MYS","马来"],"몰디브":["몰디","MDV","马尔"],"스리랑카":["스리","LKA","斯里"],"인도":["인도","IND","印度"],"호주":["호주","AUS","澳洲"],"이탈리아":["이탈","ITA","意大"],"스페인":["스페","ESP","西班"],"스위스":["스위스","CHE","瑞士"],"영국":["영국","GBR","英国"],"프랑스":["프랑","FRA","法国"],"터키":["터키","TUR","土耳"],"아랍에미리트":["UAE","UAE","阿联"],"이집트":["이집","EGY","埃及"],"홍콩":["홍콩","HKG","香港"],"미국":["미국","USA","美国"],"한국":["한국","KOR","韩国"],"캄보디아":["캄보","KHM","柬埔"],"라오스":["라오","LAO","老挝"],"뉴질랜드":["뉴질","NZL","新西"],"체코":["체코","CZE","捷克"],"헝가리":["헝가","HUN","匈牙"],"포르투갈":["포르","PRT","葡萄"],"그리스":["그리스","GRC","希腊"],"네덜란드":["네덜","NLD","荷兰"],"독일":["독일","DEU","德国"],"괌·사이판(미국령)":["괌·사이판","GUM·SPN","关岛·塞班"],"캐나다":["캐나","CAN","加拿"],"멕시코":["멕시","MEX","墨西"],"모로코":["모로","MAR","摩洛"],"요르단":["요르","JOR","约旦"],"우즈베키스탄":["우즈","UZB","乌兹"],"카자흐스탄":["카자","KAZ","哈萨"],"네팔":["네팔","NPL","尼泊"]};
@@ -3461,7 +3496,7 @@ function go(id,noPush,keep){
   document.body.classList.toggle('has-toc',id!=='home');
   stopGlobe();
   killMap();
-  if(id==='home'){if(!keep)CMP={region:'all',country:'all',q:'',sort:'rec'};v.innerHTML=renderHome();document.title=L3('세계 여행 백서 2027년판 · 한국 출발 89곳 여행지 비교·비자·비용','World Travel Guide 2027 Edition · 89 Destinations from Korea and Kuala Lumpur','2027世界旅行指南 · 韩国出发89个目的地');$('#tocol').innerHTML='';window.onscroll=null;renderTop(id);wireFinder();p1Wire();initGlobe()}
+  if(id==='home'){if(!keep)CMP={region:'all',country:'all',q:'',sort:'rec'};v.innerHTML=renderHome();document.title=L3('세계 여행 백서 2027년판 · 5개 출발지 89곳 여행지 비교·비자·비용','World Travel Guide 2027 Edition · 89 Destinations from 5 Departures','2027世界旅行指南 · 5个出发地89个目的地对比');$('#tocol').innerHTML='';window.onscroll=null;renderTop(id);wireFinder();p1Wire();initGlobe()}
   else{
     v.innerHTML=renderChapter(id);
     var cv=COVER.filter(function(c){return c.id===id})[0];document.title=L3(cv.ko+' 여행 백서 · 세계 여행 백서 2027년판',T(cv.ko)+' Travel Guide · World Travel Guide 2027 Edition',T(cv.ko)+'旅行指南 · 2027世界旅行指南');
@@ -3531,7 +3566,7 @@ function syncMeta(id){
     var canon=SITE.multi?url:(cv?base+'destinations/'+id+'/':base)+LQ();
     set('link[rel=canonical]','href',canon);
     set('meta[property="og:url"]','content',canon);
-    if(id==='home'){var HD={"ko":"한국 출발 여행자를 위한 2027년판 세계 여행 백서. 지구본에서 나라를 눌러 고르고, 89곳·42개국의 직항·비행시간, 비자, 숙소, 비용, 안전, 월별 날씨를 인천·쿠알라룸푸르·로스앤젤레스·뉴욕·프랑크푸르트 출발 기준으로 비교하고 챕터별로 읽어 보세요.","en":"A 2027 world travel guide for travellers departing from Korea, Kuala Lumpur, Los Angeles, New York or Frankfurt. Pick a country on the globe and compare 89 destinations in 42 countries: nonstop flights and flight times, visas, hotels, costs, safety and monthly weather.","zh":"面向韩国出发旅客的2027世界旅行指南。在地球仪上点选国家，按仁川、吉隆坡、洛杉矶、纽约或法兰克福出发，对比89个目的地（42个国家）的直飞航班与飞行时间、签证、住宿、费用、安全和月度天气。"};var hd=HD[LANG]||HD.ko;
+    if(id==='home'){var HD={"ko":"한국 출발 여행자를 위한 2027년판 세계 여행 백서. 지구본에서 나라를 눌러 고르고, 89곳·42개국의 직항·비행시간, 비자, 숙소, 비용, 안전, 월별 날씨를 인천·쿠알라룸푸르·로스앤젤레스·뉴욕·프랑크푸르트 출발 기준으로 비교하고 챕터별로 읽어 보세요.","en":"A 2027 world travel guide for travellers departing from Korea, Kuala Lumpur, Los Angeles, New York or Frankfurt. Pick a country on the globe and compare 89 destinations in 42 countries: nonstop flights and flight times, visas, hotels, costs, safety and monthly weather.","zh":"面向从5个城市出发旅客的2027世界旅行指南。在地球仪上点选国家，按仁川、吉隆坡、洛杉矶、纽约或法兰克福出发，对比89个目的地（42个国家）的直飞航班与飞行时间、签证、住宿、费用、安全和月度天气。"};var hd=HD[LANG]||HD.ko;
       set('meta[name=description]','content',hd);set('meta[property="og:description"]','content',hd);set('meta[name="twitter:description"]','content',hd);
       set('meta[property="og:locale"]','content',{ko:'ko_KR',en:'en_US',zh:'zh_CN'}[LANG])}
     set('meta[property="og:title"]','content',title);

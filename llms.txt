@@ -1,14 +1,14 @@
 # 세계 여행 백서 2027년판 (World Travel Guide 2027 Edition)
 
-> A travel guide to 89 destinations in 42 countries for travelers departing Korea. Flights, visas, stays, costs, safety and December weather, viewable from Incheon, Kuala Lumpur, Los Angeles, New York or Frankfurt.
+> A travel guide to 89 destinations in 42 countries for travelers departing from five cities — Incheon (ICN), Kuala Lumpur (KUL), Los Angeles (LAX), New York (NYC) and Frankfurt (FRA). Compare flights, visas, stays, costs, safety and December weather side by side.
 
-한국 출발 여행자를 위한 2027년판 세계 여행 백서. 지구본에서 나라를 눌러 고르고, 89곳·42개국의 직항·비행시간, 비자, 숙소, 비용, 안전, 월별 날씨를 인천·쿠알라룸푸르·로스앤젤레스·뉴욕·프랑크푸르트 출발 기준으로 비교하고 챕터별로 읽어 보세요.
+인천·쿠알라룸푸르·로스앤젤레스·뉴욕·프랑크푸르트 5개 도시에서 출발하는 여행자를 위한 2027년판 세계 여행 백서. 지구본에서 나라를 눌러 고르고, 89곳·42개국의 직항·비행시간, 비자, 숙소, 비용, 안전, 월별 날씨를 인천·쿠알라룸푸르·로스앤젤레스·뉴욕·프랑크푸르트 출발 기준으로 비교하고 챕터별로 읽어 보세요.
 
 ## 사이트 안내
 
 - 언어: 한국어(원문), English, 简体中文 (화면 오른쪽 위 버튼으로 전환)
 - 출발지: 인천(ICN)·쿠알라룸푸르(KUL)·로스앤젤레스(LAX)·뉴욕(NYC)·프랑크푸르트(FRA) 출발 전환
-- 기준일: 2026-12-14. 가격·운항·입국 규정은 변동되므로 예약 전 재확인이 필요하다.
+- 기준일: 2026-12-19. 가격·운항·입국 규정은 변동되므로 예약 전 재확인이 필요하다.
 - 직접 확인하지 못한 값은 "일반 상식", "자료 없음"으로 표시했다. 외교부 여행경보 단계는 챕터에서 직접 확인하지 못한 곳이 대부분이다.
 - 문의: hoon2u@naver.com
 - Honest Review Note: https://honestreviewnote.blogspot.com

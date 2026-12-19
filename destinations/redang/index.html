@@ -36,7 +36,15 @@ var p={link_type:a.getAttribute('data-ga')||r.t,link_domain:r.x.hostname,link_ur
 var cid=d.body&&d.body.getAttribute('data-c');
 if(!cid){var m=location.pathname.match(/\/destinations\/([a-z0-9]+)\//);if(m)cid=m[1]}
 if(cid)p.destination_id=cid;
-w.gaTrack('outbound_click',p)}
+w.gaTrack('outbound_click',p);
+var dg=a.getAttribute('data-ga')||'',sp=/sponsored/.test(a.rel||'');
+if(r.t==='gumroad'){
+var lm=(r.x.pathname.match(/\/l\/([a-z0-9-]+)/i)||[])[1]||'',fr=/(^|-)free|blueprint/i.test(lm)||dg==='home_cta_free';
+var gp={product:lm||dg||'gumroad',placement:dg||'link',link_url:a.href.slice(0,100),transport_type:'beacon'};if(cid)gp.destination_id=cid;
+w.gaTrack(fr?'free_download_click':'product_click',gp)}
+if(sp||/^affiliate/.test(dg)||dg==='booking'){
+var pr=dg?dg.replace(/^affiliate_?/,'').split('_')[0]:(r.x.hostname.replace(/^www\./,'').split('.')[0]||'other');
+if(pr==='klook'||pr==='amazon'||pr==='booking'){var ap={partner:pr,placement:dg||'link',link_domain:r.x.hostname,link_url:a.href.slice(0,100),transport_type:'beacon'};if(cid)ap.destination_id=cid;w.gaTrack('affiliate_click',ap)}}}
 d.addEventListener('click',onc,true);d.addEventListener('auxclick',onc,true);
 d.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('.lang button[data-l]'):null;
 if(b)w.gaTrack('switch_language',{language:b.getAttribute('data-l'),site_language:b.getAttribute('data-l')})},true);
