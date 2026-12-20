@@ -1,0 +1,187 @@
+{
+ "updated": "2026-12-20",
+ "courses": [
+  {
+   "id": "bts-seoul-1day",
+   "theme": "bts",
+   "title_en": "BTS Seoul in One Day",
+   "title_ko": "BTS 서울 1일 코스",
+   "meta_en": "1 day · 5 stops · walk + subway",
+   "meta_ko": "1일 · 5곳 · 도보+지하철",
+   "image_theme": "bts",
+   "stops": [
+    {
+     "time": "10:00",
+     "spot": "bts-gyeongbokgung",
+     "name_en": "Gyeongbokgung Palace",
+     "name_ko": "경복궁"
+    },
+    {
+     "time": "12:30",
+     "spot": "bts-korea-house",
+     "name_en": "Korea House (lunch)",
+     "name_ko": "한국의집 (점심)"
+    },
+    {
+     "time": "14:30",
+     "spot": "bts-hybe-yongsan",
+     "name_en": "HYBE exterior",
+     "name_ko": "하이브 사옥 외관"
+    },
+    {
+     "time": "16:00",
+     "spot": "bts-nodeul-island",
+     "name_en": "Nodeul Island",
+     "name_ko": "노들섬"
+    },
+    {
+     "time": "18:30",
+     "spot": "bts-yujeong-sikdang",
+     "name_en": "Yujeong Sikdang (dinner)",
+     "name_ko": "유정식당 (저녁)"
+    }
+   ],
+   "klook": "Seoul city tour",
+   "klabel": "Seoul tour",
+   "stay_region": "Seoul",
+   "stay_ss": "Seoul",
+   "note_en": "Transit times vary. HYBE is exterior only; Korea House needs a dining booking.",
+   "note_ko": "교통 상황에 따라 이동 시간은 달라집니다. HYBE는 외관만, 한국의집은 식사 예약이 필요합니다.",
+   "klook_url": "https://www.klook.com/search/result/?query=Seoul%20city%20tour&aid=147123",
+   "klook_label_ko": "서울 투어",
+   "stay_url": "https://www.booking.com/searchresults.html?ss=Seoul&group_adults=2&no_rooms=1&group_children=0&selected_currency=USD"
+  },
+  {
+   "id": "bts-gangneung-samcheok-2days",
+   "theme": "bts",
+   "title_en": "BTS Gangneung & Samcheok in Two Days",
+   "title_ko": "BTS 강릉·삼척 2일 코스",
+   "meta_en": "2 days · 2 stops · KTX + local bus/car",
+   "meta_ko": "2일 · 2곳 · KTX+버스/차",
+   "image_theme": "bts",
+   "stops": [
+    {
+     "time": "Day 1",
+     "spot": "bts-hyangho-bus-stop",
+     "name_en": "Gangneung Stn → BTS Bus Stop → Jumunjin Beach",
+     "name_ko": "강릉역 → BTS 버스정류장 → 주문진해변"
+    },
+    {
+     "time": "Day 2",
+     "spot": "bts-maengbang-beach",
+     "name_en": "Maengbang Beach (Butter) → Samcheok downtown",
+     "name_ko": "삼척 맹방해변 (Butter) → 삼척 시내"
+    }
+   ],
+   "klook": "Gangneung day tour",
+   "klabel": "Gangneung tour & KTX",
+   "stay_region": "Gangneung",
+   "stay_ss": "Gangneung",
+   "note_en": "Coastal itinerary — add the Goblin Breakwater (Yeongjin Beach) on Day 1 if you have a car.",
+   "note_ko": "해안 일정 — 차가 있다면 1일차에 영진해변 도깨비 방사제를 더해 보세요.",
+   "klook_url": "https://www.klook.com/search/result/?query=Gangneung%20day%20tour&aid=147123",
+   "klook_label_ko": "강릉 투어·KTX",
+   "stay_url": "https://www.booking.com/searchresults.html?ss=Gangneung&group_adults=2&no_rooms=1&group_children=0&selected_currency=USD"
+  },
+  {
+   "id": "kdrama-suwon-1day",
+   "theme": "kdrama",
+   "title_en": "Lovely Runner: Suwon in One Day (790 m walk)",
+   "title_ko": "선재 업고 튀어: 수원 1일 코스 (790m 도보)",
+   "meta_en": "1 day · 6 stops · 790 m walking route",
+   "meta_ko": "1일 · 6곳 · 790m 도보 코스",
+   "image_theme": "kdrama",
+   "stops": [
+    {
+     "time": "10:00",
+     "spot": "kdrama-haengnidan-street",
+     "name_en": "Haengnidan Street",
+     "name_ko": "행리단길"
+    },
+    {
+     "time": "11:00",
+     "spot": "kdrama-haenggung-mural-village",
+     "name_en": "Haenggung-dong Mural Village",
+     "name_ko": "행궁동 벽화마을"
+    },
+    {
+     "time": "12:00",
+     "spot": "kdrama-cafe-mong-ted",
+     "name_en": "Cafe Mong Ted",
+     "name_ko": "몽테드 카페"
+    },
+    {
+     "time": "14:00",
+     "spot": "kdrama-hwahongmun-gate",
+     "name_en": "Hwahongmun Gate",
+     "name_ko": "화홍문"
+    },
+    {
+     "time": "15:00",
+     "spot": "kdrama-banghwasuryujeong",
+     "name_en": "Banghwasuryujeong Pavilion",
+     "name_ko": "방화수류정"
+    },
+    {
+     "time": "16:00",
+     "spot": "kdrama-suwon-hwaseong",
+     "name_en": "Suwon Hwaseong walk",
+     "name_ko": "수원화성 산책"
+    }
+   ],
+   "klook": "Suwon Hwaseong day tour",
+   "klabel": "Suwon day tour",
+   "stay_region": "Suwon",
+   "stay_ss": "Suwon",
+   "note_en": "Most stops are walkable. The blue-gate house at Cafe Mong Ted is private property — no entry.",
+   "note_ko": "대부분 도보로 연결됩니다. 몽테드의 파란 대문 주택은 사유지라 출입 금지입니다.",
+   "klook_url": "https://www.klook.com/search/result/?query=Suwon%20Hwaseong%20day%20tour&aid=147123",
+   "klook_label_ko": "수원 당일투어",
+   "stay_url": "https://www.booking.com/searchresults.html?ss=Suwon&group_adults=2&no_rooms=1&group_children=0&selected_currency=USD"
+  },
+  {
+   "id": "kdrama-jeju-1day",
+   "theme": "kdrama",
+   "title_en": "When Life Gives You Tangerines: Jeju in One Day",
+   "title_ko": "폭싹 속았수다: 제주 1일 코스",
+   "meta_en": "1 day · 4 stops · car recommended",
+   "meta_ko": "1일 · 4곳 · 렌터카 추천",
+   "image_theme": "kdrama",
+   "stops": [
+    {
+     "time": "09:00",
+     "spot": "kdrama-seongsan-ilchulbong",
+     "name_en": "Seongsan Ilchulbong",
+     "name_ko": "성산일출봉"
+    },
+    {
+     "time": "11:30",
+     "spot": "kdrama-gimnyeong-beach",
+     "name_en": "Gimnyeong Beach",
+     "name_ko": "김녕해변"
+    },
+    {
+     "time": "14:00",
+     "spot": "kdrama-jeju-mokgwana",
+     "name_en": "Jeju Mokgwana",
+     "name_ko": "제주목 관아"
+    },
+    {
+     "time": "16:30",
+     "spot": "kdrama-hallim-port",
+     "name_en": "Hallim Port",
+     "name_ko": "한림항"
+    }
+   ],
+   "klook": "Jeju east tour",
+   "klabel": "Jeju tour & car rental",
+   "stay_region": "Jeju",
+   "stay_ss": "Jeju City",
+   "note_en": "This crosses the east and west of the island — a rental car is recommended; split into two days if needed.",
+   "note_ko": "제주 동쪽과 서쪽을 함께 이동하는 코스라 렌터카를 추천하며, 동선이 길면 2일로 나눠도 좋습니다.",
+   "klook_url": "https://www.klook.com/search/result/?query=Jeju%20east%20tour&aid=147123",
+   "klook_label_ko": "제주 투어·렌터카",
+   "stay_url": "https://www.booking.com/searchresults.html?ss=Jeju+City&group_adults=2&no_rooms=1&group_children=0&selected_currency=USD"
+  }
+ ]
+}

@@ -44,6 +44,12 @@ def pages():
             p = "%s/%s/index.html" % (d, name)
             if os.path.exists(p):
                 out.append(("destinations/%s/" % name, "destinations/%s/index.html" % name))
+    k = ROOT + "/korea"
+    if os.path.isdir(k):
+        for name in sorted(os.listdir(k)):
+            p = "%s/%s/index.html" % (k, name)
+            if os.path.isdir("%s/%s" % (k, name)) and os.path.exists(p):
+                out.append(("korea/%s/" % name, "korea/%s/index.html" % name))
     return out
 
 
@@ -64,6 +70,18 @@ def multilingual(path):
     return not ('lang="ko"' in tag and 'data-t-' not in tag)
 
 
+def has_zh(path):
+    """중국어판(?lang=zh)이 실제로 있는 페이지인가. data-t-z 가 없는 페이지(예: Korea Special 영/한 전용)는 zh alternates 를 달지 않는다."""
+    if not os.path.exists(path):
+        return False
+    head = open(path, encoding="utf-8").read(3000)
+    m = re.search(r'<html[^>]*>', head)
+    tag = m.group(0) if m else head
+    if 'data-t-' not in tag:
+        return True  # index.html (SPA i18n) supports zh
+    return 'data-t-zh' in tag
+
+
 def main():
     apply = "--apply" in sys.argv
     old = open(ROOT + "/sitemap.xml", encoding="utf-8").read() if os.path.exists(ROOT + "/sitemap.xml") else ""
@@ -77,10 +95,15 @@ def main():
         loc = BASE + u
         lm = lastmod(rel)
         if multilingual(ROOT + "/" + rel):
-            alts = ('<xhtml:link rel="alternate" hreflang="en" href="%s"/>'
-                    '<xhtml:link rel="alternate" hreflang="ko" href="%s?lang=ko"/>'
-                    '<xhtml:link rel="alternate" hreflang="zh-CN" href="%s?lang=zh"/>'
-                    '<xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % (loc, loc, loc, loc))
+            if has_zh(ROOT + "/" + rel):
+                alts = ('<xhtml:link rel="alternate" hreflang="en" href="%s"/>'
+                        '<xhtml:link rel="alternate" hreflang="ko" href="%s?lang=ko"/>'
+                        '<xhtml:link rel="alternate" hreflang="zh-CN" href="%s?lang=zh"/>'
+                        '<xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % (loc, loc, loc, loc))
+            else:
+                alts = ('<xhtml:link rel="alternate" hreflang="en" href="%s"/>'
+                        '<xhtml:link rel="alternate" hreflang="ko" href="%s?lang=ko"/>'
+                        '<xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % (loc, loc, loc))
         else:
             alts = ""
         rows.append("<url><loc>%s</loc><lastmod>%s</lastmod>%s</url>\n" % (loc, lm, alts))

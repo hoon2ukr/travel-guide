@@ -1837,6 +1837,7 @@ function pnMenus(){
             pnAffLink('amazon','여행 필수품 (Amazon)','Travel essentials (Amazon)','旅行必备品 (Amazon)',['어댑터, 보조배터리, 캐리어','Adapters, power banks, luggage','转换插头、充电宝、行李箱']);
   return [
    {k:'home',ko:'홈',en:'Home',zh:'首页',solo:'home'},
+   {k:'korea',ko:'🇰🇷 코리아 스페셜',en:'🇰🇷 Korea Special',zh:'🇰🇷 韩国专题',href:'korea/'},
    {k:'explore',ko:'탐색',en:'Explore',zh:'探索',html:
      pnJumpHTML('finder','지역·국가별로 찾기','Browse by region & country','按地区·国家浏览',['89곳을 지역과 스타일로 거르기','Filter 89 places by region and style','按地区和风格筛选89处'])+
      pnJumpHTML('finder-pop','인기 여행지','Popular destinations','热门目的地')+
@@ -1849,13 +1850,14 @@ function pnMenus(){
    {k:'deals',ko:'여행 딜',en:'Travel Deals',zh:'旅行优惠',html:deals?(deals+'<hr><p class="pn-note">'+L3('제휴 링크입니다. 이용자가 내는 금액은 같습니다.','Affiliate links. You pay the same price.','联盟链接，你支付的价格不变。')+' <a href="affiliate-disclosure/'+LQ()+'">'+L3('제휴 고지','Disclosure','披露')+'</a></p>'):''},
    {k:'res',ko:'여행 자료',en:'Travel Resources',zh:'旅行资料',html:
      '<a href="'+legalRes+'" data-ga="own_resource">'+L3('디지털 가이드 15종','15 digital guides','15种数字指南')+'<small>'+L3('Gumroad에서 판매하는 운영자 상품','The operator\'s own products on Gumroad','运营者在Gumroad销售的自有商品')+'</small></a><hr>'+pnChannels()}
-  ].filter(function(m){return m.solo||m.html});
+  ].filter(function(m){return m.solo||m.href||m.html});
 }
 function pnavHTML(){
   var ms=pnMenus();
   return '<nav class="pnav" aria-label="'+L3('주요 메뉴','Main menu','主菜单')+'">'+ms.map(function(m){
     var lab=L3(m.ko,m.en,m.zh);
     if(m.solo)return '<span class="pn-item"><button type="button" class="pn-link" data-go="home">'+lab+'</button></span>';
+    if(m.href)return '<span class="pn-item"><a class="pn-link" href="'+esc(m.href+LQ())+'">'+lab+'</a></span>';
     return '<span class="pn-item"><button type="button" class="pn-btn" data-pn="'+m.k+'" aria-expanded="false" aria-haspopup="true" aria-controls="pd-'+m.k+'">'+lab+' <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><div class="pdrop" id="pd-'+m.k+'" hidden>'+m.html+'</div></span>';
   }).join('')+'<span class="pn-item"><span class="pn-link" style="cursor:default" aria-hidden="true"></span></span></nav>';
 }
@@ -1865,6 +1867,7 @@ function pmobHTML(){
   return '<div class="pmob" id="pmob" hidden>'+ms.map(function(m){
     var lab=L3(m.ko,m.en,m.zh);
     if(m.solo)return '<button type="button" class="pm-solo" data-go="home">'+lab+'</button>';
+    if(m.href)return '<a class="pm-solo" href="'+esc(m.href+LQ())+'">'+lab+'</a>';
     return '<details><summary>'+lab+'</summary><div class="pm-list">'+m.html+'</div></details>';
   }).join('')+'<div class="pm-lang" role="group" aria-label="'+L3('언어','Language','语言')+'">'+lang+'</div></div>';
 }
