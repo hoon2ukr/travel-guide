@@ -249,7 +249,7 @@
         '<div class="kgs-head"><h2 id="kgs-title">' + (ko ? '내 저장 목록' : 'My saved places') + ' <span class="kgs-cnt">' + saved.length + '</span></h2>' +
         '<button type="button" class="kgs-x" data-ks-saved-close aria-label="' + (ko ? '닫기' : 'Close') + '">✕</button></div>' +
         '<p class="kgs-sub">' + (ko ? '로그인 없이 이 기기에 저장됩니다. 목록 링크를 복사해 친구에게 그대로 보내 보세요.' : 'Saved on this device — no login needed. Copy your list link and send it to a friend as-is.') + '</p>' +
-        (sharedApplied ? '<p class="kgs-shared">' + (ko ? '공유 링크에서 ' + sharedApplied + '곳을 불러왔어요.' : 'Loaded ' + sharedApplied + ' places from a shared link.') + '</p>' : '') +
+        (sharedApplied ? '<p class="kgs-shared">' + (ko ? '공유 링크에서 ' + sharedApplied + '곳을 불러왔어요.' : 'Loaded ' + sharedApplied + (sharedApplied === 1 ? ' place' : ' places') + ' from a shared link.') + '</p>' : '') +
         (saved.length ? '<ul class="kgs-list">' + items + '</ul>' :
           '<div class="kgs-empty"><b>' + (ko ? '아직 저장한 곳이 없어요' : 'Nothing saved yet') + '</b><p>' + (ko ? '스팟 카드나 지도 팝업의 ☆ 저장을 누르면 여기에 모입니다.' : 'Tap ☆ Save on any spot card or map popup and it will show up here.') + '</p></div>') +
         '<div class="kgs-foot">' +
