@@ -1329,6 +1329,116 @@ td.x{white-space:nowrap;vertical-align:top}
 .pphint{flex:1 0 100%;margin:2px 0 0;padding:11px 14px;border-radius:12px;background:var(--ink);color:var(--bg);font:500 13px/1.55 var(--sans);letter-spacing:0;box-shadow:0 10px 24px rgba(8,30,44,.22)}
 .pphint[hidden]{display:none}
 @media (max-width:640px){.pphint{font-size:12.5px;padding:10px 12px}}
+/* ===== 2026-12-20: Korea Special 홈 노출 업그레이드 (1안) ===== */
+.kspot,.kshub{padding-top:0}
+@media (max-width:1500px){
+  .pnav .pn-btn,.pnav .pn-link{padding:8px 10px;gap:5px}
+  .pnav .ks-tg{width:16px;height:16px}
+  .pnav .ksnew{font-size:8.5px;padding:0 3px;letter-spacing:.03em}
+  .top-in{gap:8px}
+}
+@media (max-width:1366px){
+  .pnav .pn-btn,.pnav .pn-link{padding:8px 4px;gap:4px;font-size:13.5px}
+  .pnav>.pn-item:last-child{display:none}
+  .top .brand{font-size:15px;gap:6px}
+  .top .brand svg{width:24px;height:24px}
+  .topl .seg.lang button{padding:5px 8px;font-size:12px}
+  .topori .seg.origin.small button{padding:4px 3px}
+}
+:root{--ksp-bts:#6B4FBB;--ksp-bts-soft:#EFEAFA;--ksp-kd:#D9482F;--ksp-kd-soft:#FDECE8;--ksp-rt:#0B7A86;--ksp-rt-soft:#E3F1F3;--ksp-mute:#6C7680;--ksp-mute-soft:#EDF1F3}
+@media (prefers-color-scheme:dark){:root{--ksp-bts:#B49CF5;--ksp-bts-soft:#241E3C;--ksp-kd:#FF8A72;--ksp-kd-soft:#3A211C;--ksp-rt:#5CCAD3;--ksp-rt-soft:#12313A;--ksp-mute:#AAB3BC;--ksp-mute-soft:#1B2A31}}
+.ks-tg{display:inline-block;width:18px;height:18px;flex:none;vertical-align:-3px;border-radius:50%}
+.ksnew{display:inline-block;padding:0 5px;border-radius:999px;background:#D9482F;color:#fff;font:800 9.5px/1.7 var(--sans);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;vertical-align:1px}
+@media (prefers-color-scheme:dark){.ksnew{background:#FF7A63;color:#2A110B}}
+.pnav .pn-link .ks-tg{width:17px;height:17px;vertical-align:0;margin:-1px 0}
+.pmob .pm-solo .ks-tg{width:18px;height:18px;vertical-align:-3px;margin-right:6px}
+.pmob .pm-solo .ksnew{margin-left:4px}
+/* 1) 첫 화면 스포트라이트 배너 (데스크톱 1줄, 모바일 2줄 컴팩트) */
+.kspot{margin:14px 0 0;border-radius:12px;border:1px solid color-mix(in srgb,var(--ksp-bts) 22%,var(--line));background:linear-gradient(100deg,color-mix(in srgb,var(--ksp-bts-soft) 78%,var(--panel)) 0%,var(--panel) 46%,color-mix(in srgb,var(--ksp-kd-soft) 82%,var(--panel)) 100%);box-shadow:0 6px 18px -14px rgba(16,34,43,.35)}
+@media (prefers-color-scheme:dark){.kspot{background:linear-gradient(100deg,var(--ksp-bts-soft) 0%,var(--panel) 52%,var(--ksp-kd-soft) 100%)}}
+.kspot-in{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:9px 14px;min-height:54px}
+.kspot-tag{display:inline-flex;align-items:center;gap:6px;font:800 13.5px/1.2 var(--sans);letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
+.kspot-tag .dot{font-style:normal;color:var(--muted);margin:0 1px}
+.kspot-meta{flex:1 1 220px;min-width:0;font-size:12.5px;line-height:1.35;color:var(--muted);font-weight:500}
+.kspot-cta{display:inline-flex;align-items:center;gap:6px;margin-left:auto;flex:none}
+.kspot-btn{display:inline-flex;align-items:center;gap:4px;padding:6px 11px;border-radius:8px;font:700 12.5px/1.2 var(--sans);text-decoration:none;border:1.5px solid transparent;white-space:nowrap;min-height:32px}
+.kspot-btn.bts{background:var(--ksp-bts);color:#fff}
+.kspot-btn.kd{background:var(--ksp-kd);color:#fff}
+@media (prefers-color-scheme:dark){.kspot-btn.bts{color:#171126}.kspot-btn.kd{color:#2A110B}}
+.kspot-btn:hover,.kspot-btn:focus-visible{filter:brightness(1.08);text-decoration:underline;text-underline-offset:2px}
+.kspot-btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+@media (max-width:720px){
+  .kspot{margin-top:10px}
+  .kspot+.hero{padding-top:12px}
+  .kspot-in{padding:8px 10px;gap:6px 6px;min-height:0;border-radius:10px}
+  .kspot-tag{font-size:12.5px;gap:4px}
+  .kspot-tag .ks-tg{width:16px;height:16px}
+  .kspot-cta{gap:4px}
+  .kspot-btn{padding:5px 7px;font-size:11.5px;min-height:30px}
+  .kspot-meta{order:3;flex:1 0 100%;font-size:11px;line-height:1.35}
+}
+@media (min-width:721px) and (max-width:959px){.kspot+.hero{padding-top:18px}}
+@media (min-width:960px){.kspot{margin-top:10px}.kspot+.hero{padding-top:12px}}
+/* 2) 지구본 아래 2x2 Korea Special 미리보기 */
+.kshub{margin:26px 0 0}
+.kshub-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.kshub-head h2{display:inline-flex;align-items:center;gap:8px;margin:0;font:900 21px/1.25 var(--display);letter-spacing:-.01em}
+.kshub-all{margin-left:auto;font:700 13px/1.2 var(--sans);color:var(--brand);text-decoration:none;white-space:nowrap}
+.kshub-all:hover,.kshub-all:focus-visible{text-decoration:underline;text-underline-offset:2px}
+.kshub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kscard{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px 18px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);text-decoration:none;color:var(--ink);overflow:hidden;box-shadow:0 1px 0 rgba(16,34,43,.03);transition:transform .16s,border-color .16s,box-shadow .16s}
+.kscard::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--ksp-bts)}
+.kscard.kd::before{background:var(--ksp-kd)}
+.kscard.ksr::before{background:var(--ksp-rt)}
+.kscard.soon::before{background:var(--ksp-mute)}
+a.kscard:hover,a.kscard:focus-visible{border-color:var(--ksp-bts);transform:translateY(-1px);box-shadow:0 10px 22px -16px rgba(16,34,43,.45)}
+a.kscard.kd:hover,a.kscard.kd:focus-visible{border-color:var(--ksp-kd)}
+a.kscard.ksr:hover,a.kscard.ksr:focus-visible{border-color:var(--ksp-rt)}
+a.kscard:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.ksc-top{display:flex;align-items:center;gap:6px}
+.ksc-kicker{font:700 10.5px/1.2 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--ksp-bts)}
+.kscard.kd .ksc-kicker{color:var(--ksp-kd)}
+.kscard.ksr .ksc-kicker{color:var(--ksp-rt)}
+.kscard.soon .ksc-kicker{color:var(--ksp-mute)}
+.kscard.soon{border-style:dashed;background:color-mix(in srgb,var(--panel) 72%,var(--bg))}
+.kscard h3{margin:0;font:700 18px/1.3 var(--display);letter-spacing:-.01em}
+.kscard h3 .num{font-family:var(--sans);font-weight:800;font-size:13px;color:var(--ksp-bts);margin-left:4px;white-space:nowrap}
+.kscard.kd h3 .num{color:var(--ksp-kd)}
+.kscard.ksr h3 .num{color:var(--ksp-rt)}
+.kscard p{margin:0;font-size:13px;line-height:1.55;color:var(--muted)}
+.ksc-go{margin-top:auto;padding-top:4px;font:700 13px/1.3 var(--sans);color:var(--ksp-bts)}
+.kscard.kd .ksc-go{color:var(--ksp-kd)}
+.kscard.ksr .ksc-go{color:var(--ksp-rt)}
+.ksc-inline{color:var(--muted);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.ksc-inline:hover,.ksc-inline:focus-visible{color:var(--brand)}
+.ksbar{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:10px 0 0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--panel) 85%,var(--bg));font:600 12px/1.35 var(--sans);color:var(--muted)}
+.ksbar a{color:var(--ink);font-weight:700;text-decoration:none;white-space:nowrap}
+.ksbar a:hover,.ksbar a:focus-visible{color:var(--brand);text-decoration:underline;text-underline-offset:2px}
+.ksbar .ksbar-klook{color:var(--ksp-rt)}
+.ksbar .ksbar-note{font-weight:500;font-size:11.5px}
+.ksbar .ksbar-note a{font-weight:600;color:var(--muted);text-decoration:underline}
+@media (max-width:720px){
+  .kshub{margin:20px 0 0}
+  .kshub-head h2{font-size:19px}
+  .kshub-all{font-size:12px}
+  .kshub-grid{gap:8px}
+  .kscard{padding:12px 11px 11px;border-radius:12px;gap:4px;min-height:0}
+  .kscard h3{font-size:15.5px;line-height:1.3}
+  .kscard h3 .num{font-size:11.5px;display:inline-block;margin-left:2px}
+  .kscard p{font-size:12px;line-height:1.5}
+  .ksc-kicker{font-size:9.5px;letter-spacing:.1em}
+  .ksc-go{font-size:12px}
+  .ksbar{padding:8px 10px;font-size:11.5px;gap:4px 9px}
+  .ksbar .ksbar-note{flex-basis:100%}
+}
+/* 3) 모바일 상단 퀵 칩: Korea Special (데스크톱은 상단 내비·배너가 담당하므로 959px 이하에서만 노출) */
+.hcta.ksq{display:none;order:-1;background:linear-gradient(100deg,#6B4FBB 0%,#A83E6E 55%,#D9482F 100%);border-color:transparent;color:#fff}
+.hcta.ksq small{color:rgba(255,255,255,.86);opacity:1}
+.hcta.ksq .ks-tg{width:16px;height:16px;vertical-align:-3px;margin-right:3px}
+.hcta.ksq .ksnew{background:#fff;color:#9C2E16;margin-left:5px;vertical-align:1px}
+.hcta.ksq:hover,.hcta.ksq:focus-visible{filter:brightness(1.07);color:#fff;border-color:transparent;text-decoration:none}
+@media (prefers-color-scheme:dark){.hcta.ksq .ksnew{background:#2A110B;color:#FFB4A2}}
+@media (max-width:959px){.hcta.ksq{display:inline-flex}}
 </style>
 <!-- Stay22 (구 Let Me Allez) — 숙소 링크 자동 수익화 · AID hoon2ukr · Script 6b230bc057ba8efde88883b3 · 2026-12-17 설치 -->
 <script>
@@ -1838,7 +1948,7 @@ function pnMenus(){
             pnAffLink('amazon','여행 필수품 (Amazon)','Travel essentials (Amazon)','旅行必备品 (Amazon)',['어댑터, 보조배터리, 캐리어','Adapters, power banks, luggage','转换插头、充电宝、行李箱']);
   return [
    {k:'home',ko:'홈',en:'Home',zh:'首页',solo:'home'},
-   {k:'korea',ko:'🇰🇷 코리아 스페셜',en:'🇰🇷 Korea Special',zh:'🇰🇷 韩国专题',href:'korea/'},
+   {k:'korea',ko:KS_TG+' 코리아 스페셜 <span class="ksnew">NEW</span>',en:KS_TG+' Korea Special <span class="ksnew">NEW</span>',zh:KS_TG+' 韩国专题 <span class="ksnew">NEW</span>',href:'korea/'},
    {k:'explore',ko:'탐색',en:'Explore',zh:'探索',html:
      pnJumpHTML('finder','지역·국가별로 찾기','Browse by region & country','按地区·国家浏览',['89곳을 지역과 스타일로 거르기','Filter 89 places by region and style','按地区和风格筛选89处'])+
      pnJumpHTML('finder-pop','인기 여행지','Popular destinations','热门目的地')+
@@ -2756,9 +2866,43 @@ function destIndexHTML(){
   });
   return h+'</nav>';
 }
+/* ===== 2026-12-20: Korea Special 홈 노출 업그레이드 (1안) ===== */
+var KS_TG='<svg class="ks-tg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.3" fill="#fff" stroke="#8FAAA3" stroke-width="1"/><g transform="translate(12 12) scale(.43)"><path fill="#cd2e3a" d="M12 0a18 18 0 11-36 0 24 24 0 1148 0"/><path fill="#0047a0" d="M-24 0a24 24 0 1048 0A12 12 0 100 0a12 12 0 11-24 0"/></g></svg>';
+/* 첫 화면 스포트라이트 배너: 미니 태극 + NEW · Korea Special + 요약 + 버튼 2개 */
+function ksSpotHTML(){
+  return '<section class="kspot" id="korea-spot" data-notr="1" aria-label="Korea Special">'+
+    '<div class="kspot-in">'+
+      '<span class="kspot-tag">'+KS_TG+'<span class="ksnew">NEW</span><i class="dot" aria-hidden="true">·</i><span>'+L3('코리아 스페셜','Korea Special','韩国专题')+'</span></span>'+
+      '<span class="kspot-meta">'+L3('BTS 19곳 · K-드라마 27곳 · 인터랙티브 지도 + 4개 코스','19 BTS spots · 27 K-Drama spots · interactive map + 4 routes','BTS 19处 · 韩剧 27处 · 互动地图 + 4条路线')+'</span>'+
+      '<span class="kspot-cta">'+
+        '<a class="kspot-btn bts" href="korea/bts-pilgrimage/'+LQ()+'" data-ga="korea_home_banner_bts">'+L3('BTS 성지 →','BTS sites →','BTS 圣地 →')+'</a>'+
+        '<a class="kspot-btn kd" href="korea/k-drama-locations/'+LQ()+'" data-ga="korea_home_banner_kdrama">'+L3('K-드라마 →','K-Drama →','韩剧取景地 →')+'</a>'+
+      '</span>'+
+    '</div></section>';
+}
+/* 지구본 아래 2x2 Korea Special 미리보기 + 1줄 수익화 바 */
+function ksHomeHTML(){
+  var q=LQ();
+  var pdrn='https://honestreviewnote.blogspot.com/2026/12/best-korean-pdrn-serums-for-beginners.html?utm_source=travel_guide&amp;utm_medium=web&amp;utm_campaign=korea_special';
+  return '<section class="kshub" id="korea-special" data-notr="1" aria-labelledby="kshub-h">'+
+    '<div class="kshub-head"><h2 id="kshub-h">'+KS_TG+'<span>'+L3('코리아 스페셜','Korea Special','韩国专题')+'</span><span class="ksnew">NEW</span></h2>'+
+      '<a class="kshub-all" href="korea/'+q+'" data-ga="korea_home_hub">'+L3('전체 허브 보기 →','Open the Korea hub →','进入韩国专题首页 →')+'</a></div>'+
+    '<div class="kshub-grid">'+
+      '<a class="kscard bts" href="korea/bts-pilgrimage/'+q+'" data-ga="korea_home_card_bts"><span class="ksc-top"><span class="ksc-kicker">BTS Pilgrimage</span></span><h3>'+L3('BTS 성지순례','BTS Pilgrimage','BTS 圣地巡礼')+' <span class="num">'+L3('19곳','19 spots','19处')+'</span></h3><p>'+L3('HYBE · 경복궁 · 주문진 버스정류장 · 한국의집 · 노들섬 등','HYBE · Gyeongbokgung · Jumunjin bus stop · Korea House · Nodeul Island and more','HYBE · 景福宫 · 注文津公交站 · 韩国之家 · 鹭得岛 等')+'</p><span class="ksc-go">'+L3('BTS 성지순례 보기 →','Open the BTS guide →','查看BTS圣地指南 →')+'</span></a>'+
+      '<a class="kscard kd" href="korea/k-drama-locations/'+q+'" data-ga="korea_home_card_kdrama"><span class="ksc-top"><span class="ksc-kicker">K-Drama</span></span><h3>'+L3('K-드라마 촬영지','K-Drama Locations','韩剧取景地')+' <span class="num">'+L3('27곳','27 spots','27处')+'</span></h3><p>'+L3('폭싹 속았수다 · 선재 업고 튀어 · 도깨비 · 이태원 클라쓰 등','When Life Gives You Tangerines · Lovely Runner · Goblin · Itaewon Class and more','《苦尽柑来遇见你》·《背着善宰跑》·《鬼怪》·《梨泰院Class》等')+'</p><span class="ksc-go">'+L3('K-드라마 촬영지 보기 →','Open the K-Drama guide →','查看韩剧取景地指南 →')+'</span></a>'+
+      '<a class="kscard ksr" href="korea/'+q+'#itineraries" data-ga="korea_home_card_routes"><span class="ksc-top"><span class="ksc-kicker">Routes &amp; Map</span></span><h3>'+L3('추천 코스 4종 + 인터랙티브 지도','4 routes + interactive map','4条推荐路线 + 互动地图')+'</h3><p>'+L3('서울 1일 · 강릉·삼척 2일 · 수원 790m 도보 · 제주 1일','Seoul in one day · Gangneung &amp; Samcheok 2 days · Suwon 790 m walk · Jeju in one day','首尔1日 · 江陵·三陟2日 · 水原790米步行 · 济州1日')+'</p><span class="ksc-go">'+L3('코스·지도 보기 →','Browse routes &amp; map →','查看路线与地图 →')+'</span></a>'+
+      '<div class="kscard soon"><span class="ksc-top"><span class="ksc-kicker">'+L3('출시 예정','Coming Soon','敬请期待')+'</span></span><h3>'+L3('K-푸드 · K-뷰티 · 시즌','K-Food · K-Beauty · Seasons','K-美食 · K-美妆 · 季节')+'</h3><p>'+L3('흑백요리사, K-뷰티 로드맵, 12개월 벚꽃·단풍·조명 캘린더를 조사 중입니다.','Culinary Class Wars, a K-beauty roadmap and a 12-month blossom–lights calendar are in research.','《黑白大厨》、K-美妆路线和12个月樱花·枫叶·灯光日历正在调研。')+' <a class="ksc-inline" href="'+pdrn+'" target="_blank" rel="noopener noreferrer" data-ga="read_hrn_korea_home">'+L3('미리 읽기: 한국 PDRN 세럼 베스트 6 →','Preview: Best Korean PDRN Serums (2026) →','抢先阅读：韩国PDRN精华6款对比 →')+'</a></p></div>'+
+    '</div>'+
+    '<div class="ksbar">'+
+      '<a class="ksbar-klook" href="https://www.klook.com/search/result/?query=Korea%20tours&amp;aid=147123" target="_blank" rel="sponsored nofollow noopener noreferrer" data-ga="affiliate_klook_korea_home">Klook · '+L3('한국 투어 검색','Korea tours search','韩国行程搜索')+' ↗</a>'+
+      '<a class="ksbar-stay" href="https://www.booking.com/searchresults.html?ss=Seoul&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0&amp;selected_currency=USD" target="_blank" rel="sponsored nofollow noopener noreferrer" data-ga="affiliate_booking_korea_home">Stay22 · '+L3('한국 숙소 비교','Compare Korea stays','比较韩国住宿')+' ↗</a>'+
+      '<span class="ksbar-note">'+L3('제휴 링크 · 이용 금액은 같습니다','Affiliate links · you pay the same price','联盟链接 · 您支付的价格不变')+' · <a href="affiliate-disclosure/'+q+'">'+L3('제휴 고지','Disclosure','披露')+'</a></span>'+
+    '</div>'+
+  '</section>';
+}
 function renderHome(){
   var cg=countryGroups(),dn=dirCount();
-  var h='<svg class="inkdefs" aria-hidden="true" focusable="false"><filter id="inkrough-s" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale=".8"/></filter><filter id="inkrough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter></svg><section class="hero"><div class="hero-l">'+
+  var h='<svg class="inkdefs" aria-hidden="true" focusable="false"><filter id="inkrough-s" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale=".8"/></filter><filter id="inkrough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter></svg>'+ksSpotHTML()+'<section class="hero"><div class="hero-l">'+
    '<h1 data-notr="1">'+ppTitleHTML()+'</h1>'+
    ppIssuerHTML()+
    '<div class="originrow"><span class="ol">출발지</span>'+originSeg('big')+'</div>'+
@@ -2767,13 +2911,14 @@ function renderHome(){
      '<button type="button" class="hcta" data-jump="cmp" data-hcta="compare"><b>'+L3('출발지별 비교표','Compare by departure','按出发地对比')+'</b><small>'+L3('89개 도시 한눈에','89 destinations at a glance','89个目的地一目了然')+'</small></button>'+
      '<a class="hcta" href="travel-resources/'+LQ()+'" data-hcta="guides"><b>'+L3('가이드·템플릿','Guides & templates','指南与模板')+'</b><small>'+L3('15종 · US$0~$14','15 titles · US$0–14','15种 · US$0~14')+'</small></a>'+
      '<button type="button" class="hcta" data-jump="affslots" data-hcta="booking"><b>'+L3('호텔·투어 예약','Hotels & tours','酒店与行程')+'</b><small>'+L3('클룩·아마존 제휴','Klook · Amazon affiliate','Klook · Amazon联盟')+'</small></button>'+
+     '<a class="hcta ksq" href="korea/'+LQ()+'" data-hcta="korea"><b>'+KS_TG+L3('코리아 스페셜','Korea Special','韩国专题')+'<span class="ksnew">NEW</span></b><small>'+L3('BTS 19곳 · K-드라마 27곳 · 지도','19 BTS spots · 27 K-Drama spots · map','BTS 19处 · 韩剧 27处 · 地图')+'</small></a>'+
    '</div>'+
    '<div class="herosearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="hsearch" type="search" placeholder="도시, 나라, 직항, 휴양 …" aria-label="여행지 검색" autocomplete="off"><ul class="sres" id="hres" role="listbox" hidden></ul></div>'+
    '<div class="quick" role="group" aria-label="빠른 선택"><button type="button" data-q="direct">직항만</button><button type="button" data-q="h4">비행 4시간 이내</button><button type="button" data-q="m">이번 달 가기 좋은 곳</button><button type="button" data-q="cat:휴양">휴양</button><button type="button" data-q="cat:도시">도시</button><button type="button" data-q="cat:자연">자연</button><button type="button" data-q="cat:문화">문화</button></div>'+
    '</div><div class="hero-r"><div class="globe-card" id="gcard"><canvas id="gcv" role="img" aria-label="여행 백서가 있는 나라가 색으로 표시된 지구본. 나라를 누르면 여행 정보가 열립니다."></canvas><div class="g-tip" id="gtip" hidden></div>'+
    '<div class="g-bar"><div class="seg" role="group" aria-label="지도 보기"><button type="button" data-gmode="globe" aria-pressed="true">지구본</button><button type="button" data-gmode="flat" aria-pressed="false">평면 지도</button></div><button type="button" class="gb" id="gauto" aria-pressed="true">자동 회전</button><button type="button" class="gb" id="grand">아무 데나 가기</button></div>'+
    '<div class="g-pop" id="gpop" hidden></div></div><div class="entry-stamp" id="estamp" aria-hidden="true"><b>'+ORG().code+'</b><span>DEPARTURE</span></div>'+
-   '<div class="g-legend" id="glegend" role="group" aria-label="여행 백서가 있는 나라">'+legendHTML(cg)+'</div></div></section>'+opStripHTML();
+   '<div class="g-legend" id="glegend" role="group" aria-label="여행 백서가 있는 나라">'+legendHTML(cg)+'</div></div></section>'+ksHomeHTML()+opStripHTML();
   h+='<section class="finder" id="finder"><div class="fhead"><h2>가고 싶은 곳을 골라 보세요'+helpBtn('fnd')+'</h2>'+helpBox('fnd',L3('<b>이렇게 쓰세요</b><ol><li>위쪽에서 <b>떠나는 달</b>, <b>지역</b>, <b>스타일</b>을 고르면 카드가 조건에 맞게 걸러집니다. 달에 따라 카드의 \'최적기·가능\' 표시도 바뀝니다.</li><li><b>비행시간</b>, <b>직항만</b>, <b>찜한 곳만</b>, <b>정렬</b>로 더 좁힐 수 있습니다.</li><li>카드의 <b>하트</b>는 찜, <b>비교 담기</b>는 2~3곳을 나란히 비교, 카드를 누르면 상세 페이지가 열립니다.</li><li>비교 담기를 2곳 이상 하면 이 아래에 <b>비교표</b>가 나타납니다.</li></ol>','<b>How to use</b><ol><li>Pick a <b>month</b>, <b>region</b> and <b>style</b> above to filter the cards. The card\'s season tag changes with the month.</li><li>Narrow further with <b>flight time</b>, <b>nonstop only</b>, <b>saved only</b> and <b>sort</b>.</li><li>The <b>heart</b> saves a card, <b>Compare</b> adds it to a side-by-side table, and tapping the card opens its page.</li><li>Once 2 or more are added to Compare, a <b>comparison table</b> appears right below.</li></ol>','<b>使用方法</b><ol><li>在上方选择<b>月份</b>、<b>区域</b>和<b>风格</b>来筛选卡片，卡片的季节标签会随月份变化。</li><li>还可按<b>飞行时间</b>、<b>仅直飞</b>、<b>仅看收藏</b>和<b>排序</b>进一步缩小范围。</li><li><b>心形</b>用于收藏，<b>加入对比</b>用于并排比较，点击卡片打开详情页。</li><li>加入对比2处及以上后，下方会出现<b>对比表</b>。</li></ol>'))+'<p class="lead" id="fcount"></p></div>'+
    '<div class="fbar"><div class="months" id="fmonths" role="group" aria-label="떠나는 달">'+[1,2,3,4,5,6,7,8,9,10,11,12].map(function(m){return '<button type="button" data-m="'+m+'" aria-pressed="'+(m===F.month)+'">'+MONS(m)+'</button>'}).join('')+'</div>'+
    '<div class="frow"><div class="chips" id="fregion" role="group" aria-label="지역"><button type="button" data-v="all" aria-pressed="true">전체 지역</button>'+REGIONS.map(function(r){return '<button type="button" data-v="'+esc(r)+'" aria-pressed="false">'+esc(r)+'</button>'}).join('')+'</div></div>'+

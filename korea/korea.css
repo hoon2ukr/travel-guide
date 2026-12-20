@@ -264,3 +264,13 @@ img,svg{max-width:100%}
 /* ---------- loading / noscript ---------- */
 .ks-noscript{padding:12px 14px;border:1px solid var(--warn-line);border-radius:10px;background:var(--warn-soft);font-size:13.5px;margin:10px 0}
 .ks-hidden{display:none!important}
+
+/* ---------- 2026-12-20: mini taegeuk SVG + NEW badge (replaces broken 🇰🇷 emoji) ---------- */
+.ks-tg{display:inline-block;width:18px;height:18px;flex:none;vertical-align:-3px;border-radius:50%}
+.ksnew{display:inline-block;padding:0 5px;border-radius:999px;background:#D9482F;color:#fff;font:800 9.5px/1.7 var(--sans);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;vertical-align:1px}
+@media (prefers-color-scheme:dark){.ksnew{background:#FF7A63;color:#2A110B}}
+.ks-brand .ks-tg{width:17px;height:17px;vertical-align:-3px;margin-left:2px}
+.ks-brand .ksnew{margin-left:2px}
+@media (max-width:680px){.ks-brand .bt,.ks-brand .bs,.ks-brand .ksnew{display:none}}
+.ks-eyebrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ks-eyebrow .ks-tg{width:18px;height:18px}
