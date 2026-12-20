@@ -1,0 +1,44 @@
+{
+  "name": "World Travel Guide 2027 Edition — 세계 여행 백서",
+  "short_name": "Travel Guide",
+  "description": "89 destinations in 42 countries from 5 departures — flights, visas, hotels, costs and weather, plus the Korea Special BTS & K-drama map.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F0F4F6",
+  "theme_color": "#10222B",
+  "lang": "en",
+  "categories": [
+    "travel",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Korea Special",
+      "short_name": "Korea",
+      "url": "./korea/",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
