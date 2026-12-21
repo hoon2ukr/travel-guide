@@ -1441,6 +1441,7 @@ a.kscard:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .hcta.ksq:hover,.hcta.ksq:focus-visible{filter:brightness(1.07);color:#fff;border-color:transparent;text-decoration:none}
 @media (prefers-color-scheme:dark){.hcta.ksq .ksnew{background:#2A110B;color:#FFB4A2}}
 @media (max-width:959px){.hcta.ksq{display:inline-flex}}
+@media (max-width:959px){.herocta .hcta.ksq{order:-2}.herocta .hcta[data-hcta="featured_guide"]{order:-1}}
 /* ===== 2026-12-20: Korea Special 3-question quiz ===== */
 .ksquiz{margin:14px 0 0}
 .ksquiz-in{position:relative;border:1px solid color-mix(in srgb,var(--ksp-bts) 26%,var(--line));border-radius:16px;padding:20px 22px 18px;background:linear-gradient(120deg,color-mix(in srgb,var(--ksp-bts-soft) 66%,var(--panel)) 0%,var(--panel) 52%,color-mix(in srgb,var(--ksp-kd-soft) 62%,var(--panel)) 100%);box-shadow:0 8px 24px -18px rgba(16,34,43,.42)}
@@ -3120,6 +3121,7 @@ function renderHome(){
    '<div class="originrow"><span class="ol">출발지</span>'+originSeg('big')+'</div>'+
    '<p class="hsub" id="hsub">'+esc(hsubText())+'</p>'+
    '<div class="herocta" role="group" aria-label="'+L3('빠른 이동','Quick links','快速入口')+'">'+
+     '<a class="hcta" href="https://hooniverse67.gumroad.com/l/maldives-couple-guide?utm_source=travel_guide&amp;utm_medium=web&amp;utm_campaign=home_hero" target="_blank" rel="noopener noreferrer" data-hcta="featured_guide" data-ga="home_hero_featured"><b>'+L3('대표 가이드 · 몰디브 2027','Featured guide: Maldives 2027','主打指南：马尔代夫 2027')+'</b><small>'+L3('46쪽 · PDF+EPUB · US$4.90','46 pages · PDF+EPUB · US$4.90','46页 · PDF+EPUB · US$4.90')+'</small></a>'+
      '<button type="button" class="hcta" data-jump="cmp" data-hcta="compare"><b>'+L3('출발지별 비교표','Compare by departure','按出发地对比')+'</b><small>'+L3('89개 도시 한눈에','89 destinations at a glance','89个目的地一目了然')+'</small></button>'+
      '<a class="hcta" href="travel-resources/'+LQ()+'" data-hcta="guides"><b>'+L3('가이드·템플릿','Guides & templates','指南与模板')+'</b><small>'+L3('15종 · US$0~$14','15 titles · US$0–14','15种 · US$0~14')+'</small></a>'+
      '<button type="button" class="hcta" data-jump="affslots" data-hcta="booking"><b>'+L3('호텔·투어 예약','Hotels & tours','酒店与行程')+'</b><small>'+L3('클룩·아마존 제휴','Klook · Amazon affiliate','Klook · Amazon联盟')+'</small></button>'+
@@ -3135,7 +3137,7 @@ function renderHome(){
    '<div class="fbar"><div class="months" id="fmonths" role="group" aria-label="떠나는 달">'+[1,2,3,4,5,6,7,8,9,10,11,12].map(function(m){return '<button type="button" data-m="'+m+'" aria-pressed="'+(m===F.month)+'">'+MONS(m)+'</button>'}).join('')+'</div>'+
    '<div class="frow"><div class="chips" id="fregion" role="group" aria-label="지역"><button type="button" data-v="all" aria-pressed="true">전체 지역</button>'+REGIONS.map(function(r){return '<button type="button" data-v="'+esc(r)+'" aria-pressed="false">'+esc(r)+'</button>'}).join('')+'</div></div>'+
    '<div class="frow"><div class="chips" id="fcat" role="group" aria-label="여행 스타일"><button type="button" data-v="all" aria-pressed="true">모든 스타일</button>'+CATS.map(function(r){return '<button type="button" data-v="'+r+'" aria-pressed="false">'+r+'</button>'}).join('')+'</div>'+
-   '<div class="fsel"><label>비행시간<select id="fh"><option value="99">전체</option><option value="4">4시간 이내</option><option value="7">7시간 이내</option><option value="10">10시간 이내</option></select></label><label class="ck" title="인천에서 직항으로 닿는 곳(관문 공항까지). 국내선·육로 환승이 붙는 여정은 뺍니다"><input type="checkbox" id="fdir">직항만</label><label class="ck"><input type="checkbox" id="ffav">찜한 곳만</label><label>정렬<select id="fsort"><option value="rec">추천순</option><option value="fly">비행 짧은 순</option><option value="cost">예산 낮은 순</option><option value="name">이름순</option></select></label><button type="button" class="fresetb" id="fresetb">'+L3('조건 모두 풀기','Reset filters','清除全部条件')+'</button></div></div></div>'+
+   '<div class="fsel"><label>비행시간<select id="fh"><option value="99">전체</option><option value="4">4시간 이내</option><option value="7">7시간 이내</option><option value="10">10시간 이내</option></select></label><label class="ck" title="'+L3('인천에서 직항으로 닿는 곳(관문 공항까지). 국내선·육로 환승이 붙는 여정은 뺍니다','Nonstop destinations from Incheon (to the gateway airport). Journeys with a domestic flight or land transfer are excluded','从仁川直飞可达的目的地（至门户机场）。不含需国内转机或陆路换乘的行程')+'"><input type="checkbox" id="fdir">직항만</label><label class="ck"><input type="checkbox" id="ffav">찜한 곳만</label><label>정렬<select id="fsort"><option value="rec">추천순</option><option value="fly">비행 짧은 순</option><option value="cost">예산 낮은 순</option><option value="name">이름순</option></select></label><button type="button" class="fresetb" id="fresetb">'+L3('조건 모두 풀기','Reset filters','清除全部条件')+'</button></div></div></div>'+
    '<div class="dgrid" id="dgrid"></div><div class="dmore-w"><button type="button" class="dmore" id="dmore" hidden data-notr="1"></button></div></section>';
   h+=p1AfterFinder();
   h+=p1HomeHTML();
