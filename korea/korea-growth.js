@@ -194,7 +194,7 @@
     } else fb();
   }
   function doShare(kind, opt) {
-    var url = opt.url, text = opt.text || opt.title || document.title;
+    var url = shareUtm(opt.url, kind), text = opt.text || opt.title || document.title;
     ga('korea_share', { placement: kind, spot_id: opt.spot || '', course: opt.course || '', site_language: lang() });
     var msg = opt.msg || t('Link copied — share it anywhere', '링크를 복사했어요 — 어디든 공유해 보세요');
     function copied() { showToast(msg, url); }
@@ -216,8 +216,20 @@
     var q = [];
     if (lang() === 'ko') q.push('lang=ko');
     q.push('saved=' + saved.join(','));
+    q.push('utm_source=travel_guide', 'utm_medium=share', 'utm_campaign=korea_saved_list');
     u.search = '?' + q.join('&');
     return u.href;
+  }
+  function shareUtm(u, kind) {
+    try {
+      var x = new URL(u, location.href);
+      if (!x.searchParams.has('utm_source')) {
+        x.searchParams.set('utm_source', 'travel_guide');
+        x.searchParams.set('utm_medium', 'share');
+        x.searchParams.set('utm_campaign', 'korea_' + (kind || 'share'));
+      }
+      return x.href;
+    } catch (e) { return u; }
   }
 
   /* ---------- saved drawer ---------- */
