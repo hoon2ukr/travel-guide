@@ -29,6 +29,7 @@ else if(/(^|\.)youtube\.com$/.test(H)||H==='youtu.be')t='youtube';
 else if(/(^|\.)gumroad\.com$/.test(H)||H==='gum.co')t='gumroad';
 else if(/(^|\.)litt\.ly$/.test(H))t='littly';
 return{t:t,x:x}}
+function surf(){var p=location.pathname||'';if(/\/destinations\//.test(p))return 'destination_page';if(/\/travel-resources\//.test(p))return 'resources_page';if(/\/korea\//.test(p))return 'korea_page';if(/^\/$|^\/index\.html$|\/travel-guide\/(index\.html)?$/.test(p))return 'home_spa';return 'static_page'}
 function onc(e){
 if(e.type==='auxclick'&&e.button!==1)return;
 var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;
@@ -39,14 +40,16 @@ if(!cid){var m=location.pathname.match(/\/destinations\/([a-z0-9]+)\//);if(m)cid
 if(cid)p.destination_id=cid;
 w.gaTrack('outbound_click',p);
 var dg=a.getAttribute('data-ga')||'',sp=/sponsored/.test(a.rel||'');
+var sf=surf();
 if(r.t==='gumroad'){
 var lm=(r.x.pathname.match(/\/l\/([a-z0-9-]+)/i)||[])[1]||'',fr=/(^|-)free|blueprint/i.test(lm)||/free/i.test(dg);
-var gp={product:lm||dg||'gumroad',placement:dg||'link',link_url:a.href.slice(0,100),transport_type:'beacon'};if(cid)gp.destination_id=cid;
+var gp={product:lm||dg||'gumroad',placement:dg||'link',link_url:a.href.slice(0,100),transport_type:'beacon',event_category:fr?'free_download':'digital_product',source_surface:sf};if(sf==='home_spa')gp.legacy_event='digital_product_click';if(cid)gp.destination_id=cid;
 w.gaTrack(fr?'free_download_click':'product_click',gp)}
-if(r.t==='littly'){var lp={product:'littly',placement:dg||'link',link_url:a.href.slice(0,100),transport_type:'beacon'};if(cid)lp.destination_id=cid;w.gaTrack('product_click',lp)}
+if(r.t==='littly'){var lp={product:'littly',placement:dg||'link',link_url:a.href.slice(0,100),transport_type:'beacon',event_category:'digital_product',source_surface:sf};if(cid)lp.destination_id=cid;w.gaTrack('product_click',lp)}
 if(sp||/^affiliate/.test(dg)||dg==='booking'){
-var pr=dg?dg.replace(/^affiliate_?/,'').split('_')[0]:(r.x.hostname.replace(/^www\./,'').split('.')[0]||'other');
-if(pr==='klook'||pr==='amazon'||pr==='booking'){var ap={partner:pr,placement:dg||'link',link_domain:r.x.hostname,link_url:a.href.slice(0,100),transport_type:'beacon'};if(cid)ap.destination_id=cid;w.gaTrack('affiliate_click',ap)}}}
+var pr=dg?dg.replace(/^affiliate_?/,'').split('_')[0]:'';
+if(pr!=='klook'&&pr!=='amazon'&&pr!=='booking'&&pr!=='trip'&&pr!=='agoda'&&pr!=='airalo'&&pr!=='holafly'){var H=r.x.hostname.replace(/^www\./,'');pr=/(^|\.)klook\.com$/.test(H)?'klook':/(^|\.)amazon\.[a-z.]+$/.test(H)?'amazon':/(^|\.)booking\.com$/.test(H)?'booking':/(^|\.)trip\.com$/.test(H)?'trip':/(^|\.)agoda\.com$/.test(H)?'agoda':/(^|\.)airalo\.com$/.test(H)?'airalo':/(^|\.)holafly\.com$/.test(H)?'holafly':''}
+if(pr){var ap={partner:pr,placement:dg||'link',link_domain:r.x.hostname,link_url:a.href.slice(0,100),transport_type:'beacon',event_category:'affiliate',source_surface:sf};if(cid)ap.destination_id=cid;w.gaTrack('affiliate_click',ap)}}}
 d.addEventListener('click',onc,true);d.addEventListener('auxclick',onc,true);
 d.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('.lang button[data-l]'):null;
 if(b)w.gaTrack('switch_language',{language:b.getAttribute('data-l'),site_language:b.getAttribute('data-l')})},true);
@@ -2780,12 +2783,10 @@ document.addEventListener('click',function(e){
     if(el){var id=el.parentNode&&el.parentNode.id||'quick';gaEv('destination_filter',{filter:id,value:(el.getAttribute('data-v')||el.getAttribute('data-m')||el.getAttribute('data-q')||'').slice(0,20)})}
     var f=e.target.closest&&e.target.closest('.dc-fav');
     if(f){var fid=f.getAttribute('data-fav');setTimeout(function(){if(FAV[fid])gaEv('favorite_add',{destination_id:fid})},0)}
-    var a=e.target.closest&&e.target.closest('[data-affiliate] a[href]');
-    if(a)gaEv('affiliate_click',{partner:a.closest('[data-affiliate]').getAttribute('data-affiliate'),link_url:a.href.slice(0,100)});
-    var g=e.target.closest&&e.target.closest('a[href*="gumroad.com"]');
-    if(g)gaEv('digital_product_click',{product:(g.getAttribute('href').match(/\/l\/([a-z0-9-]+)/)||[])[1]||'',link_url:g.href.slice(0,100)});
+    /* 상품·무료 리드·제휴 링크 클릭은 <head> 공통 스니펫(onc)이 단일 발화한다(여기서 중복 발화하지 않음).
+       여기서는 내부 링크인 예산 미리보기 CTA([data-bcta])만 product_click 으로 보낸다. */
     var rc=e.target.closest&&e.target.closest('[data-bcta]');
-    if(rc)gaEv('digital_product_click',{product:'2027-couple-travel-budget-planner',via:'budget_preview'});
+    if(rc)gaEv('product_click',{product:'2027-couple-travel-budget-planner',via:'budget_preview',event_category:'digital_product',source_surface:'home_spa',legacy_event:'digital_product_click'});
   },true);
 })();
 
