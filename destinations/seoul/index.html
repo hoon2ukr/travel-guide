@@ -27,6 +27,7 @@ else if(H==='honestreviewnote.blogspot.com')t='review_blog';
 else if(/(^|\.)blog\.naver\.com$/.test(H))t='naver_blog';
 else if(/(^|\.)youtube\.com$/.test(H)||H==='youtu.be')t='youtube';
 else if(/(^|\.)gumroad\.com$/.test(H)||H==='gum.co')t='gumroad';
+else if(/(^|\.)litt\.ly$/.test(H))t='littly';
 return{t:t,x:x}}
 function onc(e){
 if(e.type==='auxclick'&&e.button!==1)return;
@@ -39,9 +40,10 @@ if(cid)p.destination_id=cid;
 w.gaTrack('outbound_click',p);
 var dg=a.getAttribute('data-ga')||'',sp=/sponsored/.test(a.rel||'');
 if(r.t==='gumroad'){
-var lm=(r.x.pathname.match(/\/l\/([a-z0-9-]+)/i)||[])[1]||'',fr=/(^|-)free|blueprint/i.test(lm)||dg==='home_cta_free';
+var lm=(r.x.pathname.match(/\/l\/([a-z0-9-]+)/i)||[])[1]||'',fr=/(^|-)free|blueprint/i.test(lm)||/free/i.test(dg);
 var gp={product:lm||dg||'gumroad',placement:dg||'link',link_url:a.href.slice(0,100),transport_type:'beacon'};if(cid)gp.destination_id=cid;
 w.gaTrack(fr?'free_download_click':'product_click',gp)}
+if(r.t==='littly'){var lp={product:'littly',placement:dg||'link',link_url:a.href.slice(0,100),transport_type:'beacon'};if(cid)lp.destination_id=cid;w.gaTrack('product_click',lp)}
 if(sp||/^affiliate/.test(dg)||dg==='booking'){
 var pr=dg?dg.replace(/^affiliate_?/,'').split('_')[0]:(r.x.hostname.replace(/^www\./,'').split('.')[0]||'other');
 if(pr==='klook'||pr==='amazon'||pr==='booking'){var ap={partner:pr,placement:dg||'link',link_domain:r.x.hostname,link_url:a.href.slice(0,100),transport_type:'beacon'};if(cid)ap.destination_id=cid;w.gaTrack('affiliate_click',ap)}}}
@@ -154,8 +156,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 8px}footer nav a{
 <script>
 (function(){
 var LK={en:'en','en-us':'en',ko:'ko',kr:'ko',zh:'zh','zh-cn':'zh',cn:'zh'},L='en',st=null;
-try{var q=new URLSearchParams(location.search).get('lang');if(q&&LK.hasOwnProperty(q.toLowerCase()))L=LK[q.toLowerCase()]}catch(e){}
-if(L==='en'){try{var sv=localStorage.getItem('trip-lang-2026');if(sv==='en'||sv==='ko'||sv==='zh')L=sv}catch(e){}}
+var _ql=false;try{var q=new URLSearchParams(location.search).get('lang');if(q&&LK.hasOwnProperty(q.toLowerCase())){L=LK[q.toLowerCase()];_ql=true}}catch(e){}
+if(!_ql){try{var sv=localStorage.getItem('trip-lang-2026');if(sv==='en'||sv==='ko'||sv==='zh')L=sv}catch(e){}}
 function apply(){
   document.documentElement.lang=L==='zh'?'zh-CN':L;
   [].forEach.call(document.querySelectorAll('[data-en],[data-zh],[data-ko]'),function(e){

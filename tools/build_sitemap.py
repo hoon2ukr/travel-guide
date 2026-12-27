@@ -42,7 +42,7 @@ def pages():
     if os.path.isdir(d):
         for name in sorted(os.listdir(d)):
             p = "%s/%s/index.html" % (d, name)
-            if os.path.exists(p):
+            if os.path.exists(p) and 'http-equiv="refresh"' not in open(p, encoding="utf-8").read():
                 out.append(("destinations/%s/" % name, "destinations/%s/index.html" % name))
     k = ROOT + "/korea"
     if os.path.isdir(k):

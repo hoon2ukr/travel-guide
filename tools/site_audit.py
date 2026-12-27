@@ -125,6 +125,8 @@ def main():
     # ---- C. internal links / assets in every html page
     Cc = []
     pages = [p.replace("\\", "/") for p in glob.glob(ROOT + "/**/index.html", recursive=True) if "/_dev/" not in p.replace("\\", "/")]
+    # meta refresh 리다이렉트 페이지(예: destinations/kuala-lumpur → kl)는 색인 대상이 아니므로 점검에서 제외
+    pages = [p for p in pages if 'http-equiv="refresh"' not in open(p, encoding="utf-8").read()]
     for p in pages:
         s = open(p, encoding="utf-8").read(); base = os.path.dirname(p)
         for m in re.finditer(r'(?:href|src)="([^"#?]+)(?:[?#][^"]*)?"', s):
