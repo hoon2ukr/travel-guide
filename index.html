@@ -648,13 +648,13 @@ table.heat{min-width:640px;table-layout:fixed}
 .heat tbody th{white-space:normal;line-height:1.3;word-break:keep-all;overflow-wrap:break-word}
 @media (max-width:560px){.heat thead th:first-child{width:170px}}
 
-/* 모바일 가로 스크롤 힌트: 비교표·월별 표 위 캡션 + 오른쪽 가장자리 페이드 */
+/* 가로 스크롤 힌트: 1024px 이하(휴대폰·태블릿)에서 표가 실제로 화면 밖으로 넘칠 때만 캡션 + 오른쪽 가장자리 페이드. wireScrollX가 .on/.scrollable/.atend 를 토글한다. 넓은 데스크톱은 기본 스크롤바를 그대로 쓴다 */
 .scrollx{position:relative}
-.scrollhint{display:none}
+.scrollhint{display:none;margin:0 2px 6px;font-size:12px;font-weight:600;line-height:1.4;color:var(--muted);letter-spacing:.01em}
 .xedge{display:none;position:absolute;top:1px;right:1px;bottom:1px;width:36px;pointer-events:none;border-radius:0 9px 9px 0;background:linear-gradient(90deg,transparent,var(--panel));transition:opacity .15s}
-@media (max-width:640px){
-  .scrollhint{display:block;margin:0 2px 6px;font-size:12px;font-weight:600;line-height:1.4;color:var(--muted);letter-spacing:.01em}
-  .xedge{display:block}
+@media (max-width:1024px){
+  .scrollhint.on{display:block}
+  .scrollx.scrollable .xedge{display:block}
   .scrollx.atend .xedge{opacity:0}
 }
 
@@ -1641,9 +1641,10 @@ function resourcesSection(){
     function card(p,camp){
       var soon=p.state!=='available', sl=gslug(p.url), off=DEAL[sl];
       var href=p.url+(off?'/NEWYEAR2027':'')+(p.url.indexOf('?')<0?'?':'&')+'utm_source=travel_guide&utm_medium=web&utm_campaign='+camp;
+      var plabel=esc(p.priceLabel).replace(/^\$/,'US$');
       var price=off
-        ? esc(p.priceLabel)+' → <b>US$'+off+'</b> <span class="rdeal">NEWYEAR2027 −20% · '+L3('1/7 23:59 MYT까지','ends Jan 7, 2027 23:59 MYT','截至1月7日 23:59 MYT')+'</span>'
-        : '<b>'+esc(p.priceLabel)+'</b>';
+        ? plabel+' → <b>US$'+off+'</b> <span class="rdeal">NEWYEAR2027 −20% · '+L3('1/7 23:59 MYT까지','ends Jan 7, 2027 23:59 MYT','截至1月7日 23:59 MYT')+'</span>'
+        : '<b>'+plabel+'</b>';
       return '<article class="rcard"><span class="rbadge'+(soon?' soon':'')+'">'+(soon?'Coming Soon':L3('판매 중','Available','销售中'))+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(AFF.t(p.desc,lg))+'</p><p class="rprice">'+(soon?L3('예정가','Planned price','预定价格'):L3('가격','Price','价格'))+': '+price+'</p>'+
         (soon?'<span class="rbtn off" aria-disabled="true">Coming Soon</span>':'<a class="rbtn" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer" data-ga="product_'+esc(p.id)+'">'+L3('Gumroad에서 구매하기','Buy on Gumroad','在Gumroad购买')+'</a>')+'</article>';
     }
@@ -1914,6 +1915,7 @@ function cmpRender(){
   var n=$('#cmpcount');if(n)n.textContent=cmpCountText(cmpList().length);
   $$('#cmpfilter [data-v]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===CMP.region?'true':'false')});
   var rs=$('#cmpreset');if(rs)rs.hidden=!(CMP.region!=='all'||CMP.country!=='all'||CMP.q||CMP.sort!=='rec');
+  var sx=$('#cmp .scrollx');if(sx&&sx._sxupd)sx._sxupd();
 }
 function applyOriginHome(){
   var o=ORG(),s=$('#hsub');if(s)s.textContent=hsubText();
@@ -3322,12 +3324,20 @@ function lazyHome(){
   hs.forEach(function(h){io.observe(h)});
 }
 function wireScrollX(root){
-  /* 표 컨테이너 오른쪽 페이드: 끝까지 스크롤하면 사라진다 */
+  /* 표가 실제로 가로로 넘칠 때만 안내 캡션(.scrollhint.on)과 오른쪽 페이드(.scrollable)를 보여 주고, 끝까지 스크롤하면 페이드는 사라진다(.atend) */
   $$('.scrollx',root||document).forEach(function(w){
     var s=w.querySelector('.tw');if(!s)return;
-    function upd(){w.classList.toggle('atend',s.scrollLeft+s.clientWidth>=s.scrollWidth-2)}
+    var hint=w.previousElementSibling&&w.previousElementSibling.classList.contains('scrollhint')?w.previousElementSibling:null;
+    function upd(){
+      var can=s.scrollWidth>s.clientWidth+2;
+      w.classList.toggle('scrollable',can);
+      if(hint)hint.classList.toggle('on',can);
+      w.classList.toggle('atend',s.scrollLeft+s.clientWidth>=s.scrollWidth-2);
+    }
+    w._sxupd=upd;
     s.addEventListener('scroll',upd,{passive:true});
     window.addEventListener('resize',upd);
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(upd);
     upd();
   });
 }
