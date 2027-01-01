@@ -1926,7 +1926,7 @@ function applyOriginHome(){
   drawCards();closePop();applyLang($('#view'));
   if(G){G.dirty=true;rotateTo(o.xy[0],o.xy[1])}
 }
-var F={region:'all',cat:'all',month:12,maxH:99,direct:false,fav:false,sort:'rec'};
+var F={region:'all',cat:'all',month:new Date().getMonth()+1,maxH:99,direct:false,fav:false,sort:'rec'};
 var FAV={};try{FAV=JSON.parse(localStorage.getItem('trip-fav-2026')||'{}')}catch(e){FAV={}}
 function saveFav(){try{localStorage.setItem('trip-fav-2026',JSON.stringify(FAV))}catch(e){}}
 function cvById(id){for(var i=0;i<COVER.length;i++)if(COVER[i].id===id)return COVER[i];return null}
@@ -2815,8 +2815,10 @@ function legendHTML(cg){
     return '<div class="lg-grp"><p class="lg-h" role="heading" aria-level="2"><span class="lg-t">'+esc(r)+'</span> <small>'+PLACES(n)+'</small></p><div class="lg-row">'+l.map(function(g){return '<button type="button" class="cchip" data-gc="'+esc(g.name)+'" style="--cc:'+g.list[0].accent+'"><i style="background:'+g.list[0].accent+'"></i>'+esc(g.name)+(g.list.length>1?'<small>'+g.list.length+'</small>':'')+'</button>'}).join('')+'</div></div>';
   }).join('');
 }
+/* 비교표 안내: 월 필터 기본값이 현재 달이 되어도 표의 날씨·요금 열은 12월 기준임을 밝힌다 */
+function cmpLead(){return L3('같은 4박 5일 일정을 가정한 요약입니다. 날씨·요금은 12월 기준이며, 자세한 근거는 각 여행지 페이지에 적었습니다.','A summary assuming the same 4 nights 5 days. Weather and fares are based on December; details are on each destination page.','按同样的4晚5天行程做的汇总。天气与费用以12月为准，详细依据见各目的地页面。')}
 function cmpSectionHTML(){
-  var h='<section class="cmp" id="cmp"><h2>한눈에 비교</h2><p class="lead">같은 12월 초 4박 5일을 가정한 요약입니다. 자세한 근거는 각 여행지 페이지에 적었습니다.</p>'+
+  var h='<section class="cmp" id="cmp"><h2>한눈에 비교</h2><p class="lead">'+cmpLead()+'</p>'+
    '<div class="cmpbar" id="cmpfilter"><div class="chips" role="group" aria-label="지역"><button type="button" data-v="all" aria-pressed="'+(CMP.region==='all')+'">전체 지역</button>'+REGIONS.map(function(r){return '<button type="button" data-v="'+esc(r)+'" aria-pressed="'+(CMP.region===r)+'">'+esc(r)+'</button>'}).join('')+'</div>'+
    '<div class="cmprow"><label class="cmpsel">국가<select id="cmpcountry">'+cmpCountryOpts()+'</select></label>'+
    '<label class="cmpsel">정렬<select id="cmpsort"><option value="rec"'+(CMP.sort==='rec'?' selected':'')+'>지역별</option><option value="fly"'+(CMP.sort==='fly'?' selected':'')+'>비행 짧은 순</option><option value="name"'+(CMP.sort==='name'?' selected':'')+'>이름순</option></select></label>'+
