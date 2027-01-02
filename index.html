@@ -600,7 +600,7 @@ table.heat{min-width:640px;table-layout:fixed}
 :root:lang(zh-CN) body{line-height:1.8}
 
 /* ---- 한눈에 비교: 필터·정렬·검색, 지역 소제목, 고정 머리글 ---- */
-.cmpbar{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:10px;margin:14px 0 12px}
+.cmpbar{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:14px 0 12px}
 .cmprow{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .cmpsel{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted);white-space:nowrap}
 .cmpsel select{font:inherit;font-size:13.5px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);max-width:210px}
@@ -626,6 +626,8 @@ table.heat{min-width:640px;table-layout:fixed}
 .cmptbl tr.cmp-none td{padding:36px 12px;text-align:center;color:var(--muted)}
 .cmptbl tbody tr:not(.cmp-reg):hover td,.cmptbl tbody tr:not(.cmp-reg):hover th{background:color-mix(in srgb,var(--panel) 93%,var(--ac-soft))}
 @media (max-width:720px){
+  .cmpbar>*{min-width:0}
+  .cmpsel{min-width:0}
   .cmpbar{padding:10px 12px}
   .cmprow{gap:8px}
   .cmpsel{flex:1 1 140px}.cmpsel select{flex:1;max-width:none;min-width:0}
@@ -1047,6 +1049,8 @@ input[type=checkbox]{width:16px;height:16px}
 @media (prefers-color-scheme:dark){.issuer .pn{color:#FFC7B8}.ppshare{color:#FFC7B8}.ppshare.done{background:#FF8D76;border-color:#FF8D76;color:#2A0F08}}
 @media (max-width:959px){.passport{order:2;margin:-6px 0 0;animation:rise .6s .07s both cubic-bezier(.2,.7,.2,1)}.passport .issuer{order:0}}
 @media (max-width:640px){.issuer .pn,.issuer .pn-in{font-size:17px}.ppshare{font-size:11px;padding:5px 10px}.hero h1.pp-long{font-size:clamp(27px,8.6vw,40px)}}
+/* 320px 폭: 'ISSUED BY Honest Review Note' 한 줄 고정(309px)이 화면(288px)보다 넓어 넘치므로 좁은 폭에서만 줄바꿈 허용 */
+@media (max-width:340px){.passport .issuer{min-width:0}.issuer span{white-space:normal}.issuer .pn{margin-left:0}}
 /* ===== Phase 1: 사진 카드 · 추천기 · 예산 · 비교 · 찜 · 제휴 슬롯 (2026-12-10) =====
    기존 청록 여권 톤(--brand, --ink, --panel, --line, --edge)을 그대로 쓴다. 새 색은 만들지 않는다. */
 .dc-img{background:color-mix(in srgb,var(--brand) 10%,var(--panel))}
